@@ -4448,14 +4448,14 @@ window.TREE = {
 "name": "Thomas Hutchins",
 "surname": "Hutchins",
 "sex": "M",
-"years": "1693–1745",
+"years": "1693–1747",
 "living": false,
 "born": {
 "date": "15 Nov 1693",
 "place": "Broadwindsor, Dorset, England"
 },
 "died": {
-"date": "by Apr 1745",
+"date": "by Aug 1747",
 "place": "Dudley, Worcester, Massachusetts"
 },
 "media": [
