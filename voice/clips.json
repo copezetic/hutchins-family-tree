@@ -191,6 +191,72 @@
   "secs": 111.5,
   "voice": "Brian - Deep, Resonant and Comforting"
  },
+ "i-broadwindsor-dorset": {
+  "cues": "25eca01ea2a9",
+  "hash": "25eca01ea2a9",
+  "secs": 13.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-from-alsace": {
+  "cues": "fc84162aae9c",
+  "hash": "fc84162aae9c",
+  "secs": 7.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-gettysburg": {
+  "cues": "fa00325cf7a2",
+  "hash": "fa00325cf7a2",
+  "secs": 15.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-idlewild": {
+  "cues": "a00520bc5969",
+  "hash": "a00520bc5969",
+  "secs": 8.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-salem": {
+  "cues": "5996fcf48aff",
+  "hash": "5996fcf48aff",
+  "secs": 8.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-the-mayflower": {
+  "cues": "babec63074c8",
+  "hash": "babec63074c8",
+  "secs": 9.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-the-north-country": {
+  "cues": "aa8464b64afb",
+  "hash": "aa8464b64afb",
+  "secs": 10.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-the-revolution": {
+  "cues": "fadb4999f67e",
+  "hash": "fadb4999f67e",
+  "secs": 14.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-the-ship-pleasant": {
+  "cues": "7521769ac078",
+  "hash": "7521769ac078",
+  "secs": 11.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-the-war": {
+  "cues": "c7f9c3019d22",
+  "hash": "c7f9c3019d22",
+  "secs": 13.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "i-two-families-one-tree": {
+  "cues": "09193f610f76",
+  "hash": "09193f610f76",
+  "secs": 6.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
  "m-bunkerhill-0": {
   "cues": "9b94f1ba3e2f",
   "hash": "9b94f1ba3e2f",
