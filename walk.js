@@ -149,7 +149,8 @@
     // never less than the photographs need, which then share the time evenly
     dwell = sc.dwell || (sc.type === 'title' ? Math.max(6000, 2500 + chars(sc.sub) * 55)
       : Math.max(9000, 4500 + chars(sc.story) * 60 + (sc.lines || []).length * 1500, ph.length * 6500));
-    $('sPhoto').innerHTML = ph.map((p, j) => `<figure class="${j ? '' : 'on'}" style="--bg:url('${encodeURI(p.src)}')"><img src="${p.src}" alt=""><figcaption>${p.cap}</figcaption></figure>`).join('');
+    $('sPhoto').innerHTML = ph.map((p, j) => `<figure class="${j ? '' : 'on'}" style="--bg:url('${encodeURI(p.src)}')"><img src="${p.src}" alt="" onload="this.classList.add('ld')"><figcaption>${p.cap}</figcaption></figure>`).join('');
+    for (const nx of [scenes[n + 1], scenes[n + 2]]) if (nx) pre((nx.photos || []).map(p => p.src));
     $('story').classList.toggle('nophoto', !ph.length);
     $('sMark').textContent = !ph.length && sc.place ? sc.place : '';
     $('sText').innerHTML = sc.type === 'title'
@@ -203,12 +204,13 @@
   // on a step, ◀ goes back, OK or Skip goes straight to the menu. The grown tree is kept for the main page, dimmed
   // behind the menu, and switched off while a film, the explorer or the pages are showing.
   const FEATURE = (D.chronicle || []).flatMap(c => c.who);
+  const KEEP = new Map(), pre = list => (list || []).forEach(s => { if (s && !KEEP.has(s)) { const im = new Image(); im.decoding = 'async'; im.src = s; KEEP.set(s, im); } });   // fetch pictures ahead of need
   let treeStop = null, introOn = false, chronT = null, istep = -1;
   function treeBg(st) {
     const el = $('intro'); if (!el || !window.FAMILYGROW) return false;
     clearTimeout(chronT);
     if (st === 'off') { if (treeStop) { treeStop(); treeStop = null; } el.className = 'intro off'; return true; }
-    if (st === 'intro') { introOn = true; MUSIC.play('intro');
+    if (st === 'intro') { introOn = true; MUSIC.play('intro'); pre(CH.map(c => c.img));
       $('iSub').textContent = `${T.ancestors.length + (SP ? SP.ancestors.length : 0)} ancestors · Dorset, Plymouth Colony, Lorraine, Alsace, Bavaria, Scotland and Russia`;
       $('iGo').textContent = TOUCH ? 'Tap to continue' : '▶ continue · OK skips to the menu';
       const q = new URLSearchParams(location.search).get('chron');
@@ -245,7 +247,7 @@
     // deal once the photographs are in (or after 2.5 s), so no print lands blank
     const imgs = [...box.querySelectorAll('img')], gen0 = ++dealGen;
     const loaded = im => im.complete ? null : new Promise(r => { im.onload = im.onerror = r; });
-    Promise.race([Promise.all(imgs.map(loaded)), new Promise(r => setTimeout(r, 2500))]).then(() => {
+    Promise.race([Promise.all(imgs.map(loaded)), new Promise(r => setTimeout(r, 6000))]).then(() => {
       if (!introOn || istep >= 0 || gen0 !== dealGen || el.classList.contains('titled')) return;
       land.forEach((p, j) => { p.style.animationDelay = (200 + j * TOSS) + 'ms'; p.classList.add('on'); });
       chronT = setTimeout(() => { if (!introOn) return; el.classList.add('titled'); chronT = setTimeout(() => introOn && introNext(), REDUCED ? 6000 : 8000); }, 200 + land.length * TOSS + 600);
@@ -289,11 +291,15 @@
     const el = document.createElement('div'); el.className = 'cplate' + (c.close ? ' cclose' : '');
     el.innerHTML = c.close ? `<p class="cs">${line}</p>` : `<div class="cpic${c.fit === 'contain' ? ' whole' : ''}" style="--bg:url('${encodeURI(c.img)}')"><img src="${c.img}" alt=""></div>` +
       `<div class="ctext"><p class="chead"><span class="cy">${c.year}</span><span class="ct">${c.title}</span></p><p class="cs">${line}</p>${who.length ? `<p class="ck">${who.join(' · ')}</p>` : ''}</div>`;
+    box.querySelectorAll('.cribbon b').forEach(b => b.classList.toggle('on', +b.dataset.j === i));
+    box.querySelector('.cribbon i').style.width = (c.close ? 100 : pos(c.year)) + '%';
+    // the scene (and its reading) starts once its picture has arrived, or after four seconds at most
+    let begun = false; const begin = () => { if (begun || !introOn || CH[istep] !== c) return; begun = true; clearTimeout(chronT); run(); };
+    if (c.img) { const im = new Image(); im.onload = im.onerror = begin; im.src = c.img; if (im.complete) begin(); else chronT = setTimeout(begin, 4000); } else begin();
+    function run() {
     plates.appendChild(el); void el.offsetWidth; el.classList.add('on');
     [...plates.children].slice(0, -1).forEach(o => { o.classList.remove('on'); o.classList.add('out'); setTimeout(() => o.remove(), 1300); });
     intro.classList.toggle('titled', !!c.close); if (c.close) $('iGo').textContent = '';
-    box.querySelectorAll('.cribbon b').forEach(b => b.classList.toggle('on', +b.dataset.j === i));
-    box.querySelector('.cribbon i').style.width = (c.close ? 100 : pos(c.year)) + '%';
     const after = ms => { clearTimeout(chronT); chronT = setTimeout(() => introOn && introNext(), ms); };
     after(Math.max(REDUCED ? 6000 : 8500, 3000 + chars(line) * 60));
     const k = ikey(c), cs = el.querySelector('.cs');
@@ -301,6 +307,7 @@
       NARR.play(k, { onstart: secs => { after(secs * 1000 + 4000); el.classList.add('spoken'); let last = null;
           capT = setInterval(() => { const cue = NARR.cue(); if (cue && cue !== last) { last = cue; cs.classList.remove('in'); cs.textContent = cue; void cs.offsetWidth; cs.classList.add('in'); } }, 120); },
         onend: () => { clearInterval(capT); if (introOn && CH[istep] === c) after(c.close ? 2600 : 900); } }); }, REDUCED ? 300 : 1300);
+    }
   }
   let chronT2 = 0;
   const seen = v => { try { if (v) localStorage.setItem('family.intro', 'seen'); return localStorage.getItem('family.intro') === 'seen'; } catch (e) { return false; } };
@@ -393,5 +400,10 @@
   else if (q.get('tree') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'tree')); }
   else if (q.get('p') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'browse')); }
   else if ((seen() && q.get('intro') == null) || !treeBg('intro')) menu();   // the intro plays once per device; the menu has a button for it
+  document.addEventListener('error', e => {
+    const im = e.target; if (!im || im.tagName !== 'IMG') return;
+    const k = +(im.dataset.retry || 0), base = (im.getAttribute('src') || '').replace(/[?&]retry=\d+$/, ''); if (k >= 3 || !base) return;
+    im.dataset.retry = k + 1; setTimeout(() => { im.src = base + (base.includes('?') ? '&' : '?') + 'retry=' + (k + 1); }, 700 * (k + 1));
+  }, true);
   requestAnimationFrame(tick);
 })();
