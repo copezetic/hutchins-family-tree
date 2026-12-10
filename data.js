@@ -610,6 +610,32 @@ window.FAMILY = {
     { year: '1956', title: 'Idlewild', img: 'era/flyingtiger.jpg', who: [['c', 9]],
       text: 'Zinaida Maksimow and her children fly from Hamburg to Idlewild — displaced persons beginning again in Paterson, New Jersey.' },
   ],
+  // The narrated overview that follows the collage: ten moments, written for the ear (recorded by
+  // scripts/family-voice.py as i-<title>). Facts are the chronicle's; the last entry is the closing title card.
+  overview: [
+    { year: '1532', title: 'Broadwindsor, Dorset', img: 'era/broadwindsor.jpg', who: [['h', 16384]],
+      say: 'This is the story of two families, and of how they became one. It begins in the Dorset village of Broadwindsor, with George Hutchins, the earliest name on the Hutchins line. The tree gives his birth as 1532.' },
+    { year: '1620', title: 'The Mayflower', img: 'era/mayflower.jpg', who: [['h', 4358], ['h', 4359], ['h', 7832], ['h', 7836]],
+      say: 'In 1620, four of DeWitt’s lines cross on the Mayflower: John Alden, Priscilla Mullins and her father William, George Soule, and Francis Eaton.' },
+    { year: '1720', title: 'Salem', img: 'era/ch-salem-1770s.jpg', who: [['h', 1024], ['h', 1025]],
+      say: 'A century later Thomas Hutchins, out from Dorset, marries Sarah Southwick at Salem, and the Hutchinses’ American story begins.' },
+    { year: '1732', title: 'The ship Pleasant', img: 'era/rotterdam-harbour-storck.jpg', who: [['c', 384], ['c', 385]],
+      say: 'Christine’s family is not far behind. In 1732 Johann Caspar Wenderoth and Anna Margaretha Strep, from Bammental near Heidelberg, land at Philadelphia.' },
+    { year: '1775', title: 'The Revolution', fit: 'contain', img: 'photos/f3/henry-briggs-1747-commission-hancock-1775.jpg', who: [['h', 132], ['h', 322], ['h', 160]],
+      say: 'When the Revolution comes, Henry Briggs of Dighton is commissioned ensign, John Hancock signing, and Captain Abel Mason marches from Sturbridge. Two years on, sixteen-year-old Hinsdale Hamant is at Saratoga for the taking of Burgoyne.' },
+    { year: '1808', title: 'The North Country', img: 'era/fortcovington.jpg', who: [['h', 128], ['h', 129]],
+      say: 'In 1808 Cyrel and Betsey Hutchins come over from Vermont to Constable, on the Canadian line. The family stays in that corner of New York for a century and a half.' },
+    { year: '1840s', title: 'From Alsace', img: 'era/stundwiller-village.jpg', who: [['c', 104], ['c', 105], ['c', 54]],
+      say: 'In the 1840s the Fritzes and Staebells leave their villages in Alsace for Ohio, Illinois and the Iowa prairie.' },
+    { year: '1863', title: 'Gettysburg', img: 'era/gettysburg-141st-pa-peach-orchard-1889.jpg', who: [['h', 60], ['c', 24]],
+      say: 'At Gettysburg, in 1863, both families are there. William David Muir is wounded at the Peach Orchard; the fighting tramples Francis Ogden’s wheat; and after the battle Edward Wintrode is posted to the town with the Adams County Cavalry.' },
+    { year: '1944', title: 'The war', img: 'era/hurtgen-forest-1944.jpg', who: [['c', 6], ['h', 4], ['c', 8], ['c', 9]],
+      say: 'In the Second World War, Maurice Wintrode is taken prisoner at the edge of the Hürtgen Forest, and DeWitt Allen Hutchins enlists at Fort Dix. In Russia, the Maksimows are taken from Luga to forced labour in Germany.' },
+    { year: '1956', title: 'Idlewild', img: 'era/flyingtiger.jpg', who: [['c', 9]],
+      say: 'In 1956 Zinaida Maksimow and her children fly from Hamburg to Idlewild, displaced persons beginning again in Paterson, New Jersey.' },
+    { close: true, year: '2000', title: 'Two families, one tree',
+      say: 'Today the two lines meet in DeWitt and Christine. Choose a side to follow its story, or watch both as one film.' },
+  ],
   // The opening collage: family photographs tossed onto the table before the chronicle. Small copies in collage/
   // (440px, from photos/); label = what the gallery caption says; a = width / height. Both sides mixed.
   collage: [

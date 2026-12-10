@@ -254,7 +254,7 @@
   let dealGen = 0;
   addEventListener('resize', () => { if (introOn && istep < 0) layoutPile(); });
   function introNext() {
-    if (!introOn) return; clearTimeout(chronT);
+    if (!introOn) return; clearTimeout(chronT); clearTimeout(chronT2);
     const el = $('intro');
     if (istep < 0 && !el.classList.contains('titled')) {   // still dealing: land them all now and show the title
       $('iCol').querySelectorAll('.print').forEach(p => { p.style.animationDelay = '0ms'; p.classList.add('on'); }); el.classList.add('titled');
@@ -266,30 +266,44 @@
     chronicle(istep);
   }
   function introPrev() {
-    if (!introOn) return; clearTimeout(chronT);
-    if (istep > 0) { istep--; chronicle(istep); } else if (istep === 0) collage();
+    if (!introOn) return; clearTimeout(chronT); clearTimeout(chronT2); clearInterval(capT); NARR.stop(); $('intro').classList.remove('titled');
+    if (istep > 0) { istep--; chronicle(istep); } else if (istep === 0) { $('iGo').textContent = TOUCH ? 'Tap to continue' : '▶ continue · OK skips to the menu'; collage(); }
   }
-  const CH = D.chronicle || [], y0 = 1500, y1 = 2000, pos = y => (((+String(y).match(/\d{4}/)) - y0) / (y1 - y0) * 100).toFixed(2);
+  const CH = (D.overview && D.overview.length ? D.overview : D.chronicle) || [], y0 = 1500, y1 = 2000, pos = y => (((+String(y).match(/\d{4}/)) - y0) / (y1 - y0) * 100).toFixed(2);
   function kinOf([side, k]) { const M = side === 'c' ? C : A, a = M[k]; return a ? `${a.name}, ${side === 'c' ? "Christine's" : "DeWitt's"} ${kin(k)}` : ''; }
+  // one scene of the overview: the picture fills the screen, the year and title sit in the lower left, and the line is
+  // read aloud (narrate.js) with its captions; the scene lasts as long as the reading. With no recording, or the voice
+  // off, or sound not yet allowed by the browser, the whole line is shown and the scene runs on a timer as before.
+  let capT = 0;
+  const ikey = c => NARR.key('i', c.title);
   function chronicle(i) {
     const box = $('iChron'); if (!box) return;
     if (!box.dataset.built) {
-      box.dataset.built = 1; CH.forEach(c => { const im = new Image(); im.src = c.img; });   // load every plate up front
-      box.innerHTML = `<div class="cplates"></div><div class="cribbon"><i></i>${CH.map((c, j) => `<b style="left:${pos(c.year)}%" data-j="${j}"></b>`).join('')}` +
+      box.dataset.built = 1; CH.forEach(c => { if (c.img) { const im = new Image(); im.src = c.img; } });   // load every picture up front
+      box.innerHTML = `<div class="cplates"></div><div class="cribbon"><i></i>${CH.map((c, j) => c.close ? '' : `<b style="left:${pos(c.year)}%" data-j="${j}"></b>`).join('')}` +
         `<span style="left:0">1500</span><span style="left:50%">1750</span><span style="left:100%">today</span></div><div class="cgrain"></div>`;
     }
-    const plates = box.querySelector('.cplates');
-    const c = CH[i], who = c.who.map(kinOf).filter(Boolean);
-    const el = document.createElement('div'); el.className = 'cplate';
-    el.innerHTML = `<div class="cpic${c.fit === 'contain' ? ' whole' : ''}"><img src="${c.img}" alt=""></div>` +
-      `<div class="ctext"><p class="cy">${c.year}</p><h2>${c.title}</h2><p class="cs">${c.text}</p>${who.length ? `<p class="ck">${who.join('<br>')}</p>` : ''}</div>`;
+    clearInterval(capT); NARR.stop();
+    const plates = box.querySelector('.cplates'), intro = $('intro');
+    const c = CH[i], who = (c.who || []).map(kinOf).filter(Boolean).slice(0, 2), line = c.say || c.text;
+    const el = document.createElement('div'); el.className = 'cplate' + (c.close ? ' cclose' : '');
+    el.innerHTML = c.close ? `<p class="cs">${line}</p>` : `<div class="cpic${c.fit === 'contain' ? ' whole' : ''}" style="--bg:url('${encodeURI(c.img)}')"><img src="${c.img}" alt=""></div>` +
+      `<div class="ctext"><p class="chead"><span class="cy">${c.year}</span><span class="ct">${c.title}</span></p><p class="cs">${line}</p>${who.length ? `<p class="ck">${who.join(' · ')}</p>` : ''}</div>`;
     plates.appendChild(el); void el.offsetWidth; el.classList.add('on');
-    [...plates.children].slice(0, -1).forEach(o => { o.classList.remove('on'); o.classList.add('out'); setTimeout(() => o.remove(), 1200); });
+    [...plates.children].slice(0, -1).forEach(o => { o.classList.remove('on'); o.classList.add('out'); setTimeout(() => o.remove(), 1300); });
+    intro.classList.toggle('titled', !!c.close); if (c.close) $('iGo').textContent = '';
     box.querySelectorAll('.cribbon b').forEach(b => b.classList.toggle('on', +b.dataset.j === i));
-    box.querySelector('.cribbon i').style.width = pos(c.year) + '%';
-    chronT = setTimeout(() => introOn && introNext(), Math.max(REDUCED ? 6000 : 8500, 3000 + chars(c.text) * 60));
+    box.querySelector('.cribbon i').style.width = (c.close ? 100 : pos(c.year)) + '%';
+    const after = ms => { clearTimeout(chronT); chronT = setTimeout(() => introOn && introNext(), ms); };
+    after(Math.max(REDUCED ? 6000 : 8500, 3000 + chars(line) * 60));
+    const k = ikey(c), cs = el.querySelector('.cs');
+    if (NARR.has(k)) chronT2 = setTimeout(() => { if (!introOn || CH[istep] !== c) return;
+      NARR.play(k, { onstart: secs => { after(secs * 1000 + 4000); el.classList.add('spoken'); let last = null;
+          capT = setInterval(() => { const cue = NARR.cue(); if (cue && cue !== last) { last = cue; cs.classList.remove('in'); cs.textContent = cue; void cs.offsetWidth; cs.classList.add('in'); } }, 120); },
+        onend: () => { clearInterval(capT); if (introOn && CH[istep] === c) after(c.close ? 2600 : 900); } }); }, REDUCED ? 300 : 1300);
   }
-  function endIntro() { introOn = false; clearTimeout(chronT); menu(); }
+  let chronT2 = 0;
+  function endIntro() { introOn = false; clearTimeout(chronT); clearTimeout(chronT2); clearInterval(capT); NARR.stop(); menu(); }
   if ($('intro')) { $('intro').onclick = e => { if (e.target.closest('.iskip')) return; introNext(); }; $('iSkip').onclick = () => introOn && endIntro(); }
   // the Lobby button only for someone who came from the Dewplex; family opening a shared link don't need it
   const lob = document.querySelector('.lobby');
@@ -341,6 +355,7 @@
   if (q.get('scenes') != null) {   // scripts/family-voice.py: every scene that is read aloud, as the film builds them
     const all = []; for (const m of ['both', 'h', 'c']) { mode = m; all.push(...voiced(opened(m, build(m))).map(s => s.type === 'vis' ? { voice: s.voice, type: 'vis', title: '', story: s.say } : s)); }
     for (const [id, mp] of Object.entries(D.maps || {})) (mp.steps || []).forEach((st, j) => all.push({ voice: `m-${id}-${j}`, type: 'vis', title: '', story: st.t }));
+    (D.overview || []).forEach(c => all.push({ voice: NARR.key('i', c.title), type: 'vis', title: '', story: c.say }));
     const pre = document.createElement('pre'); pre.id = 'scenesJson';
     pre.textContent = JSON.stringify(all.filter(s => s.voice).map(s => ({ voice: s.voice, type: s.type, chapter: !!s.chapter, title: plain(s.type === 'title' ? s.title : s.type === 'vis' ? '' : s.name), sub: plain(s.sub || ''), story: plain(s.story || '') })));
     document.body.appendChild(pre);
