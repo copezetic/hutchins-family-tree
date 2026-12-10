@@ -163,6 +163,10 @@
     .menu button.slim { grid-column:1/-1; padding:1.8vmin 3vmin; text-align:center; } .menu button.slim b { font-size:2.8vmin; } .menu button.slim span { display:none; }
     .menu .mback { display:none; margin:3vmin auto 0; padding:1vmin 2.6vmin; border-radius:999px; font-size:2vmin; color:var(--brass); text-align:center; }
     .menu.side .mback { display:block; }
+    .menu .mintro { display:block; margin:2.6vmin auto 0; padding:.9vmin 2.4vmin; border-radius:999px; font-size:1.9vmin; color:var(--brass); text-align:center; background:transparent; border-color:rgba(216,198,144,.28); }
+    .menu .mintro:hover { border-color:var(--brass); } .menu.side .mintro { display:none; }
+    .msearch { margin:3.2vmin auto 0; max-width:min(520px, 84vw); flex:none; text-align:left; } .msearch ul { z-index:5; } .menu .msearch + .opts { margin-top:3.2vmin; }
+    @media (max-width:900px), (orientation:portrait) { .menu .mintro { font-size:14px; padding:9px 18px; margin-top:16px; } .msearch { margin-top:16px; } }
     .tomenu .ph, .xkeys .ph { display:none; } .chsel { display:none; }
     .tomenu { position:fixed; left:5vmin; bottom:3.6vmin; z-index:5; font:inherit; font-size:clamp(10px,1.4vmin,15px); color:var(--brass); background:rgba(13,20,36,.7);
       border:1px solid rgba(216,198,144,.32); border-radius:999px; padding:.6vmin 1.5vmin; opacity:.45; cursor:pointer; }
@@ -637,8 +641,10 @@
       <p class="kick" id="mKick">The family tree</p>
       <h1 id="mTitle">The <i>Hutchins</i> Family Tree</h1>
       <p class="sub" id="mSub"></p>
+      <div class="psearch msearch"><span aria-hidden="true">⌕</span><input id="mFind" type="search" placeholder="Find anyone: a name, a year or a place" autocomplete="off" autocapitalize="words" enterkeyhint="search" aria-label="Find anyone in the tree"><ul id="mHits" hidden></ul></div>
       <div class="opts" id="mOpts"></div>
       <button class="mback" id="mBack">◀ Both sides</button>
+      <button class="mintro" id="mIntro">▶ Play the introduction</button>
       <p class="keys" id="mKeys"></p>
       <p class="mcred">Music: public-domain recordings from Wikimedia Commons, by Musopen, the U.S. Air Force Band and others. ♪ turns it off.</p>
     </div>
@@ -694,8 +700,8 @@
   <script src="events.js?v=5"></script>
   <script src="grow.js?v=8"></script>
   <script src="explore.js?v=8"></script>
-  <script src="pedigree.js?v=2"></script>
+  <script src="pedigree.js?v=3"></script>
   <script src="music.js?v=2"></script>
-  <script src="walk.js?v=34"></script>
+  <script src="walk.js?v=35"></script>
 </body>
 </html>

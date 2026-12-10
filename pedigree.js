@@ -270,6 +270,9 @@
       // on a fresh page load the screen size can still be settling: measure again next frame
       requestAnimationFrame(() => { if (!on) return; const g = defaultG(); if (g !== G) { G = g; render(0); } fit(false); lastW = stage.clientWidth; if (sel) ensureVisible(sel); });
     },
+    // the front menu's search box: the same finder, as plain rows
+    search(q) { return find(q).slice(0, 8).map(x => ({ s: x.s, k: x.k, name: x.a.name,
+      sub: `${x.a.years || ''}${x.a.years ? ' · ' : ''}${relOf(x.s, x.k)}${x.k > 3 ? ' (' + F.famSide(x.s, x.k) + ')' : ''}${(x.a.born || {}).place ? ' · ' + x.a.born.place.split(',')[0] : ''}` })); },
     close() { if (!on) return; on = false; ped.classList.remove('on', 'panel'); try { history.replaceState(null, '', location.pathname); } catch (e) {} },
   };
 })();

@@ -303,7 +303,8 @@
         onend: () => { clearInterval(capT); if (introOn && CH[istep] === c) after(c.close ? 2600 : 900); } }); }, REDUCED ? 300 : 1300);
   }
   let chronT2 = 0;
-  function endIntro() { introOn = false; clearTimeout(chronT); clearTimeout(chronT2); clearInterval(capT); NARR.stop(); menu(); }
+  const seen = v => { try { if (v) localStorage.setItem('family.intro', 'seen'); return localStorage.getItem('family.intro') === 'seen'; } catch (e) { return false; } };
+  function endIntro() { seen(true); introOn = false; clearTimeout(chronT); clearTimeout(chronT2); clearInterval(capT); NARR.stop(); menu(); }
   if ($('intro')) { $('intro').onclick = e => { if (e.target.closest('.iskip')) return; introNext(); }; $('iSkip').onclick = () => introOn && endIntro(); }
   // the Lobby button only for someone who came from the Dewplex; family opening a shared link don't need it
   const lob = document.querySelector('.lobby');
@@ -329,6 +330,13 @@
     if (introOn) { e.preventDefault(); e.stopImmediatePropagation();
       if (e.key === 'ArrowRight') introNext(); else if (e.key === 'ArrowLeft') introPrev(); else endIntro(); return; }
     if ($('menu').classList.contains('on')) {
+      if (e.target === $('mFind')) {   // typing in the menu's search box
+        clearTimeout(idle);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mhit = Math.max(0, Math.min(mhits.length - 1, mhit + (e.key === 'ArrowDown' ? 1 : -1))); drawHits(); }
+        else if (e.key === 'Enter') { e.preventDefault(); pickHit(mhit); }
+        else if (e.key === 'Escape') { e.preventDefault(); $('mFind').value = ''; mhits = []; $('mHits').hidden = true; $('mFind').blur(); }
+        e.stopImmediatePropagation(); return;
+      }
       const nOpt = opts().length;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); focus((sel + nOpt - 1) % nOpt); }
       else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); focus((sel + 1) % nOpt); }
@@ -348,6 +356,25 @@
   $('sMenu').onclick = back; $('toMenu').onclick = back;
   // a tap on the film: the left third goes back a scene, anywhere else goes on
   $('story').addEventListener('click', e => { if (e.target.closest('button')) return; step(e.clientX < innerWidth / 3 ? -1 : 1); });
+  // the menu's search box: find anyone and open the tree view on them
+  let mhits = [], mhit = 0;
+  const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function drawHits() {
+    const list = $('mHits'); list.hidden = !mhits.length && !$('mFind').value.trim();
+    list.innerHTML = mhits.length ? mhits.map((x, j) => `<li data-j="${j}"${j === mhit ? ' class="on"' : ''}><b>${escH(x.name)}</b><small>${escH(x.sub)}</small></li>`).join('') : '<li class="none">No one by that name yet.</li>';
+  }
+  function pickHit(j) {
+    const x = mhits[j]; if (!x) return; const box = $('mFind'); box.value = ''; mhits = []; $('mHits').hidden = true; box.blur();
+    clearTimeout(idle); MUSIC.stop(); $('menu').classList.remove('on'); stop(); treeBg('off'); mside = x.s; level = 'side'; window.FAMILYPED.open(x.s, x.k);
+  }
+  if ($('mFind') && window.FAMILYPED && window.FAMILYPED.search) {
+    const box = $('mFind');
+    box.addEventListener('input', () => { clearTimeout(idle); mhits = window.FAMILYPED.search(box.value); mhit = 0; drawHits(); });
+    box.addEventListener('focus', () => { clearTimeout(idle); if (box.value.trim()) drawHits(); });
+    box.addEventListener('blur', () => setTimeout(() => { $('mHits').hidden = true; }, 180));
+    $('mHits').addEventListener('pointerdown', e => { const li = e.target.closest('li[data-j]'); if (li) { e.preventDefault(); pickHit(+li.dataset.j); } });
+  } else if ($('mFind')) $('mFind').parentNode.remove();
+  $('mIntro').onclick = () => { clearTimeout(idle); $('menu').classList.remove('on'); treeBg('intro'); };
   $('mBack').onclick = () => { level = 'top'; drawMenu(); focus(mside === 'c' ? 1 : 0); };
 
   const q = new URLSearchParams(location.search);
@@ -365,6 +392,6 @@
     const m = (q.get('ped') || '').match(/^([hc])(\d*)$/); if (m) mside = m[1]; level = 'side'; drawMenu(); treeBg('off'); window.FAMILYPED.open(mside, m && m[2] ? +m[2] : 1); }
   else if (q.get('tree') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'tree')); }
   else if (q.get('p') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'browse')); }
-  else if (!treeBg('intro')) menu();
+  else if ((seen() && q.get('intro') == null) || !treeBg('intro')) menu();   // the intro plays once per device; the menu has a button for it
   requestAnimationFrame(tick);
 })();
