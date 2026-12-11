@@ -124,7 +124,26 @@ window.FAMILY = {
   // Photographs matched to people by first name, surname and birth year, so they follow the person whichever
   // tree (DeWitt's or Christine's) and whichever page they appear on. From Find a Grave memorials, 2026-10-04;
   // credit stays with the contributors there.
+  // People proved after the last Ancestry export. They are put into the tree when the page loads (see the
+  // end of this file) unless the export already has someone at that place. k is the pedigree number:
+  // father = 2k, mother = 2k + 1 (Nancy Cowan is 67).
+  added: [
+    { k: 134, gen: 7, name: 'James Cowan', surname: 'Cowan', sex: 'M', years: 'c. 1761–1828', living: false,
+      born: { date: 'c. 1761', place: '' }, died: { date: '9 Sep 1828', place: 'Salem, Washington, New York' },
+      buried: 'Revolutionary Cemetery, Salem, Washington County, New York', media: [], children: 1 },
+    { k: 135, gen: 7, name: 'Mary Wright', surname: 'Wright', sex: 'F', years: 'c. 1766–1828', living: false,
+      born: { date: 'c. 1766', place: '' }, died: { date: '10 Mar 1828', place: 'Salem, Washington, New York' },
+      buried: 'Revolutionary Cemetery, Salem, Washington County, New York', media: [], children: 1 },
+    { k: 270, gen: 8, name: 'Alexander Wright', surname: 'Wright', sex: 'M', years: 'c. 1732–1830', living: false,
+      born: { date: 'c. 1732', place: '' }, died: { date: '17 Nov 1830', place: 'Salem, Washington, New York' },
+      buried: 'Revolutionary Cemetery, Salem, Washington County, New York', media: [], children: 1 },
+    { k: 271, gen: 8, name: 'Nancy', surname: '', sex: 'F', years: 'c. 1742–1815', living: false,
+      born: { date: 'c. 1742', place: '' }, died: { date: '1815', place: '' }, media: [], children: 1 },
+  ],
   gallery: [
+    { who: ['James', 'Cowan', 1761], src: 'era/alburgh-border-station-1934.jpg', cap: 'Alburgh, Vermont, on the Canadian line: the border inspection station in 1934. James Cowan was counted at Alburgh in 1810.', era: true, credit: 'U.S. Department of the Treasury · Public domain · Wikimedia Commons' },
+    { who: ['Mary', 'Wright', 1766], src: 'era/salem-ny-main-street.jpg', cap: 'Main Street, Salem, Washington County, New York, where Mary and James Cowan died in 1828.', era: true, credit: 'Daniel Case · CC BY-SA 3.0 · Wikimedia Commons' },
+    { who: ['Alexander', 'Wright', 1732], src: 'era/burgoyne-surrender-trumbull.jpg', cap: 'The surrender of General Burgoyne at Saratoga, October 1777 (John Trumbull). Burgoyne\'s advance that summer drove the settlers of Salem from their farms, Alexander Wright among them.', era: true, credit: 'John Trumbull · Public domain · Wikimedia Commons' },
     { who: ['Maurice', 'Wintrode', 1923], src: 'photos/48-maurice-wintrode-studio-portrait.jpg', cap: 'Maurice Wintrode, a studio portrait.' },
     { who: ['Maurice', 'Wintrode', 1923], src: 'photos/49-maurice-wintrode-trumpet.jpg', cap: 'Maurice with his trumpet. After the war he played in his brother-in-law Walter Bloom’s touring dance band across the Midwest, then went back to college on the GI Bill in 1946.' },
     { who: ['Maurice', 'Wintrode', 1923], src: 'photos/50-maurice-muriel-wintrode-black-hills.jpg', cap: 'Maurice and Muriel Wintrode among the pines and granite, probably in the Black Hills of South Dakota, his home state.' },
@@ -828,6 +847,10 @@ window.FAMILY = {
       did: 'Inducted 1 April 1943. Fought with the 26th Infantry of the First Division and was reported captured on 29 November 1944, in the fighting at the edge of the Hürtgen Forest (the family remembered it as the Bulge). Held at Stalag XII-A, Limburg, and Stalag IX-B; liberated in 1945 and home through Camp Shanks that June; discharged 21 December 1945. He took a master\'s at NYU and married Muriel Jackson in 1950.', src: 'WWII Prisoners of War Data File (National Archives, AAD); VA BIRLS file; Chicago Tribune, 16 June 1945; obituary (2014); draft cards.' },
   ],
   notes: [
+    { who: ['James', 'Cowan', 1761], story: "Very probably the father of Nancy Cowan, who married Winchester Briggs. His stone in the Revolutionary Cemetery at Salem, Washington County, New York, says he died in September 1828 in his 67th year, and the cemetery record calls him a soldier of the Revolution; a James Cowan is on the roll of the Cambridge regiment of the Albany County militia, though an older man of the same name lived there too. He was at Cambridge in 1790 and 1800 and at Alburgh, Vermont, on the Canadian line, in 1810, where two of his children were born. His children signed the deeds of 1831 and 1835 that tie Nancy to this family. He was probably a son of Moses Cowan, who was at Cambridge before the Revolution and died at Alburgh in 1801." },
+    { who: ['Mary', 'Wright', 1766], story: "Wife of James Cowan and very probably the mother of Nancy Cowan. Her stone at Salem, New York, reads \"Mary, wife of James Cowan, died March 10, 1828, aged 62 years\"; it gives no maiden name. She is taken to be a daughter of Alexander Wright of Salem because her children, Nancy among them, signed as his heirs at law when he died in 1830, two years after her." },
+    { who: ['Alexander', 'Wright', 1732], story: "Of Salem, Washington County, New York, called \"the Emigrant\" in the cemetery record, which also makes him a soldier of the Revolution; his service has not been found. He was settled on Turner's Patent at Salem before the war: a judge's certificate of December 1789 lists him among the settlers who had been \"obliged to quit their said farms by the incursions of the enemy\". He died on 17 November 1830, aged 98, without a proved will, and in February 1831 his heirs deeded the farm to his son Joseph. Among them were the children of his daughter Mary Cowan, including Nancy, wife of Winchester Briggs. Very probably Nancy's grandfather." },
+    { who: ['h', 271], story: "Wife of Alexander Wright of Salem, New York. The cemetery record gives her as Nancy, 1742 to 1815; her maiden name is not known." },
     { who: ['Johann', 'Wenderoth', 1705], role: 'Ship Pleasant, 1732', story: 'Baptised 11 December 1705 at Bammental, near Heidelberg. Married Anna Margaretha Strep at Meckesheim on 16 January 1732, and that September they landed at Philadelphia from the ship Pleasant. They farmed near Frederick, Maryland, where their son Johann Jacob was born in 1735. Died 1777.' },
     { who: ['Georges', 'Fritz', 0], story: 'Married Elisabeth Mumpert at Altenstadt, by Wissembourg, on 10 September 1792; ten children, among them Dominique, born 1807, who took the family to Ohio. Died at Altenstadt 21 March 1814.' },
     { who: ['Martin', 'Noullet', 1753], story: 'Of Altenstadt, Bas-Rhin. Married Maria Elizabetha Aschbacher in 1785; Barbe, born 1806, was the thirteenth of their children. Died 1807.' },
@@ -1215,3 +1238,10 @@ window.FAMILY = {
     { who: ['Madelaine', 'Werner', 0], story: "Wife of Pierre Schmitt of Oberlauterbach, Bas-Rhin, and mother of Marie Angélique, who married Antoine Philipps of Stundwiller in 1817." },
   ],
 };
+// Put the added people (FAMILY.added) into the tree, unless the Ancestry export already has someone there.
+(() => {
+  const T = window.TREE, add = (window.FAMILY || {}).added || [];
+  if (!T || !T.ancestors) return;
+  for (const p of add) if (!T.ancestors.some(a => a.k === p.k)) { T.ancestors.push(p); if (typeof T.count === 'number') T.count++; }
+  T.ancestors.sort((a, b) => a.k - b.k);
+})();
