@@ -120,9 +120,9 @@
   "voice": "Brian - Deep, Resonant and Comforting"
  },
  "h-lanarkshire-to-lower-canada": {
-  "cues": "ac603ee5985e",
-  "hash": "ac603ee5985e",
-  "secs": 92.4,
+  "cues": "19979c48a77e",
+  "hash": "19979c48a77e",
+  "secs": 90.7,
   "voice": "Brian - Deep, Resonant and Comforting"
  },
  "h-lorraine-to-the-erie-canal": {
@@ -918,9 +918,9 @@
   "voice": "Brian - Deep, Resonant and Comforting"
  },
  "t-today-dewitt-christine": {
-  "cues": "dd4c8e3e84fa",
-  "hash": "dd4c8e3e84fa",
-  "secs": 7.4,
+  "cues": "e1fb18570d5b",
+  "hash": "e1fb18570d5b",
+  "secs": 7.6,
   "voice": "Brian - Deep, Resonant and Comforting"
  },
  "v-map-c": {
@@ -930,9 +930,9 @@
   "voice": "Brian - Deep, Resonant and Comforting"
  },
  "v-map-h": {
-  "cues": "5205e2b14480",
-  "hash": "5205e2b14480",
-  "secs": 46.5,
+  "cues": "e83b3bb5db08",
+  "hash": "e83b3bb5db08",
+  "secs": 44.1,
   "voice": "Brian - Deep, Resonant and Comforting"
  }
 }
