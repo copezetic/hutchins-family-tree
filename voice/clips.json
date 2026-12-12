@@ -821,6 +821,534 @@
   "secs": 30.1,
   "voice": "Brian - Deep, Resonant and Comforting"
  },
+ "r-c-alsace-and-bavaria-to-the-prairie": {
+  "cues": "29267e6ec70b",
+  "hash": "29267e6ec70b",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-dakota": {
+  "cues": "3f8ed465b4e1",
+  "hash": "3f8ed465b4e1",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-luga": {
+  "cues": "c07426a41627",
+  "hash": "c07426a41627",
+  "secs": 5.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-paterson": {
+  "cues": "1a6da70af248",
+  "hash": "1a6da70af248",
+  "secs": 5.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-the-adams-county-border-country": {
+  "cues": "fc04152b28ad",
+  "hash": "fc04152b28ad",
+  "secs": 7.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-the-dp-years": {
+  "cues": "a4e07d033227",
+  "hash": "a4e07d033227",
+  "secs": 4.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-the-irish-of-brooklyn": {
+  "cues": "577ba2146a84",
+  "hash": "577ba2146a84",
+  "secs": 4.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-the-palatines": {
+  "cues": "f37cb291b642",
+  "hash": "f37cb291b642",
+  "secs": 6.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-c-west-by-rail": {
+  "cues": "725d40968556",
+  "hash": "725d40968556",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-a-farmers-war": {
+  "cues": "a1d04e2bcf31",
+  "hash": "a1d04e2bcf31",
+  "secs": 5.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-coal-over-the-mountain": {
+  "cues": "00573634c344",
+  "hash": "00573634c344",
+  "secs": 4.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-connecticut-to-the-finger-lakes": {
+  "cues": "498b77c83ff6",
+  "hash": "498b77c83ff6",
+  "secs": 4.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-dorset-to-salem": {
+  "cues": "990879890b81",
+  "hash": "990879890b81",
+  "secs": 5.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-lanarkshire-to-lower-canada": {
+  "cues": "72a4af9a9261",
+  "hash": "72a4af9a9261",
+  "secs": 4.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-lorraine-to-the-erie-canal": {
+  "cues": "295a33b723e8",
+  "hash": "295a33b723e8",
+  "secs": 2.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-north-to-the-canadian-line": {
+  "cues": "8c4de5a04726",
+  "hash": "8c4de5a04726",
+  "secs": 4.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-pennsylvania-german-country": {
+  "cues": "81608fb1050c",
+  "hash": "81608fb1050c",
+  "secs": 4.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-the-cooper-who-stayed": {
+  "cues": "fbecc36454f7",
+  "hash": "fbecc36454f7",
+  "secs": 5.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-the-great-migration": {
+  "cues": "3f51a6b243f9",
+  "hash": "3f51a6b243f9",
+  "secs": 3.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-the-north-country": {
+  "cues": "fe90cb829bd2",
+  "hash": "fe90cb829bd2",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-h-vermont-kerry-and-bavaria": {
+  "cues": "4abf220e55b8",
+  "hash": "4abf220e55b8",
+  "secs": 4.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-alex-kuleshowa-evdochia-brill": {
+  "cues": "66f16ca29ccf",
+  "hash": "66f16ca29ccf",
+  "secs": 6.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-alexander-maksimow-carol-wintrode": {
+  "cues": "ed82bd481e7f",
+  "hash": "ed82bd481e7f",
+  "secs": 1.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-alexander-maksimow-helga-hansen": {
+  "cues": "99dd440405f0",
+  "hash": "99dd440405f0",
+  "secs": 3.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-allen-dana-hutchins-maryette-f-briggs": {
+  "cues": "4bc6dd0f434d",
+  "hash": "4bc6dd0f434d",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-allen-dewitt-hutchins-sarah-snyder-hutchins": {
+  "cues": "15821389ea19",
+  "hash": "15821389ea19",
+  "secs": 1.6,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-andreas-eschbach-tessime-eschbach": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-antoine-casper-marie-anne-fischer": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-antoine-philipps-marie-angelique-schmitt": {
+  "cues": "b19f4f630ec1",
+  "hash": "b19f4f630ec1",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-benjamin-eaton-sarah-hoskins": {
+  "cues": "0866a5767153",
+  "hash": "0866a5767153",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-casper-schmitt-anna-ziegler": {
+  "cues": "b19f4f630ec1",
+  "hash": "b19f4f630ec1",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-clarence-robert-hutchins-jeanette-margaret-watson": {
+  "cues": "682d3e99bbb1",
+  "hash": "682d3e99bbb1",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-constant-southworth-elizabeth-collier": {
+  "cues": "3396d019334c",
+  "hash": "3396d019334c",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-constant-southworth-mary-porter": {
+  "cues": "902f5f031a43",
+  "hash": "902f5f031a43",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-constant-southworth-ruth-peckham": {
+  "cues": "a5ae7d5f5a01",
+  "hash": "a5ae7d5f5a01",
+  "secs": 5.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-cyrel-hutchins-betsey-stearns": {
+  "cues": "55288ab475e7",
+  "hash": "55288ab475e7",
+  "secs": 3.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-dana-hutchins-olive-smith": {
+  "cues": "5e35ff5e9e3d",
+  "hash": "5e35ff5e9e3d",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-dewitt-allen-hutchins-barbara-hammond-hutchins": {
+  "cues": "98add4cfe3bd",
+  "hash": "98add4cfe3bd",
+  "secs": 2.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-dewitt-allen-hutchins-grace-southworth": {
+  "cues": "1548ae89c7d6",
+  "hash": "1548ae89c7d6",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-dominick-fritz-barbara-noullet": {
+  "cues": "b19f4f630ec1",
+  "hash": "b19f4f630ec1",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-edward-clinton-wintrode-anna-m-ogden": {
+  "cues": "81d7fefc163e",
+  "hash": "81d7fefc163e",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-edward-southworth-alice-carpenter": {
+  "cues": "92b56cbded79",
+  "hash": "92b56cbded79",
+  "secs": 5.6,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francis-charles-ogden-elizabeth-polly": {
+  "cues": "363e4a25464b",
+  "hash": "363e4a25464b",
+  "secs": 6.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francis-eaton-christian-penn": {
+  "cues": "f9556fa17228",
+  "hash": "f9556fa17228",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francis-frank-fritz-catharine-schmidt": {
+  "cues": "363e4a25464b",
+  "hash": "363e4a25464b",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francis-frank-m-staebell-sr-margaretha-phillips": {
+  "cues": "363e4a25464b",
+  "hash": "363e4a25464b",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francis-patrick-jackson-catherine-frances-duffy": {
+  "cues": "e4b62c0fa56a",
+  "hash": "e4b62c0fa56a",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francis-southworth-nancy-hunter": {
+  "cues": "0cb3023046ec",
+  "hash": "0cb3023046ec",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-franciscus-antonius-philipps-anna-margretha-klehammer": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-francois-staebell-marie-anne-casper": {
+  "cues": "b19f4f630ec1",
+  "hash": "b19f4f630ec1",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-george-hutchins-alice": {
+  "cues": "f4d7c0ab3967",
+  "hash": "f4d7c0ab3967",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-george-soule-deborah": {
+  "cues": "0866a5767153",
+  "hash": "0866a5767153",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-george-soule-mary-buckett": {
+  "cues": "f9556fa17228",
+  "hash": "f9556fa17228",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-george-winebrenner-sarah-patterson": {
+  "cues": "b19f4f630ec1",
+  "hash": "b19f4f630ec1",
+  "secs": 6.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-georges-fritz-elisabeth-mumpert": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-harry-oscar-wintrode-elizabeth-mary-fritz": {
+  "cues": "1797905ad1fa",
+  "hash": "1797905ad1fa",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-hugh-hutchins-mary-knight": {
+  "cues": "e11fce7eb8dc",
+  "hash": "e11fce7eb8dc",
+  "secs": 3.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-joannes-jacob-staebell-catherine-casper": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-johann-adam-winterode-maria-magdalena-ashbaugh": {
+  "cues": "b19f4f630ec1",
+  "hash": "b19f4f630ec1",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-johann-caspar-wenderoth-anna-margaretha-strep": {
+  "cues": "e8ae0d58d211",
+  "hash": "e8ae0d58d211",
+  "secs": 5.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-johann-george-winebrenner-sr": {
+  "cues": "6074c5eac4d9",
+  "hash": "6074c5eac4d9",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-johann-jacob-winteroth-anna-barb-winderroth": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-john-alden-priscilla-mullins": {
+  "cues": "92b56cbded79",
+  "hash": "92b56cbded79",
+  "secs": 5.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-john-lawrence-fritz-mary-ann-staebell": {
+  "cues": "81d7fefc163e",
+  "hash": "81d7fefc163e",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-joseph-holloway-hannah-soule-4": {
+  "cues": "b039ce1a8846",
+  "hash": "b039ce1a8846",
+  "secs": 5.6,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-karl-otto-paul-hansen-martha-helene-stiefes": {
+  "cues": "09d4a0da3727",
+  "hash": "09d4a0da3727",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-lawrence-southwick-cassandra-burnell": {
+  "cues": "1af9485431f8",
+  "hash": "1af9485431f8",
+  "secs": 6.2,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-louis-jackson-minnie-palmer": {
+  "cues": "0fab693f5463",
+  "hash": "0fab693f5463",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-martin-noullet-maria-elisabeth-aschbacher": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 5.9,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-mathew-hutchins-marjore-hutchins": {
+  "cues": "48757cff90c3",
+  "hash": "48757cff90c3",
+  "secs": 3.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-mathew-hutchins-marjorie-joanna-hutchins": {
+  "cues": "099cc5f1554a",
+  "hash": "099cc5f1554a",
+  "secs": 3.6,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-maurice-charles-wintrode-muriel-frances-jackson": {
+  "cues": "b9c76ef13fd4",
+  "hash": "b9c76ef13fd4",
+  "secs": 3.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-nathaniel-southworth-mary-torrey": {
+  "cues": "548f9749a7ea",
+  "hash": "548f9749a7ea",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-pierre-schmitt-madelaine-werner": {
+  "cues": "b8ca2f74fcb9",
+  "hash": "b8ca2f74fcb9",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-rev-john-wilson-elizabeth-mansfield": {
+  "cues": "92b56cbded79",
+  "hash": "92b56cbded79",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-rev-john-wilson-sarah-hooker": {
+  "cues": "3396d019334c",
+  "hash": "3396d019334c",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-rev-thomas-hooker-susanna": {
+  "cues": "92b56cbded79",
+  "hash": "92b56cbded79",
+  "secs": 5.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-robert-hinsdale-ann": {
+  "cues": "672ce5c817d5",
+  "hash": "672ce5c817d5",
+  "secs": 5.8,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-samuel-wintrode-sarah-ann-weinbrenner": {
+  "cues": "363e4a25464b",
+  "hash": "363e4a25464b",
+  "secs": 6.1,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-sergeant-abraham-doolittle-abigail-moss": {
+  "cues": "0da8744fd680",
+  "hash": "0da8744fd680",
+  "secs": 5.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-thomas-hutchins-abigail-pierce": {
+  "cues": "df12d99b7a1e",
+  "hash": "df12d99b7a1e",
+  "secs": 3.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-thomas-hutchins-priscilla-dana": {
+  "cues": "3ade84b68212",
+  "hash": "3ade84b68212",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-thomas-hutchins-sarah-southwick": {
+  "cues": "ab025b455217",
+  "hash": "ab025b455217",
+  "secs": 3.5,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-valentin-maksimow-zinaida-kuleshowa": {
+  "cues": "8379eb741ea9",
+  "hash": "8379eb741ea9",
+  "secs": 5.4,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-william-mullins-alice": {
+  "cues": "1af9485431f8",
+  "hash": "1af9485431f8",
+  "secs": 6.3,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-william-pabodie-elizabeth-alden": {
+  "cues": "3396d019334c",
+  "hash": "3396d019334c",
+  "secs": 6.0,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-william-soule-hannah-eaton": {
+  "cues": "37eb1f35c0c4",
+  "hash": "37eb1f35c0c4",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
+ "r-p-william-southworth-rebecca-pabodie": {
+  "cues": "6ffe9a69e363",
+  "hash": "6ffe9a69e363",
+  "secs": 5.7,
+  "voice": "Brian - Deep, Resonant and Comforting"
+ },
  "t-both-sides-the-mayflower": {
   "cues": "f235a8f6f2a0",
   "hash": "f235a8f6f2a0",
