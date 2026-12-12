@@ -174,8 +174,9 @@
     const f = Math.min(1, (now - started) / dwell); $('sBar').style.width = (f * 100).toFixed(2) + '%';
     if (scenes[n] && scenes[n].type !== 'vis' && !docOn) F.crawl($('sText'), f);
     if (docOn && cued && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
-      const t = NARR.time(), total = NARR.dur(scenes[n].voice) || 60; let want = 0;
-      cued.ph.forEach((p, q) => { if (!q) return; let w = p.at ? NARR.when(p.at) : Infinity; if (w === -1) return; if (w === Infinity) w = total * q / cued.ph.length; if (w - .4 <= t) want = q; });
+      const t = NARR.time(), total = NARR.dur(scenes[n].voice) || 60; let want = 0, since = 0;
+      cued.ph.forEach((p, q) => { if (!q) return; let w = p.at ? NARR.when(p.at) : Infinity; if (w === -1) return; if (w === Infinity) w = total * q / cued.ph.length; if (w - .4 <= t) { want = q; since = t - w; } });
+      if (want && since > 18) want = 0;   // a picture for one remark gives way to the chapter's own once the story has moved on
       if (want !== cued.j) { cued.figs[cued.j].classList.remove('on'); cued.figs[want].classList.add('on'); cued.j = want; } }
     if (docOn) { const c = NARR.cue(), cap = $('sCap'); if (c !== capNow) { capNow = c; cap.classList.remove('on'); if (c) { cap.textContent = c; void cap.offsetWidth; cap.classList.add('on'); } } }
     if (f >= 1) { if (n < scenes.length - 1) step(1); else { dwell = 0; setTimeout(() => on && menu(), 6000); } }
@@ -391,6 +392,8 @@
 
   const q = new URLSearchParams(location.search);
   const qs = q.get('side'); if (qs === 'h' || qs === 'c') { mside = qs; level = 'side'; }
+  const qa = q.get('at');   // ?at=h-the-great-migration opens the film at that chapter (after a tap, so the reading can start)
+  if (qa) addEventListener('pointerdown', function go() { removeEventListener('pointerdown', go, true); for (const m of ['h', 'c']) { start(m); const j = scenes.findIndex(s => s.voice === qa); if (j >= 0) { n = j; show(); return; } } }, true);
   if (q.get('scenes') != null) {   // scripts/family-voice.py: every scene that is read aloud, as the film builds them
     const all = []; for (const m of ['both', 'h', 'c']) { mode = m; all.push(...voiced(opened(m, build(m))).map(s => s.type === 'vis' ? { voice: s.voice, type: 'vis', title: '', story: s.say } : s)); }
     for (const [id, mp] of Object.entries(D.maps || {})) (mp.steps || []).forEach((st, j) => all.push({ voice: `m-${id}-${j}`, type: 'vis', title: '', story: st.t }));

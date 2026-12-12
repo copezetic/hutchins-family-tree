@@ -46,9 +46,11 @@
     // the caption being spoken now ('' between them, and while the title is read)
     cue() { if (!cur || !cues) return ''; const t = el.currentTime; let s = ''; for (const c of cues) { if (c[0] <= t) s = c[1]; else break; } return s; },
     // seconds into the current reading at which a phrase is spoken (-1 until the captions are in, Infinity when it is not there)
-    when(phrase) { if (!cur || !cues) return -1; const n = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), want = n(phrase);
-      for (let j = 0; j < cues.length; j++) { const here = n(cues[j][1]), two = here + ' ' + n((cues[j + 1] || [0, ''])[1]);
-        if (here.includes(want)) return cues[j][0]; if (two.includes(want)) return cues[j + 1][0]; } return Infinity; },
+    when(phrase) { if (!cur || !cues) return -1; const n = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), want = n(phrase), end = (CLIPS[cur] || [])[1] || 0;
+      // the words of the whole reading, each given a time by its place within its caption
+      let all = '', at = []; cues.forEach((c, j) => { const w = n(c[1]).split(' ').filter(Boolean), nx = j + 1 < cues.length ? cues[j + 1][0] : Math.max(end, c[0] + 4);
+        w.forEach((x, q) => { at.push([all.length + (all ? 1 : 0), c[0] + (nx - c[0]) * q / w.length]); all += (all ? ' ' : '') + x; }); });
+      const i = all.indexOf(want); if (i < 0) return Infinity; let t = Infinity; for (const [pos, sec] of at) { if (pos <= i) t = sec; else break; } return t; },
     time: () => cur ? el.currentTime : 0,
     key, has: k => !!CLIPS[k], dur: k => (CLIPS[k] || [])[1] || 0, play, stop, toggle,
     pause(b) { if (!cur) return; if (b) el.pause(); else { const p = el.play(); if (p && p.catch) p.catch(() => {}); } },
