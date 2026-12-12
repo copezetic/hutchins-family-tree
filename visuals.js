@@ -79,7 +79,7 @@
   const P = {
     'Broadwindsor': [-2.80, 50.82], 'Salem, MA': [-70.90, 42.52], 'Dudley, MA': [-71.93, 42.05], 'Pomfret, CT': [-71.96, 41.90],
     'Vermont': [-72.6, 44.1], 'Fort Covington, NY': [-74.49, 44.99], 'Saranac, NY': [-73.74, 44.64], 'Malone, NY': [-74.29, 44.85], 'Stamford, CT': [-73.54, 41.05],
-    'Bangor, NY': [-74.39, 44.81], 'Dalserf, Scotland': [-3.92, 55.73], 'Trout River, Quebec': [-74.30, 45.01],
+    'Bangor, NY': [-74.39, 44.81], 'Blantyre, Scotland': [-4.09, 55.79], 'Trout River, Quebec': [-74.30, 45.01],
     'Switzerland': [7.45, 46.95], 'Northampton, PA': [-75.50, 40.69], 'Milton, PA': [-76.85, 41.01], 'Watsontown, PA': [-76.86, 41.08],
     'Mount Lebanon, PA': [-80.05, 40.37], 'Washington, DC': [-77.04, 38.90],
     'DeWitt, NY': [-76.07, 43.03], 'Syracuse, NY': [-76.15, 43.05], 'Olean, NY': [-78.43, 42.08], 'New Kensington, PA': [-79.76, 40.57],
@@ -96,7 +96,7 @@
   const ROUTES = {
     h: [
       { name: 'Hutchins', color: '#d8b46a', stops: [['Broadwindsor', 1532], ['Salem, MA', 1712], ['Dudley, MA', 1747], ['Pomfret, CT', 1770], ['Vermont', 1795], ['Malone, NY', 1818], ['Fort Covington, NY', 1847], ['Saranac, NY', 1918], ['Stamford, CT', 1985]] },
-      { name: 'Watson', color: '#9fbf9f', stops: [['Dalserf, Scotland', 1797], ['Trout River, Quebec', 1825], ['Saranac, NY', 1918]] },
+      { name: 'Watson', color: '#9fbf9f', stops: [['Blantyre, Scotland', 1794], ['Trout River, Quebec', 1825], ['Saranac, NY', 1918]] },
       { name: 'Southworth', color: '#cfd9a8', stops: [['Leiden', 1613], ['Plymouth, MA', 1628], ['Duxbury, MA', 1640], ['Little Compton, RI', 1686], ['Mansfield, CT', 1720], ['South Kingstown, RI', 1791], ['Weybridge, VT', 1800], ['Bangor, NY', 1835], ['Fort Covington, NY', 1870]] },
       { name: 'Soule', color: '#e6d39a', stops: [['Plymouth, England', 1620], ['Plymouth, MA', 1620], ['Duxbury, MA', 1639], ['Dartmouth, MA', 1671], ['Wayne County, PA', 1767], ['Slate Hill, NY', 1801], ['Atlantic City, NJ', 1894], ['Mount Lebanon, PA', 1929]] },
       { name: 'Bucher', color: '#c99a86', stops: [['Switzerland', 1808], ['Northampton, PA', 1827], ['Milton, PA', 1850], ['Watsontown, PA', 1889], ['Mount Lebanon, PA', 1934], ['Washington, DC', 1954]] },
