@@ -10,6 +10,23 @@
   const town = p => (p || '').split(',').slice(0, 2).join(',').trim();
   const uniq = list => list.filter((x, j) => list.findIndex(y => y.src === x.src) === j);
 
+  // how a person or couple is related to DeWitt or Christine, said aloud before the scene is read:
+  // "DeWitt’s 3rd great-grandparents, on his father’s side, through his grandfather DeWitt Hutchins."
+  const WHO = { h: 'DeWitt', c: 'Christine' };
+  function relOf(side, k, both) {
+    const g = gen(k), one = kin(k), two = one.replace(/(father|mother)$/, 'parents'), v = k > 3 ? (side === 'h' && !(k & (k - 1)) ? 'in the Hutchins line' : F.via(side, k)) : '';
+    const tail = g === 2 ? `, ${side === 'c' ? 'her' : 'his'} ${k >> 1 === 2 ? 'father' : 'mother'}’s parents` : v ? ', ' + v.charAt(0).toLowerCase() + v.slice(1) : '';
+    return `${WHO[side]}’s ${both ? two : one}${both ? tail : g === 2 ? `, ${side === 'c' ? 'her' : 'his'} ${k >> 1 === 2 ? 'father' : 'mother'}’s ${k % 2 ? 'mother' : 'father'}` : tail}.`;
+  }
+  const BRK = { Snyder: 3, Doolittle: 13, Bucher: 7, Muir: 15, Hammond: 5, Watson: 9, Southworth: 17 };
+  function chapterRel(side, at) {
+    const M = side === 'c' ? C : A;
+    if (typeof at === 'number') { const a = M[at], w = M[at ^ 1]; if (!a) return '';
+      return `In the time of ${relOf(side, at, !!w).slice(0, -1).replace(/,.*$/, '')}, ${[a, w].filter(Boolean).map(p => p.name.replace(/\s*["“(].*?["”)]/g, '')).join(' and ')}.`; }
+    const v = BRK[at]; if (v && M[v]) return `The ${at}s: the family of ${WHO[side]}’s ${kin(v)}${M[v].living ? '' : ', ' + M[v].name}.`;
+    return at === 'Puritans' ? `Among ${WHO[side]}’s ancestors of the 1630s.` : '';
+  }
+
   // one scene per couple: the line's man (or woman) at k, the spouse at k ^ 1
   function couple(M, k, side) {
     const a = M[k], w = M[k ^ 1]; if (!a) return null;
@@ -22,13 +39,13 @@
     const kick = side === 'h' ? `Generation ${roman(line.length - gen(k))} · DeWitt's ${k === 1 ? 'self' : kin(k)}` : `Christine's ${kin(k)}`;
     const place = a.living ? '' : ((a.born || {}).place || '').split(',')[0].trim();
     const via = k > 3 ? F.via(side, k) : '';
-    return { type: 'people', kick, via, name: a.name + (w ? ` <i>&amp;</i> ${w.name}` : ''), lines, story: story || auto, photos, place };
+    return { type: 'people', kick, via, rel: k > 1 ? relOf(side, k, !!w) : '', name: a.name + (w ? ` <i>&amp;</i> ${w.name}` : ''), lines, story: story || auto, photos, place };
   }
 
   const FV = () => window.FAMILYVIS || {};
   // the history chapters that play before a generation (or, on DeWitt's side, before a branch line)
   const HIST = (side, at) => (D.history || []).filter(h => h.side === side && h.at === at)
-    .flatMap(h => [{ type: 'people', chapter: true, voice: window.FAMILYNARR && window.FAMILYNARR.key(side, h.title), kick: h.kick, name: h.title, lines: h.lines || [], story: h.story, photos: (h.photos || []).map(F.credited), place: h.place }]
+    .flatMap((h, j) => [{ type: 'people', chapter: true, rel: h.rel || (j ? '' : chapterRel(side, at)), voice: window.FAMILYNARR && window.FAMILYNARR.key(side, h.title), kick: h.kick, name: h.title, lines: h.lines || [], story: h.story, photos: (h.photos || []).map(F.credited), place: h.place }]
       // a chapter with an event map plays it next: the place close up, with the family pins
       .concat(h.map && (D.maps || {})[h.map] ? [{ type: 'vis', vis: 'event', id: h.map, side, kick: 'On the ground', title: D.maps[h.map].title, dwell: 1000 }] : []));
   function hScenes(withTitle) {
@@ -163,9 +180,11 @@
       if (ph.length > 1) timer = setInterval(() => { if (paused) return; figs[j].classList.remove('on'); j = (j + 1) % figs.length; figs[j].classList.add('on'); }, per); };
     cycle(); started = performance.now();
     // a chapter with a recording is read aloud: the scene then lasts as long as the reading, plus a breath
-    if (sc.voice && NARR.has(sc.voice)) sayT = setTimeout(() => { if (on && !paused && scenes[n] === sc) NARR.play(sc.voice, {
+    const rv = sc.rel && sc.voice && NARR.has('r-' + sc.voice) ? 'r-' + sc.voice : '';   // the relationship, said first
+    const read = () => { if (on && scenes[n] === sc) NARR.play(sc.voice, {
       onstart: secs => { const need = performance.now() - started + secs * 1000 + 2500; dwell = docOn ? Math.max(need, sc.opening ? 0 : ph.length * 6500, 9000) : Math.max(dwell, need); if (docOn) cycle(); },
-      onfail: () => { if (scenes[n] === sc) { docOn = false; clearTimeout(openT); el.classList.remove('doc', 'open', 'closing'); } } }); }, 1100);
+      onfail: () => { if (scenes[n] === sc) { docOn = false; clearTimeout(openT); el.classList.remove('doc', 'open', 'closing'); } } }); };
+    if (sc.voice && NARR.has(sc.voice)) sayT = setTimeout(() => { if (on && !paused && scenes[n] === sc) { if (rv) NARR.play(rv, { onend: read, onfail: read }); else read(); } }, 1100);
   }
   function step(d) { n = Math.max(0, Math.min(scenes.length - 1, n + d)); show(); }
   function tick(now) {
@@ -173,7 +192,7 @@
     if (!on || paused || !dwell) return;
     const f = Math.min(1, (now - started) / dwell); $('sBar').style.width = (f * 100).toFixed(2) + '%';
     if (scenes[n] && scenes[n].type !== 'vis' && !docOn) F.crawl($('sText'), f);
-    if (docOn && cued && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
+    if (docOn && cued && NARR.now() === scenes[n].voice && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
       const t = NARR.time(), total = NARR.dur(scenes[n].voice) || 60; let want = 0, since = 0;
       cued.ph.forEach((p, q) => { if (!q) return; let w = p.at ? NARR.when(p.at) : Infinity; if (w === -1) return; if (w === Infinity) w = total * q / cued.ph.length; if (w - .4 <= t) { want = q; since = t - w; } });
       if (want && since > 18) want = 0;   // a picture for one remark gives way to the chapter's own once the story has moved on
@@ -396,6 +415,7 @@
   if (qa) addEventListener('pointerdown', function go() { removeEventListener('pointerdown', go, true); for (const m of ['h', 'c']) { start(m); const j = scenes.findIndex(s => s.voice === qa); if (j >= 0) { n = j; show(); return; } } }, true);
   if (q.get('scenes') != null) {   // scripts/family-voice.py: every scene that is read aloud, as the film builds them
     const all = []; for (const m of ['both', 'h', 'c']) { mode = m; all.push(...voiced(opened(m, build(m))).map(s => s.type === 'vis' ? { voice: s.voice, type: 'vis', title: '', story: s.say } : s)); }
+    all.filter(s => s.rel && s.voice).forEach(s => all.push({ voice: 'r-' + s.voice, type: 'vis', title: '', story: s.rel }));
     for (const [id, mp] of Object.entries(D.maps || {})) (mp.steps || []).forEach((st, j) => all.push({ voice: `m-${id}-${j}`, type: 'vis', title: '', story: st.t }));
     (D.overview || []).forEach(c => all.push({ voice: NARR.key('i', c.title), type: 'vis', title: '', story: c.say }));
     const pre = document.createElement('pre'); pre.id = 'scenesJson';

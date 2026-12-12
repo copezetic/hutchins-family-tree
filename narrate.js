@@ -51,7 +51,7 @@
       let all = '', at = []; cues.forEach((c, j) => { const w = n(c[1]).split(' ').filter(Boolean), nx = j + 1 < cues.length ? cues[j + 1][0] : Math.max(end, c[0] + 4);
         w.forEach((x, q) => { at.push([all.length + (all ? 1 : 0), c[0] + (nx - c[0]) * q / w.length]); all += (all ? ' ' : '') + x; }); });
       const i = all.indexOf(want); if (i < 0) return Infinity; let t = Infinity; for (const [pos, sec] of at) { if (pos <= i) t = sec; else break; } return t; },
-    time: () => cur ? el.currentTime : 0,
+    time: () => cur ? el.currentTime : 0, now: () => cur,
     key, has: k => !!CLIPS[k], dur: k => (CLIPS[k] || [])[1] || 0, play, stop, toggle,
     pause(b) { if (!cur) return; if (b) el.pause(); else { const p = el.play(); if (p && p.catch) p.catch(() => {}); } },
     button: k => CLIPS[k] ? `<button class="listen" data-k="${k}">▶ Listen</button>` : '',
