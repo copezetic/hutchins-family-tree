@@ -36,6 +36,7 @@
       `<div class="xtx"><p class="kick">${label(side, k)}</p>${k > 3 ? `<p class="via">${F.via(side, k)}</p>` : ''}<h2>${a.name}</h2>` +
       `<p class="meta">${a.living ? (yr(a) ? 'Born ' + yr(a) : '') : [a.born && (a.born.date || a.born.place) ? `<span>born</span> ${[a.born.date, place(a)].filter(Boolean).join(', ')}` : '', a.died && (a.died.date || a.died.place) ? `<span>died</span> ${[a.died.date, (a.died.place || '').split(',').slice(0, 2).join(',')].filter(Boolean).join(', ')}` : ''].filter(Boolean).join('<br>')}</p>` +
       ((a.siblings || []).length ? `<p class="sb"><span>Brothers and sisters</span> ${F.sibs(a)}</p>` : '') +
+      (F.fact(a) ? `<p class="xfact">${F.fact(a)}</p>` : '') +
       (storyOf(side, k) ? `<p class="st${storyOf(side, k).length > 600 ? ' long' : ''}">${storyOf(side, k)}</p>` : '') + `</div>`;
     $('xSide').innerHTML = spouse && T[spouse[0]][spouse[1]] ? `<span>${k === 1 ? 'married to' : 'with'}</span>` + card(spouse[0], spouse[1], 's') : '';
     $('xDown').innerHTML = child ? `<span>▼ back to</span>${card(side, child, 'd')}` : '';

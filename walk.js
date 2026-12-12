@@ -101,7 +101,7 @@
       { type: 'title', kick: 'Today', title: 'DeWitt <i>&amp;</i> Christine', sub: `Married on ${m}: two family trees, ${T.ancestors.length + (SP ? SP.ancestors.length : 0)} ancestors, joined.` }].filter(Boolean);
   }
 
-  let scenes = [], n = 0, paused = false, started = 0, dwell = 0, timer = null, on = false;
+  let scenes = [], n = 0, paused = false, started = 0, dwell = 0, timer = null, on = false, cued = null;
   let visStop = null, sayT = 0, openT = 0, capNow = '', docOn = false;
   const plain = s => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
   // every title card and every couple has a reading too, keyed by its words
@@ -158,7 +158,8 @@
       : `<p class="kick">${sc.kick}</p>${sc.via ? `<p class="via">${sc.via}</p>` : ''}<h2>${sc.name}</h2>${sc.lines.map(l => `<p class="ln">${l}</p>`).join('')}${sc.story ? `<p class="sub${sc.story.length > 600 ? ' long' : ''}">${sc.story}</p>` : ''}`;
     $('sCount').textContent = `${n + 1} / ${scenes.length}`; $('sText').scrollTop = 0; delete $('sText').dataset.hand;
     let j = 0; const figs = $('sPhoto').querySelectorAll('figure');
-    const cycle = () => { clearInterval(timer); const per = Math.max(sc.opening ? 4500 : 6500, dwell / Math.max(1, ph.length)); $('sPhoto').style.setProperty('--kb', Math.round(per + 2500) + 'ms');
+    cued = docOn && ph.length > 1 && ph.some(p => p.at) ? { ph, figs, j: 0 } : null;
+    const cycle = () => { clearInterval(timer); if (cued) { $('sPhoto').style.setProperty('--kb', '24000ms'); return; } const per = Math.max(sc.opening ? 4500 : 6500, dwell / Math.max(1, ph.length)); $('sPhoto').style.setProperty('--kb', Math.round(per + 2500) + 'ms');
       if (ph.length > 1) timer = setInterval(() => { if (paused) return; figs[j].classList.remove('on'); j = (j + 1) % figs.length; figs[j].classList.add('on'); }, per); };
     cycle(); started = performance.now();
     // a chapter with a recording is read aloud: the scene then lasts as long as the reading, plus a breath
@@ -172,6 +173,10 @@
     if (!on || paused || !dwell) return;
     const f = Math.min(1, (now - started) / dwell); $('sBar').style.width = (f * 100).toFixed(2) + '%';
     if (scenes[n] && scenes[n].type !== 'vis' && !docOn) F.crawl($('sText'), f);
+    if (docOn && cued && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
+      const t = NARR.time(), total = NARR.dur(scenes[n].voice) || 60; let want = 0;
+      cued.ph.forEach((p, q) => { if (!q) return; let w = p.at ? NARR.when(p.at) : Infinity; if (w === -1) return; if (w === Infinity) w = total * q / cued.ph.length; if (w - .4 <= t) want = q; });
+      if (want !== cued.j) { cued.figs[cued.j].classList.remove('on'); cued.figs[want].classList.add('on'); cued.j = want; } }
     if (docOn) { const c = NARR.cue(), cap = $('sCap'); if (c !== capNow) { capNow = c; cap.classList.remove('on'); if (c) { cap.textContent = c; void cap.offsetWidth; cap.classList.add('on'); } } }
     if (f >= 1) { if (n < scenes.length - 1) step(1); else { dwell = 0; setTimeout(() => on && menu(), 6000); } }
   }

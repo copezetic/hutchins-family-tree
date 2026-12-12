@@ -404,6 +404,8 @@
     .xtx { align-self:center; } .xtx .kick { color:var(--brass); font-size:1.8vmin; letter-spacing:.3em; text-transform:uppercase; } .xtx .via { color:#ddd5bf; font-style:italic; font-size:2vmin; margin-top:.5vmin; }
     .xtx h2 { font-size:5vmin; line-height:1.05; margin:1vmin 0 1.4vmin; font-weight:600; } .xtx .meta { color:var(--brass); font-size:2.1vmin; font-style:italic; line-height:1.45; }
     .xtx .meta span { color:var(--dim); font-style:normal; } .xtx .st { margin-top:1.8vmin; font-size:2.2vmin; line-height:1.45; color:#ddd5bf; max-height:46vmin; overflow-y:auto; scrollbar-width:thin; padding-right:1vmin; }
+    .xtx .xfact { margin-top:1.6vmin; padding-left:1.4vmin; border-left:3px solid var(--brass); color:var(--paper); font-style:italic; font-size:2.3vmin; line-height:1.4; }
+    @media (max-width:900px) { .xtx .xfact { font-size:16.5px; padding-left:10px; } }
     @media (min-width:901px) and (orientation:landscape) { .xtx .st.long { font-size:1.75vmin; max-height:60vmin; } }
     .xside, .xdown { display:flex; flex-direction:column; justify-content:center; gap:1vmin; } .xdown { flex-direction:row; align-items:center; justify-content:center; gap:2vmin; }
     .xside span, .xdown span { color:var(--dim); font-size:1.7vmin; font-style:italic; } .xdown .xc { min-width:36vmin; }
@@ -530,6 +532,8 @@
     .ppanel h2 { font-size:30px; line-height:1.08; font-weight:600; margin:6px 0 10px; }
     .prole { display:inline-block; padding:3px 12px; border:1px solid rgba(159,191,159,.5); border-radius:999px; color:var(--sage); font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; }
     .pmeta { color:#ddd5bf; font-size:16px; line-height:1.5; } .pmeta div { margin:4px 0; display:grid; grid-template-columns:70px 1fr; } .pmeta span { color:var(--dim); font-style:italic; }
+    .pfact { margin-top:14px; padding:11px 14px 12px; border:1px solid rgba(216,198,144,.35); border-radius:10px; background:rgba(216,198,144,.07); color:var(--paper); font-size:17.5px; line-height:1.45; font-style:italic; }
+    .pfact span { display:block; color:var(--brass); font-style:normal; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; margin-bottom:4px; }
     .pstory { margin-top:14px; font-size:17px; line-height:1.55; color:#ddd5bf; }
     .psvc { margin-top:14px; padding:12px 14px; border-left:3px solid var(--brass); background:rgba(216,198,144,.06); border-radius:0 10px 10px 0; }
     .psvc b { display:block; color:var(--brass); font-size:15px; } .psvc span { display:block; color:#cfc6ae; font-size:14px; margin:3px 0 6px; } .psvc p { font-size:15px; line-height:1.5; color:#ddd5bf; }
@@ -690,19 +694,19 @@
     <div class="sbar"><i id="sBar"></i></div>
   </div>
   <script src="tree.js?v=34"></script>
-  <script src="data.js?v=194"></script>
+  <script src="data.js?v=195"></script>
   <script src="voice.js?v=5810981"></script>
-  <script src="narrate.js?v=2"></script>
-  <script src="app.js?v=29"></script>
+  <script src="narrate.js?v=3"></script>
+  <script src="app.js?v=30"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="visuals.js?v=23"></script>
   <script src="events.js?v=5"></script>
-  <script src="grow.js?v=8"></script>
-  <script src="explore.js?v=8"></script>
-  <script src="pedigree.js?v=3"></script>
+  <script src="grow.js?v=9"></script>
+  <script src="explore.js?v=9"></script>
+  <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=2"></script>
-  <script src="walk.js?v=37"></script>
+  <script src="walk.js?v=38"></script>
 </body>
 </html>

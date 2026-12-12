@@ -13,13 +13,15 @@
   const matches = (a, [first, sur, y]) => a && (typeof sur === 'number' ? a.side === first && a.k === sur : a.name.replace(TITLE, '').split(/\s+/)[0].toLowerCase().startsWith(first.toLowerCase()) &&
     a.name.toLowerCase().includes(sur.toLowerCase()) && (y ? Math.abs((yearOf(a) || 0) - y) <= 1 : !yearOf(a)));
   // family photographs first, then the period pictures (with their credit)
-  const credited = p => ({ src: p.src, cap: p.cap + (p.credit ? `<small class="cr">${p.credit}</small>` : '') });
+  const credited = p => ({ src: p.src, at: p.at, cap: p.cap + (p.credit ? `<small class="cr">${p.credit}</small>` : '') });
   // brothers and sisters, oldest first: 'Olive (1907), Vivian (1909) …'; the living by name and birth year only
   const sibs = a => (a && a.siblings || []).map(s => { const y = (s.years.match(/\d{4}/) || [''])[0], first = s.name.replace(/["“”].*?["“”]\s*/g, '').split(/\s+/)[0];
     return `${first}${y ? ` <small>${s.living ? 'b. ' : ''}${y}</small>` : ''}`; }).join(', ');
   const pics = a => (D.gallery || []).filter(g => matches(a, g.who)).sort((x, y) => (x.era ? 1 : 0) - (y.era ? 1 : 0))
     .map(g => ({ src: g.src, cap: g.cap + (g.credit ? `<small class="cr">${g.credit}</small>` : '') }));
   const note = a => (D.notes || []).find(n => matches(a, n.who)) || {};
+  // one line worth knowing about a person, shown above the story (data.js facts)
+  const fact = a => ((D.facts || []).find(f => matches(a, f.who)) || {}).fact || '';
   // In service: the served list for a side, each matched to its ancestor (earliest war first, as listed in data.js)
   const SV = side => (D.served || []).filter(s => s.side === side).map(s => { const M = side === 'c' ? C : A, k = +Object.keys(M).find(k => matches(M[k], s.who)); return { ...s, k, a: M[k] }; }).filter(s => s.a);
   // a soldier's pictures, the service documents and war scenes first
@@ -323,7 +325,7 @@
   });
   $('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1);
   // browse is manual: step with the arrows; the walkthrough (walk.js) is the film that plays itself
-  window.FAMILYAPP = { A, C, SP, pics, sibs, credited, crawl, note, gen, kin, via, famSide, roman, line, TL, SV, setSide: s => { setSide(s); }, side: () => SIDE,
+  window.FAMILYAPP = { A, C, SP, pics, sibs, credited, crawl, note, fact, gen, kin, via, famSide, roman, line, TL, SV, setSide: s => { setSide(s); }, side: () => SIDE,
     setMode: m => { mode = m; document.body.dataset.mode = m; dwell = 0; $('bar').style.width = '0'; if (m === 'browse') render(); } };
   const qs = new URLSearchParams(location.search); setSide(qs.get('side') || 'h'); const q = qs.get('p'); i = q ? (+q + pages.length) % pages.length : 0; render(); requestAnimationFrame(tick);
 })();

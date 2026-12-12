@@ -116,7 +116,7 @@
 
     function caption(k) {
       if (!k) { cap.classList.remove('on'); return; }
-      const a = M[k], first = (story(k).match(/^.*?[.!?](\s|$)/) || [story(k)])[0].trim();
+      const a = M[k], first = (orig(k).side !== 'u' && F.fact(a)) || (story(k).match(/^.*?[.!?](\s|$)/) || [story(k)])[0].trim();
       const o = orig(k), kin = (o.side === 'h' ? "DeWitt's " : "Christine's ") + F.kin(o.k);
       const im = img[k] && img[k].complete && img[k].naturalWidth ? `<img src="${img[k].src}" alt="">` : '';
       cap.innerHTML = `${im}<div><p class="k">${kin}</p>${o.k > 3 ? `<p class="v">${F.via(o.side, o.k)}</p>` : ''}<h3>${a.name}</h3><p class="m">${[a.years, town((a.born || {}).place)].filter(Boolean).join(' · ')}</p>` +
