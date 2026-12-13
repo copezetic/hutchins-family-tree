@@ -102,7 +102,7 @@
     S.push({ type: 'title', kick: "Christine's mother's side", title: 'Wintrode, Fritz, Staebell, Jackson',
       sub: 'Pennsylvania Germans from Gettysburg country back to a Revolutionary patriot, Alsatians and Bavarians who farmed Iowa and South Dakota, and the Jacksons and Duffys of Hoboken and Brooklyn.' });
     // the Wintrodes from the Revolutionary patriot down; the Alsatian and Bavarian families; the two lines meeting; the Jacksons
-    for (const k of [384, 192, 194, 96, 196, 98, 48, 50, 24, 216, 218, 108, 220, 222, 110, 54, 208, 210, 104, 106, 52, 26, 12, 28, 14, 6]) if (C[k]) S.push(...HIST('c', k), couple(C, k, 'c'));
+    for (const k of [384, 192, 194, 96, 196, 98, 48, 102, 50, 24, 432, 216, 218, 108, 220, 222, 110, 54, 418, 208, 420, 422, 210, 104, 106, 52, 26, 12, 28, 62, 30, 14, 6]) if (C[k]) S.push(...HIST('c', k), couple(C, k, 'c'));
     S.push({ type: 'title', kick: "Christine's father's side", title: 'The Maksimows', sub: 'From Russia, through a displaced-persons camp in Germany, to New Jersey in 1956.' });
     for (const k of [18, 8, 10, 4]) if (C[k]) S.push(...HIST('c', k), couple(C, k, 'c'));
     if (C[2]) S.push(couple(C, 2, 'c'));
