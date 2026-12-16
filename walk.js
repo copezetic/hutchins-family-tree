@@ -119,7 +119,7 @@
   }
 
   let scenes = [], n = 0, paused = false, started = 0, dwell = 0, timer = null, on = false, cued = null;
-  let visStop = null, sayT = 0, openT = 0, capNow = '', docOn = false;
+  let visStop = null, openT = 0, capNow = '', docOn = false;
   const plain = s => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
   // every title card and every couple has a reading too, keyed by its words
   // the spoken opening of each film: an introduction over a run of the family's own photographs
@@ -136,31 +136,102 @@
   }
   const voiced = list => list.map(s => s.voice ? s : s.type === 'vis' ? (s.say ? { ...s, voice: 'v-' + s.vis + '-' + s.side } : s) : { ...s, voice: NARR.key(s.type === 'title' ? 't' : 'p', plain(s.type === 'title' ? s.kick + ' ' + s.title : s.name)) });
   const NARR = window.FAMILYNARR || { key() {}, has() { return false; }, play() {}, stop() {}, pause() {} };   // narrate.js: the chapters read aloud
+  let clock, frozenAnimations = [], offsets = [], lengths = [];
+  function estimate(sc) {
+    if (sc.dedication) return 13;
+    if (sc.type === 'vis') {
+      // Default animation lengths in seconds. Replace estimates as scenes load.
+      if (sc.vis === 'event') return ({gettysburg:174,bunkerhill:149,saratoga:138})[sc.id] || 120;
+      if (sc.vis === 'map') return sc.side === 'c' ? 70 : 84;
+      return sc.vis === 'grow' ? 54.5 : sc.dwell / 1000;
+    }
+    const spoken = 3.6 + NARR.dur(sc.voice) + (sc.rel ? NARR.dur('r-' + sc.voice) : 0);
+    return Math.max(spoken, sc.type === 'title' ? Math.max(6,2.5 + chars(sc.sub)*.055) : 9);
+  }
+  const fmtTime = seconds => Math.floor(seconds/60) + ':' + String(Math.floor(seconds%60)).padStart(2,'0');
+  const storageKey = 'family.film.position';
+  function savedFilm() {
+    try {
+      const v = JSON.parse(localStorage.getItem(storageKey));
+      if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
+    } catch {}
+  }
+  function savePosition(done = false) {
+    try {
+      if (done) localStorage.removeItem(storageKey);
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n }));
+    } catch {}
+  }
+  function paintControls() {
+    $('chapters').value = n;
+    $('scrub').value = n;
+    $('scrub').setAttribute('aria-valuetext', $('chapters').selectedOptions[0]?.text || '');
+    $('filmTime').textContent = fmtTime(offsets[n]);
+    $('earlier').disabled = n === 0;
+    $('later').disabled = n === scenes.length - 1;
+  }
+  function hold(b) {
+    paused = b;
+    clock.pause(b);
+    $('story').classList.toggle('paused', b);
+    $('hold').textContent = b ? '▶' : 'Ⅱ';
+    $('hold').setAttribute('aria-label', b ? 'Play' : 'Pause');
+    NARR.pause(b);
+    MUSIC.pause(b);
+    if (b) {
+      frozenAnimations = $('story').getAnimations({subtree:true}).filter(a => a.playState === 'running');
+      frozenAnimations.forEach(a => a.pause());
+    } else {
+      frozenAnimations.forEach(a => { if (a.playState === 'paused') a.play(); });
+      frozenAnimations = [];
+    }
+  }
+  $('resume').onclick = () => { const v = savedFilm(); if (v) start(v.mode,v.n); };
+  $('earlier').onclick = () => step(-1);
+  $('later').onclick = () => step(1);
+  $('hold').onclick = () => hold(!paused);
+  $('chapters').onchange = $('scrub').onchange = e => { n = +e.target.value; show(); e.target.blur(); };
+
   function show() {
+    if (paused) hold(false);
+    clock = FilmClock();
+    paintControls();
+    savePosition();
     const sc = scenes[n], el = $('story');
-    clearTimeout(sayT); clearTimeout(openT); NARR.stop(); capNow = ''; docOn = false; $('sCap').textContent = ''; $('sCap').classList.remove('on');
-    clearInterval(timer); if (visStop) { visStop(); visStop = null; } $('sVis').innerHTML = '';
+    NARR.stop(); capNow = ''; docOn = false; $('sCap').textContent = ''; $('sCap').classList.remove('on');
+    if (visStop) { visStop(); visStop = null; } $('sVis').innerHTML = '';
+    if (sc.dedication) {
+      el.className = 'film on title finale';
+      $('sCount').textContent = (n+1) + ' / ' + scenes.length;
+      $('sMark').textContent = '';
+      $('sPhoto').innerHTML = D.collage.slice(0,18).map(p => '<img src="'+p.src+'" alt="">').join('');
+      $('sText').innerHTML = '<p class="kick">'+sc.kick+'</p><h2>'+sc.name+'</h2><p class="ln">'+sc.lines[0]+'</p><p class="sub">'+sc.story+'</p>';
+      started = clock.now(); dwell = 13000;
+      // Use only the closing sentence. The rest of the intro invites a menu choice.
+      if (!NARR.isOff()) clock.setTimeout(() => NARR.play('i-two-families-one-tree'), 1700);
+      return;
+    }
     if (sc.type === 'vis') {
       el.className = 'film on vis'; $('sPhoto').innerHTML = ''; $('sMark').textContent = '';
       $('sText').innerHTML = `<p class="kick">${sc.kick}</p><h2>${sc.title}</h2>`;
       $('sCount').textContent = `${n + 1} / ${scenes.length}`;
-      visStop = sc.vis === 'pair' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { pair: true, growMs: 20000 }) : null)
-        : sc.vis === 'grow' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { side: sc.side }) : null)
-        : sc.vis === 'map' ? window.FAMILYVIS.map($('sVis'), { side: sc.side })
-        : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { id: sc.id, side: sc.side,
+      visStop = sc.vis === 'pair' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { clock, pair: true, growMs: 20000 }) : null)
+        : sc.vis === 'grow' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { clock, side: sc.side }) : null)
+        : sc.vis === 'map' ? window.FAMILYVIS.map($('sVis'), { clock, side: sc.side })
+        : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { clock, id: sc.id, side: sc.side,
             // each step of a battle map is read aloud, and the step waits for the reading
-            voice: NARR.isOff && !NARR.isOff() ? { dur: j => NARR.dur(`m-${sc.id}-${j}`) * 1000, play: j => { if (on && scenes[n] === sc) NARR.play(`m-${sc.id}-${j}`); } } : null }) : null)
-        : window.FAMILYVIS.timeline($('sVis'), { lines: F.TL(sc.side), from: sc.side === 'c' ? 1720 : 1520, events: window.FAMILYVIS.EVENTS[sc.side], sweep: sc.dwell - 3000 });
-      dwell = Math.max(sc.dwell, visStop && visStop.duration ? visStop.duration + 2500 : 0); started = performance.now();
+            voice: NARR.isOff && !NARR.isOff() ? { dur: j => NARR.dur(`m-${sc.id}-${j}`) * 1000, play: j => { if (on && scenes[n] === sc) NARR.play(`m-${sc.id}-${j}`, {continueMuted:true}); } } : null }) : null)
+        : window.FAMILYVIS.timeline($('sVis'), { clock, lines: F.TL(sc.side), from: sc.side === 'c' ? 1720 : 1520, events: window.FAMILYVIS.EVENTS[sc.side], sweep: sc.dwell - 3000 });
+      dwell = Math.max(sc.dwell, visStop && visStop.duration ? visStop.duration + 2500 : 0); started = clock.now();
       // the journey maps have one reading over the whole scene
-      if (sc.voice && NARR.has(sc.voice)) sayT = setTimeout(() => { if (on && scenes[n] === sc) NARR.play(sc.voice, { onstart: secs => { dwell = Math.max(dwell, performance.now() - started + secs * 1000 + 2500); } }); }, 1500);
+      if (sc.voice && NARR.has(sc.voice) && !NARR.isOff()) clock.setTimeout(() => { if (on && scenes[n] === sc) NARR.play(sc.voice, { continueMuted: true, onstart: secs => { dwell = Math.max(dwell, clock.now() - started + secs * 1000 + 2500); } }); }, 1500);
       return;
     }
     // the documentary look, when the scene will be read aloud: the picture fills the screen, the name opens the scene
     // and then sits in a corner, and the story runs as captions in time with the voice
     docOn = sc.type === 'people' && !!sc.voice && NARR.has(sc.voice) && !NARR.isOff();
     el.className = 'film on ' + sc.type + (sc.chapter ? ' chapter' : '') + (docOn ? ' doc open' : '');
-    if (docOn) openT = setTimeout(() => { el.classList.add('closing'); openT = setTimeout(() => el.classList.remove('open', 'closing'), 650); }, 3600);
+    if (docOn) openT = clock.setTimeout(() => { el.classList.add('closing'); openT = clock.setTimeout(() => el.classList.remove('open', 'closing'), 650); }, 3600);
     const ph = sc.photos || [];
     // paced for reading: about 60 ms a character of story (a slow reading pace on a television across the room),
     // never less than the photographs need, which then share the time evenly
@@ -174,23 +245,29 @@
       ? `<p class="kick">${sc.kick}</p><h2>${sc.title}</h2><p class="sub">${sc.sub}</p>`
       : `<p class="kick">${sc.kick}</p>${sc.via ? `<p class="via">${sc.via}</p>` : ''}<h2>${sc.name}</h2>${sc.lines.map(l => `<p class="ln">${l}</p>`).join('')}${sc.story ? `<p class="sub${sc.story.length > 600 ? ' long' : ''}">${sc.story}</p>` : ''}`;
     $('sCount').textContent = `${n + 1} / ${scenes.length}`; $('sText').scrollTop = 0; delete $('sText').dataset.hand;
-    let j = 0; const figs = $('sPhoto').querySelectorAll('figure');
+    timer = null; let j = 0; const figs = $('sPhoto').querySelectorAll('figure');
     cued = docOn && ph.length > 1 && ph.some(p => p.at) ? { ph, figs, j: 0 } : null;
-    const cycle = () => { clearInterval(timer); if (cued) { $('sPhoto').style.setProperty('--kb', '24000ms'); return; } const per = Math.max(sc.opening ? 4500 : 6500, dwell / Math.max(1, ph.length)); $('sPhoto').style.setProperty('--kb', Math.round(per + 2500) + 'ms');
-      if (ph.length > 1) timer = setInterval(() => { if (paused) return; figs[j].classList.remove('on'); j = (j + 1) % figs.length; figs[j].classList.add('on'); }, per); };
-    cycle(); started = performance.now();
+    const cycle = () => { clock.clearTimeout(timer); if (cued) { $('sPhoto').style.setProperty('--kb', '24000ms'); return; } const per = Math.max(sc.opening ? 4500 : 6500, dwell / Math.max(1, ph.length)); $('sPhoto').style.setProperty('--kb', Math.round(per + 2500) + 'ms');
+      if (ph.length > 1) timer = clock.setTimeout(function nextPhoto() { figs[j].classList.remove('on'); j = (j + 1) % figs.length; figs[j].classList.add('on'); if (j + 1 < figs.length) timer = clock.setTimeout(nextPhoto, per); }, per); };
+    cycle(); started = clock.now();
     // a chapter with a recording is read aloud: the scene then lasts as long as the reading, plus a breath
     const rv = sc.rel && sc.voice && NARR.has('r-' + sc.voice) ? 'r-' + sc.voice : '';   // the relationship, said first
-    const read = () => { if (on && scenes[n] === sc) NARR.play(sc.voice, {
-      onstart: secs => { const need = performance.now() - started + secs * 1000 + 2500; dwell = docOn ? Math.max(need, sc.opening ? 0 : ph.length * 6500, 9000) : Math.max(dwell, need); if (docOn) cycle(); },
-      onfail: () => { if (scenes[n] === sc) { docOn = false; clearTimeout(openT); el.classList.remove('doc', 'open', 'closing'); } } }); };
-    if (sc.voice && NARR.has(sc.voice)) sayT = setTimeout(() => { if (on && !paused && scenes[n] === sc) { if (rv) NARR.play(rv, { onend: read, onfail: read }); else read(); } }, 1100);
+    const read = () => { if (on && scenes[n] === sc) NARR.play(sc.voice, { continueMuted: true,
+      onstart: secs => { const need = clock.now() - started + secs * 1000 + 2500; dwell = docOn ? Math.max(need, sc.opening ? 0 : Math.min(ph.length * 6500, secs * 1000 + 7000), 9000) : Math.max(dwell, need); if (docOn) cycle(); },
+      onfail: () => { if (scenes[n] === sc) { docOn = false; clock.clearTimeout(openT); el.classList.remove('doc', 'open', 'closing'); } } }); };
+    if (sc.voice && NARR.has(sc.voice) && !NARR.isOff()) clock.setTimeout(() => { if (on && !paused && scenes[n] === sc) { if (rv) NARR.play(rv, { continueMuted: true, onend: read, onfail: read }); else read(); } }, 1100);
   }
   function step(d) { n = Math.max(0, Math.min(scenes.length - 1, n + d)); show(); }
   function tick(now) {
     requestAnimationFrame(tick);
-    if (!on || paused || !dwell) return;
-    const f = Math.min(1, (now - started) / dwell); $('sBar').style.width = (f * 100).toFixed(2) + '%';
+    if (!on || paused) return;
+    clock.frame();
+    if (!on || !dwell) return;
+    now = clock.now();
+    if (scenes[n].dedication && NARR.time() >= 3.12) NARR.stop();
+    const f = Math.min(1, Math.max(0, (now - started) / dwell));
+    const elapsed = fmtTime(offsets[n] + f * lengths[n]);
+    if ($('filmTime').textContent !== elapsed) $('filmTime').textContent = elapsed; $('sBar').style.width = (f * 100).toFixed(2) + '%';
     if (scenes[n] && scenes[n].type !== 'vis' && !docOn) F.crawl($('sText'), f);
     if (docOn && cued && NARR.now() === scenes[n].voice && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
       const t = NARR.time(), total = NARR.dur(scenes[n].voice) || 60; let want = 0, since = 0;
@@ -198,32 +275,39 @@
       if (want && since > 18) want = 0;   // a picture for one remark gives way to the chapter's own once the story has moved on
       if (want !== cued.j) { cued.figs[cued.j].classList.remove('on'); cued.figs[want].classList.add('on'); cued.j = want; } }
     if (docOn) { const c = NARR.cue(), cap = $('sCap'); if (c !== capNow) { capNow = c; cap.classList.remove('on'); if (c) { cap.textContent = c; void cap.offsetWidth; cap.classList.add('on'); } } }
-    if (f >= 1) { if (n < scenes.length - 1) step(1); else { dwell = 0; setTimeout(() => on && menu(), 6000); } }
+    if (f >= 1 && !NARR.now()) { if (n < scenes.length - 1) step(1); else { dwell = 0; savePosition(true); clock.setTimeout(() => on && menu(), 6000); } }
   }
-  // the menu: first a side (or both), then what to do with it
-  const SIDES = { h: "DeWitt's side", c: "Christine's side" };
   let level = 'top', mside = 'h', mode = 'both';
-  // the two sides, and a slim third choice beneath them for the whole film
-  const TOP = [['h', "<i>◆</i>DeWitt's Side", 'The Hutchins line back to Dorset in 1532, the family book, and the Snyders, Buchers, Hammonds and Watsons.'],
-    ['c', "<i>◆</i>Christine's Side", "Her mother's family first, the Wintrodes, Fritzes, Staebells and Jacksons, then her father's, the Maksimows."],
-    ['both', '<i>▶</i>Or watch both sides as one film', '']];
-  const SUB = [['ped', '<i>☷</i>The family tree', TOUCH ? 'Every ancestor on one screen, the way Ancestry shows it. Search any name; tap anyone for their story.' : 'Every ancestor on one screen, the way Ancestry shows it. Search any name; OK on anyone for their story.'],
-    ['walk', '<i>▶</i>Watch the walkthrough', `The film: the timeline, the map, every generation with its photographs. ${TOUCH ? 'Tap to move on.' : 'OK pauses.'}`],
-    ['tree', '<i>⌘</i>Walk the tree', TOUCH ? 'One person at a time, big photographs: tap a parent to climb back through the generations.' : 'One person at a time with the remote: ▲ to a parent, ◀ ▶ across, ▼ back down.'],
-    ['browse', '<i>☰</i>Browse the chapters', 'The lines, the timeline, the map and the records, one page at a time.']];
+  // Lead with the two joint films. Each side also keeps its full film.
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 31 min'],
+    ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
+    ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
+    ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
+  const SUB = [['ped', '<i>☷</i>Explore the Tree', TOUCH ? 'Every ancestor on one screen, the way Ancestry shows it. Search any name; tap anyone for their story.' : 'Every ancestor on one screen, the way Ancestry shows it. Search any name; OK on anyone for their story.'],
+    ['walk', '<i>▶</i>Watch the Film', `The film: the timeline, the map, every generation with its photographs. ${TOUCH ? 'Tap to pause or resume.' : 'OK pauses.'}`],
+    ['tree', '<i>⌘</i>Meet the Family', TOUCH ? 'One person at a time, big photographs: tap a parent to climb back through the generations.' : 'One person at a time with the remote: ▲ to a parent, ◀ ▶ across, ▼ back down.'],
+    ['browse', '<i>☰</i>Browse History', 'The lines, the timeline, the map and the records, one page at a time.']];
   function drawMenu() {
     const list = level === 'top' ? TOP : SUB;
+    const saved = savedFilm();
+    $('resume').hidden = !saved || level !== 'top';
+    if (saved) $('resume').textContent = 'Continue Watching · ' + TOP.find(t => t[0] === saved.mode)[1].split('</i>')[1] + ' · ' + (saved.n + 1);
     $('mKick').textContent = level === 'top' ? 'The family tree' : 'The Hutchins Family Tree';
     $('mTitle').innerHTML = level === 'top' ? 'The <i>Hutchins</i> Family Tree' : (mside === 'c' ? "Christine's <i>Side</i>" : "DeWitt's <i>Side</i>");
-    $('mSub').textContent = level === 'top' ? "DeWitt's family back to Dorset in 1532, and Christine's back to Alsace, Bavaria, Pennsylvania and Russia." : TOP.find(t => t[0] === mside)[2];
-    $('mOpts').innerHTML = list.map(([t, b, sp]) => `<button${t === 'both' ? ' class="slim"' : ''}><b>${b}</b><span>${sp}</span></button>`).join('');
+    $('mSub').textContent = level === 'top' ? "DeWitt's family back to Dorset in 1532, and Christine's back to Alsace, Bavaria, Pennsylvania and Russia." : (mside === 'h' ? 'From Dorset to Connecticut · Full film about 1 hr 18 min' : 'From Europe to Connecticut · Full film about 1 hr 10 min');
+    $('mOpts').innerHTML = list.map(([t, b, sp]) => `<button${t === 'short' ? ' class="feature"' : ''}><b>${b}</b><span>${sp}</span></button>`).join('');
     $('mOpts').classList.toggle('two', level === 'top'); $('mOpts').classList.toggle('four', level !== 'top'); $('menu').classList.toggle('side', level !== 'top');
     $('mKeys').textContent = level === 'top' ? '◀ ▶ choose · OK open' : '◀ ▶ choose · OK start · Back: both sides';
     opts().forEach((b, j) => { b.onclick = () => choose(j); b.onmouseenter = () => focus(j); });
   }
   const MUSIC = window.FAMILYMUSIC || { play() {}, menu() {}, stop() {} };   // music.js: classical music under the films
-  function start(md) { clearTimeout(idle); treeBg('off'); on = true; paused = false; mode = md; scenes = voiced(opened(md, build(md))); n = 0; $('menu').classList.remove('on'); F.setMode('walk'); MUSIC.play(md); show(); }
-  function stop() { on = false; clearInterval(timer); clearTimeout(sayT); clearTimeout(openT); NARR.stop(); if (visStop) { visStop(); visStop = null; } $('story').className = 'film'; }
+  function start(md, resume = 0) { clearTimeout(idle); treeBg('off'); on = true; paused = false; mode = md; const source = md === 'short' ? 'both' : md; scenes = familyCut(md, voiced(opened(source, build(source)))); n = Math.min(resume, scenes.length - 1);
+    let cumulative = 0;
+    lengths = scenes.map(estimate);
+    offsets = lengths.map(duration => { const t = cumulative; cumulative += duration; return t; });
+    $('chapters').replaceChildren(...scenes.map((s,i) => new Option((i+1)+' · '+plain(s.name || s.title), i)));
+    $('scrub').max = scenes.length - 1; $('menu').classList.remove('on'); F.setMode('walk'); MUSIC.play(md); show(); }
+  function stop() { if (paused) hold(false); on = false; NARR.stop(); if (visStop) { visStop(); visStop = null; } $('story').className = 'film'; }
   // the intro: a collage of family photographs tossed onto the table, with the title over them; then the chronicle,
   // a sepia plate for each moment in the families' history (data.js chronicle); then the menu. A tap (or ▶) moves
   // on a step, ◀ goes back, OK or Skip goes straight to the menu. The grown tree is kept for the main page, dimmed
@@ -344,11 +428,11 @@
   let idle = null;   // left on the menu, the TV starts a film by itself
   function menu(lv) { stop(); window.FAMILYEXPLORE && window.FAMILYEXPLORE.close(); window.FAMILYPED && window.FAMILYPED.close(); F.setMode('menu'); treeBg('bg'); MUSIC.menu();
     if (lv) level = lv; drawMenu(); $('menu').classList.add('on'); focus(0); clearTimeout(idle);
-    idle = setTimeout(() => $('menu').classList.contains('on') && start(level === 'top' ? 'both' : mside), 45000); }
+  }
   let sel = 0; const opts = () => [...document.querySelectorAll('#menu .opts button')];
   function focus(k) { clearTimeout(idle); sel = k; opts().forEach((b, j) => b.classList.toggle('sel', j === k)); opts()[k] && opts()[k].focus({ preventScroll: true }); }
   function choose(k) {
-    if (level === 'top') { const t = TOP[k][0]; if (t === 'both') return start('both'); mside = t; level = 'side'; drawMenu(); focus(0); return; }
+    if (level === 'top') { const t = TOP[k][0]; if (t === 'both' || t === 'short') return start(t); mside = t; level = 'side'; drawMenu(); focus(0); return; }
     const what = SUB[k][0]; if (what === 'walk') return start(mside);
     MUSIC.stop();   // the tree view, the explorer and the pages are for reading
     $('menu').classList.remove('on'); stop(); treeBg('off');
@@ -362,6 +446,7 @@
     if (introOn) { e.preventDefault(); e.stopImmediatePropagation();
       if (e.key === 'ArrowRight') introNext(); else if (e.key === 'ArrowLeft') introPrev(); else endIntro(); return; }
     if ($('menu').classList.contains('on')) {
+      if (['resume','mBack','mIntro'].includes(e.target.id) && ['Enter',' '].includes(e.key)) { e.preventDefault(); e.target.click(); return; }
       if (e.target === $('mFind')) {   // typing in the menu's search box
         clearTimeout(idle);
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mhit = Math.max(0, Math.min(mhits.length - 1, mhit + (e.key === 'ArrowDown' ? 1 : -1))); drawHits(); }
@@ -370,15 +455,21 @@
         e.stopImmediatePropagation(); return;
       }
       const nOpt = opts().length;
+      if (level === 'top' && !$('resume').hidden) {
+        if (e.key === 'ArrowUp' && sel === 0 && e.target !== $('resume')) { e.preventDefault(); $('resume').focus(); return; }
+        if (e.key === 'ArrowDown' && e.target === $('resume')) { e.preventDefault(); focus(0); return; }
+      }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); focus((sel + nOpt - 1) % nOpt); }
       else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); focus((sel + 1) % nOpt); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(sel); }
-      else if ((e.key === 'Escape' || e.key === 'Backspace') && level === 'side') { e.preventDefault(); level = 'top'; drawMenu(); focus(mside === 'c' ? 1 : 0); }
+      else if ((e.key === 'Escape' || e.key === 'Backspace') && level === 'side') { e.preventDefault(); level = 'top'; drawMenu(); focus(mside === 'c' ? 3 : 2); }
       e.stopImmediatePropagation(); return;
     }
     if (on) {
+      if (e.target.closest?.('#transport') && !['Escape','MediaPlayPause'].includes(e.key) &&
+          (e.target.matches('select,input') || e.key === 'Enter')) return;
       if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'Enter' || e.key === ' ') { paused = !paused; $('story').classList.toggle('paused', paused); NARR.pause(paused); if (!paused) started = performance.now() - (parseFloat($('sBar').style.width) || 0) / 100 * dwell; }
+      else if (['Enter',' ','MediaPlayPause'].includes(e.key)) hold(!paused);
       else if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'ArrowUp' || e.key === 'ArrowDown') back();
       else return;
       e.preventDefault(); e.stopImmediatePropagation(); return;
@@ -386,8 +477,7 @@
     if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'm') { e.preventDefault(); e.stopImmediatePropagation(); back(); }
   }, true);
   $('sMenu').onclick = back; $('toMenu').onclick = back;
-  // a tap on the film: the left third goes back a scene, anywhere else goes on
-  $('story').addEventListener('click', e => { if (e.target.closest('button')) return; step(e.clientX < innerWidth / 3 ? -1 : 1); });
+  $('story').onclick = e => { if (!e.target.closest('button,#transport')) hold(!paused); };
   // the menu's search box: find anyone and open the tree view on them
   let mhits = [], mhit = 0;
   const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -407,7 +497,7 @@
     $('mHits').addEventListener('pointerdown', e => { const li = e.target.closest('li[data-j]'); if (li) { e.preventDefault(); pickHit(+li.dataset.j); } });
   } else if ($('mFind')) $('mFind').parentNode.remove();
   $('mIntro').onclick = () => { clearTimeout(idle); $('menu').classList.remove('on'); treeBg('intro'); };
-  $('mBack').onclick = () => { level = 'top'; drawMenu(); focus(mside === 'c' ? 1 : 0); };
+  $('mBack').onclick = () => { level = 'top'; drawMenu(); focus(mside === 'c' ? 3 : 2); };
 
   const q = new URLSearchParams(location.search);
   const qs = q.get('side'); if (qs === 'h' || qs === 'c') { mside = qs; level = 'side'; }
@@ -422,12 +512,12 @@
     pre.textContent = JSON.stringify(all.filter(s => s.voice).map(s => ({ voice: s.voice, type: s.type, chapter: !!s.chapter, title: plain(s.type === 'title' ? s.title : s.type === 'vis' ? '' : s.name), sub: plain(s.sub || ''), story: plain(s.story || '') })));
     document.body.appendChild(pre);
   }
-  if (q.get('walk') != null) start(qs === 'h' || qs === 'c' ? qs : 'both');
+  if (q.get('walk') != null) start(q.get('walk') === 'short' ? 'short' : qs === 'h' || qs === 'c' ? qs : 'both');
   else if (q.get('ped') != null) {   // ?ped=h4358 opens the tree view on that person (the view keeps the address up to date)
     const m = (q.get('ped') || '').match(/^([hc])(\d*)$/); if (m) mside = m[1]; level = 'side'; drawMenu(); treeBg('off'); window.FAMILYPED.open(mside, m && m[2] ? +m[2] : 1); }
   else if (q.get('tree') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'tree')); }
   else if (q.get('p') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'browse')); }
-  else if ((seen() && q.get('intro') == null) || !treeBg('intro')) menu();   // the intro plays once per device; the menu has a button for it
+  else if (q.has('menu') || (seen() && q.get('intro') == null) || !treeBg('intro')) menu();   // the intro plays once per device; the menu has a button for it
   document.addEventListener('error', e => {
     const im = e.target; if (!im || im.tagName !== 'IMG') return;
     const k = +(im.dataset.retry || 0), base = (im.getAttribute('src') || '').replace(/[?&]retry=\d+$/, ''); if (k >= 3 || !base) return;

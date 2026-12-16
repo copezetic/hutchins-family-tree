@@ -13,13 +13,19 @@
   const label = (s, kk) => kk === 1 ? (s === 'h' ? 'DeWitt' : 'Christine') : (s === 'h' ? "DeWitt's " : "Christine's ") + kin(kk);
   const photosOf = (s, kk) => { const a = T[s][kk]; if (!a) return [];
     const own = s === 'h' && D.stories[kk] && D.stories[kk].photos || [];
+    if (k === 1 && !own.length && !pics(a).length) {
+      return [4,5,6,7].flatMap(g => {
+        const person = T[s][g], img = person && pics(person).find(p => p.src.startsWith('photos/'));
+        return img ? [{...img, cap:'Family album · ' + label(s,g) + ' · ' + person.name + ' — ' + img.cap}] : [];
+      });
+    }
     return [...own, ...pics(a)].filter((x, j, all) => all.findIndex(y => y.src === x.src) === j); };
   const storyOf = (s, kk) => { const a = T[s][kk]; return (s === 'h' && D.stories[kk] && D.stories[kk].story) || note(a).story || ''; };
 
   function card(s, kk, cls) {
     const a = T[s][kk];
     if (!a) return `<div class="xc ${cls} empty"><span>${kk % 2 ? 'Mother' : 'Father'}</span><small>not yet found</small></div>`;
-    const p = photosOf(s, kk).find(x => !/\/era\//.test(x.src));
+    const p = kk !== 1 && photosOf(s, kk).find(x => !/\/era\//.test(x.src));
     return `<div class="xc ${cls}" data-s="${s}" data-k="${kk}">${p ? `<i style="background-image:url('${p.src}')"></i>` : ''}<b>${a.name}</b><small>${a.years || ''}</small></div>`;
   }
   function render(dir) {

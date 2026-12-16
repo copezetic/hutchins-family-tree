@@ -22,7 +22,7 @@
       [1943, 'Maksimows deported'], [1944, 'Maurice taken prisoner'], [1956, 'The Maksimows fly in'], [1992, 'Christine born'],
     ],
   };
-  function timeline(el, { lines, from = 1520, to = 2030, sweep = 16000, events = EVENTS.h }) {
+  function timeline(el, { clock = null, lines, from = 1520, to = 2030, sweep = 16000, events = EVENTS.h }) {
     const W = 1600, H = 820, L = 150, R = 40, top = 70, axisY = H - 90, x = y => L + (y - from) / (to - from) * (W - L - R);
     const rows = lines.reduce((n, l) => n + l.people.length, 0), gap = 10, rowH = Math.min(30, (axisY - top - 30 - gap * lines.length) / rows);
     // a tall screen (a phone) would shrink five centuries to a strip: show a slice of them at a readable size, the
@@ -57,7 +57,7 @@
     const head = el.querySelector('#tlHead'), hy = el.querySelector('#tlYear'), gs = [...el.querySelectorAll('.bar, .ev')];
     const sv = el.querySelector('svg'), lns = [...el.querySelectorAll('.ln')];
     if (REDUCED) { gs.forEach(g => g.classList.add('on')); head.style.display = hy.style.display = 'none'; return () => {}; }
-    let t0 = performance.now(), raf = 0, stop = false;
+    let t0 = (clock ? clock.now() : performance.now()), raf = 0, stop = false;
     const step = now => {
       if (stop) return;
       const f = Math.min(1, (now - t0) / sweep), y = from + (2026 - from) * (1 - Math.pow(1 - f, 1.6)), X = x(y);
@@ -66,10 +66,10 @@
       gs.forEach(g => g.classList.toggle('on', +g.dataset.b <= y));
       el.querySelectorAll('.bar.on rect').forEach(r => { const b = +r.parentNode.dataset.b, full = +r.getAttribute('data-w') || (r.setAttribute('data-w', r.getAttribute('width')), +r.getAttribute('width'));
         r.setAttribute('width', Math.max(4, Math.min(full, X - x(b)))); });
-      if (f < 1) raf = requestAnimationFrame(step);
+      if (f < 1) raf = (clock ? clock.requestAnimationFrame : requestAnimationFrame)(step);
     };
-    raf = requestAnimationFrame(step);
-    return () => { stop = true; cancelAnimationFrame(raf); };
+    raf = (clock ? clock.requestAnimationFrame : requestAnimationFrame)(step);
+    return () => { stop = true; (clock ? clock.cancelAnimationFrame : cancelAnimationFrame)(raf); };
   }
 
   // --- the migration map -----------------------------------------------------------------------------------------
@@ -142,11 +142,11 @@
   }
   const near = (a, b, d) => Math.abs(a[0] - b[0]) < d && Math.abs(a[1] - b[1]) < d * .7;
 
-  function map(el, { side = 'h' } = {}) {
+  function map(el, { clock = null, side = 'h' } = {}) {
     // a tall screen gets a tall map; TS keeps a 20-unit name at least 12.5px on screen, DS grows the dots a little less
     const bx = el.getBoundingClientRect(), W = 1600, H = bx.width > 0 && bx.height > bx.width * 1.05 ? Math.round(W * bx.height / bx.width) : 820, routes = ROUTES[side];
     const fit = bx.width > 0 ? Math.min(bx.width / W, bx.height / H) : 1, TS = Math.max(1, 12.5 / (20 * fit)), DS = Math.min(TS, 1.8);
-    let stopped = false; const timers = [], later = (f, t) => timers.push(setTimeout(() => { if (!stopped) f(); }, t));
+    let stopped = false; const timers = [], later = (f, t) => timers.push((clock ? clock.setTimeout : setTimeout)(() => { if (!stopped) f(); }, t));
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="mp" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="mpSea" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#12203a"/><stop offset="1" stop-color="#0a1222"/></radialGradient></defs>` +
       `<rect x="-4000" y="-4000" width="12000" height="12000" fill="url(#mpSea)"/><g class="grat"></g><g class="land"></g><g class="lakes"></g><g class="rivers"></g><g class="bord"></g><g class="coast"></g>` +
       `<g class="ctx"></g><g class="rt"></g><g class="pts"></g><g class="lbl"></g></svg>` +
@@ -190,7 +190,7 @@
       const old = new Map([...g.children].map(e => [e.dataset.key, e])), keep = new Set();
       for (const it of items) {
         let e = old.get(it.key);
-        if (!e || e.tagName.toLowerCase() !== it.tag) { if (e) e.remove(); e = document.createElementNS(NS, it.tag); e.dataset.key = it.key; e.classList.add('nw'); g.appendChild(e); setTimeout(() => e.classList.remove('nw'), 900); }
+        if (!e || e.tagName.toLowerCase() !== it.tag) { if (e) e.remove(); e = document.createElementNS(NS, it.tag); e.dataset.key = it.key; e.classList.add('nw'); g.appendChild(e); (clock ? clock.setTimeout : setTimeout)(() => e.classList.remove('nw'), 900); }
         const fresh = e.classList.contains('nw'); e.setAttribute('class', it.cls + (fresh ? ' nw' : ''));
         if (it.tag === 'text') { e.setAttribute('text-anchor', it.anchor); if (e._html !== it.html) { e.innerHTML = it.html; e._html = it.html; } }
         e._it = it; put(e); keep.add(it.key);
@@ -199,9 +199,9 @@
     };
     const item = (key, cls, x, y, at, fs, sw, html) => ({ key, cls, tag: 'text', ax: x, ay: y, ox: (at[0] - x) / scale, oy: (at[1] - y) / scale, anchor: at[2], base: fs / scale, sw: sw / scale, html });
     const zoomTo = (to, ms, then) => { const done = () => { scale = to[2] / W; flying = false; svg.classList.remove('flying'); marks(); then && then(); };
-      if (REDUCED) { setVB(to); return done(); } const from = vb.slice(), t0 = performance.now(); flying = true; svg.classList.add('flying');
-      const f = now => { if (stopped) return; const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; setVB(from.map((v, i) => v + (to[i] - v) * e)); sizeDots(); if (k < 1) requestAnimationFrame(f); else done(); };
-      requestAnimationFrame(f); };
+      if (REDUCED) { setVB(to); return done(); } const from = vb.slice(), t0 = (clock ? clock.now() : performance.now()); flying = true; svg.classList.add('flying');
+      const f = now => { if (stopped) return; const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; setVB(from.map((v, i) => v + (to[i] - v) * e)); sizeDots(); if (k < 1) (clock ? clock.requestAnimationFrame : requestAnimationFrame)(f); else done(); };
+      (clock ? clock.requestAnimationFrame : requestAnimationFrame)(f); };
 
     // the base map, drawn once; strokes keep their width on screen as the view zooms
     const drawBase = g => {
@@ -310,7 +310,7 @@
     });
     // fly towards America, then turn the map the right way up for it: fade, switch projection, redraw, fade back in
     const turnAmerica = () => { if (!projA) return; svg.classList.add('swap');
-      setTimeout(() => { if (stopped) return; proj = projA; path = d3.geoPath(proj); scale = 1; inUS = true; setVB(full); america = boxAround(amer);
+      (clock ? clock.setTimeout : setTimeout)(() => { if (stopped) return; proj = projA; path = d3.geoPath(proj); scale = 1; inUS = true; setVB(full); america = boxAround(amer);
         G('rt').innerHTML = ''; arcs.forEach(([an, bn, color, cls]) => arc(xy(an), xy(bn), color, 0, cls)); lastAt.clear();
         if (GEO) drawBase(GEO); setVB(america); scale = america[2] / W; marks(); svg.classList.remove('swap'); }, REDUCED ? 0 : 600); };
     later(() => { cap.classList.remove('on'); zoomTo(america, 1800, turnAmerica); }, t); t += REDUCED ? 0 : 3000;
@@ -324,7 +324,7 @@
     });
     later(() => { cap.innerHTML = side === 'c' ? "Christine's family · <span>every line</span>" : "DeWitt's family · <span>every line</span>"; cap.classList.add('on');
       el.querySelectorAll('.mkey span').forEach(s => s.classList.remove('on')); zoomTo(america, 2000); }, t); t += REDUCED ? 0 : 2400;
-    const stop = () => { stopped = true; timers.forEach(clearTimeout); };
+    const stop = () => { stopped = true; timers.forEach(clock ? clock.clearTimeout : clearTimeout); };
     stop.duration = t;
     return stop;
   }

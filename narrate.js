@@ -23,14 +23,14 @@
   }
   // play a clip; onstart(seconds) once the sound is really running, onend when it finishes by itself
   function play(k, h = {}, force = false) {
-    stop(); const c = CLIPS[k]; if (!c || (off && !force)) return false;
-    const mine = ++tok; cur = k; hooks = h; loadCues(k, mine); el.src = `voice/${c[0]}.m4a?v=${V.v}`;
+    stop(); el.muted = false; const c = CLIPS[k]; if (!c || (off && !force && !h.continueMuted)) return false;
+    el.muted = off && !force; const mine = ++tok; cur = k; hooks = h; loadCues(k, mine); el.src = `voice/${c[0]}.m4a?v=${V.v}`;
     const p = el.play(); const ok = () => { if (mine !== tok) return; duck(true); mark(); if (h.onstart) h.onstart(c[1]); };
     if (p && p.then) p.then(ok).catch(() => { if (mine === tok) { cur = null; cues = null; mark(); if (h.onfail) h.onfail(); } }); else ok();
     return true;
   }
   el.addEventListener('ended', () => { const h = hooks; duck(false); cur = null; hooks = {}; cues = null; mark(); if (h.onend) h.onend(); });
-  function toggle() { off = !off; try { localStorage.setItem('family.voice', off ? 'off' : 'on'); } catch (e) {} if (off) stop(); mark(); }
+  function toggle() { off = !off; try { localStorage.setItem('family.voice', off ? 'off' : 'on'); } catch (e) {} el.muted = off; mark(); }
   // Listen buttons on the chapter pages, and the voice button over the films
   addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('button.listen'); if (b) { e.stopPropagation(); if (cur === b.dataset.k) stop(); else play(b.dataset.k, {}, true); return; }

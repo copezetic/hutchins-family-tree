@@ -14,13 +14,13 @@
   const readMs = st => Math.max(5000, 2600 + chars(st.t) * 52);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-  function event(el, { id, side = 'h', from = 0, top = .06, voice = null } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
+  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
     const D = window.FAMILY || {}, spec = (D.maps || {})[id];
     const none = () => {}; none.duration = 0;
     if (!spec) { el.innerHTML = ''; return none; }
     const steps = spec.steps.filter(s => !s.side || s.side === side).slice(from);
     let stopped = false; const timers = [];
-    const later = (f, t) => timers.push(setTimeout(() => { if (!stopped) f(); }, t));
+    const later = (f, t) => timers.push((clock ? clock.setTimeout : setTimeout)(() => { if (!stopped) f(); }, t));
 
     el.innerHTML = `<div class="evm"><svg class="evmap" xmlns="${NS}"><g class="img"></g><g class="ctr"></g><g class="wat"></g><g class="tn"></g><g class="rd"></g>` +
       `<g class="arw"></g><g class="rlab"></g><g class="lab"></g><g class="pins"></g></svg>` +
@@ -52,10 +52,10 @@
     const setVB = v => { vb = v; svg.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' ')); fit(); };
     const zoomTo = (to, ms) => {
       if (!vb || !ms) return setVB(to);
-      const from = vb.slice(), t0 = performance.now();
+      const from = vb.slice(), t0 = (clock ? clock.now() : performance.now());
       const f = now => { if (stopped) return; const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-        setVB(from.map((v, i) => v + (to[i] - v) * e)); if (k < 1) requestAnimationFrame(f); };
-      requestAnimationFrame(f);
+        setVB(from.map((v, i) => v + (to[i] - v) * e)); if (k < 1) (clock ? clock.requestAnimationFrame : requestAnimationFrame)(f); };
+      (clock ? clock.requestAnimationFrame : requestAnimationFrame)(f);
     };
     const float = (parent, at, html, cls, rot, maxw) => {
       const [x, y] = P(at), g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls || ''); g.innerHTML = html;
@@ -104,7 +104,7 @@
     const clearArrows = () => { G('arw').innerHTML = ''; const gone = new Set(heads); heads = []; for (let i = floats.length - 1; i >= 0; i--) if (gone.has(floats[i].el)) floats.splice(i, 1); };
     const arrow = pts => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', line(pts)); p.setAttribute('class', 'go');
       G('arw').appendChild(p); const L = p.getTotalLength ? p.getTotalLength() : 0, slow = L && !REDUCED;
-      if (slow) { p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = L; requestAnimationFrame(() => { p.style.transition = 'stroke-dashoffset 2.4s ease'; p.style.strokeDashoffset = 0; }); }
+      if (slow) { p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = L; (clock ? clock.requestAnimationFrame : requestAnimationFrame)(() => { p.style.transition = 'stroke-dashoffset 2.4s ease'; p.style.strokeDashoffset = 0; }); }
       // the head: a small triangle, turned along the last stretch, that lands as the line arrives
       const a = P(pts[pts.length - 2]), b = P(pts[pts.length - 1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
       const h = float(G('arw'), pts[pts.length - 1], '<polygon points="4,0 -9,-6.5 -9,6.5"/>', 'head' + (slow ? ' wait' : ''), ang); heads.push(h); fit();
@@ -123,7 +123,7 @@
       if (spoken) later(() => voice.play(vj), t + (j ? ZOOM * .5 : 0) + 700);
       t += (j ? ZOOM : 0) + Math.max(readMs(st), spoken ? spoken + (j ? ZOOM * .5 : 0) + 2000 : 0);
     });
-    const stop = () => { stopped = true; timers.forEach(clearTimeout); };
+    const stop = () => { stopped = true; timers.forEach(clock ? clock.clearTimeout : clearTimeout); };
     stop.duration = t + 1200;
     return stop;
   }

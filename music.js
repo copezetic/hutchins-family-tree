@@ -96,7 +96,12 @@
     else if ((e.key === 'MediaTrackNext' || e.key === 'MediaFastForward') && want && !off) { e.preventDefault(); next(2); }
   });
 
+  let held = [];
   window.FAMILYMUSIC = {
+    pause(b) {
+      if (b) { held = decks.filter(d => !d.el.paused); held.forEach(d => d.el.pause()); }
+      else { if (!off) held.forEach(d => d.el.play().catch(() => {})); held = []; }
+    },
     // a set for the intro, a side's walkthrough or both; the same set keeps playing
     play(set, opts = {}) {
       soft = !!opts.soft; $('mNow').hidden = false;

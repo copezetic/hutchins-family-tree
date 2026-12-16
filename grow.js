@@ -43,7 +43,7 @@
     return { M, meta };
   }
 
-  function grow(el, { side = 'h', growMs = 24000, tour = true, pair = false, onDone = null, quiet = false, feature = null } = {}) {
+  function grow(el, { clock = null, side = 'h', growMs = 24000, tour = true, pair = false, onDone = null, quiet = false, feature = null } = {}) {
     const F = window.FAMILYAPP, D = window.FAMILY || {}, J = pair ? joined(F) : null, M = J ? J.M : side === 'c' ? F.C : F.A;
     if (!M || !M[1]) return () => {};
     const orig = k => J ? J.meta[k] : { side, k }, col = k => { const o = orig(k); return o.side === 'u' ? '#d8c690' : colorOf(o.k, o.side); };
@@ -80,7 +80,8 @@
         }
       }
     }
-    addEventListener('resize', () => setTimeout(planLabels, 50));
+    const relabel = () => (clock ? clock.setTimeout : setTimeout)(planLabels, 50);
+    addEventListener('resize', relabel);
 
     // photographs for the inner generations (family photos first; period pictures are left out)
     const img = {};
@@ -102,7 +103,7 @@
     if (FEAT.length) order = [...new Set([...FEAT.filter(k => !M[k].living), ...order])];
 
     const bloom = {}, sparks = [], motes = Array.from({ length: 36 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: .4 + Math.random(), p: Math.random() * 6.28 }));
-    const t0 = performance.now(); let raf = 0, stop = false, spot = null, spotAt = 0, si = 0, cam = { x: .5, y: .5, z: 1 }, camT = { x: .5, y: .5, z: 1 };
+    const t0 = (clock ? clock.now() : performance.now()); let raf = 0, stop = false, spot = null, spotAt = 0, si = 0, cam = { x: .5, y: .5, z: 1 }, camT = { x: .5, y: .5, z: 1 };
     const pathTo = k => { const p = []; while (k >= 1) { p.push(k); k >>= 1; } return p.reverse(); };
 
     function bez(c, k, f, sw) {   // branch from child c to parent k, drawn up to fraction f
@@ -126,7 +127,7 @@
 
     function frame(now) {
       if (stop) return;
-      raf = requestAnimationFrame(frame);
+      raf = (clock ? clock.requestAnimationFrame : requestAnimationFrame)(frame);
       const el_ = now - t0, f = REDUCED ? 1 : clamp(el_ / growMs, 0, 1), cursor = L.y0 - (L.y0 - L.y1 + 6) * ease(f);
       const grown = f >= 1;
       // the tour: once grown, a new person every 7 s; the camera eases toward them
@@ -152,7 +153,7 @@
       // the growth cursor
       if (!grown) { const y = yAt(cursor); ctx.strokeStyle = 'rgba(239,230,207,.18)'; ctx.setLineDash([4 * S, 8 * S]); ctx.lineWidth = 1 / z; ctx.beginPath(); ctx.moveTo(-W, y); ctx.lineTo(2 * W, y); ctx.stroke(); ctx.setLineDash([]); }
       yrEl.textContent = grown || quiet ? '' : Math.round(cursor);
-      if (grown && onDone) { const cb = onDone; onDone = null; setTimeout(cb, 0); }
+      if (grown && onDone) { const cb = onDone; onDone = null; (clock ? clock.setTimeout : setTimeout)(cb, 0); }
       // branches, deepest first so the trunk sits on top
       const lit = spot ? new Set(pathTo(spot)) : null;
       ctx.lineCap = 'round';
@@ -210,8 +211,8 @@
         }
       }
     }
-    raf = requestAnimationFrame(frame);
-    const end = () => { stop = true; cancelAnimationFrame(raf); removeEventListener('resize', size); };
+    raf = (clock ? clock.requestAnimationFrame : requestAnimationFrame)(frame);
+    const end = () => { stop = true; (clock ? clock.cancelAnimationFrame : cancelAnimationFrame)(raf); removeEventListener('resize', size); removeEventListener('resize', relabel); };
     end.duration = growMs + (tour && order.length ? 4 * 7000 : 3000);
     return end;
   }
