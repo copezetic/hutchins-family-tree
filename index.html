@@ -683,6 +683,43 @@
       .menu {overflow:auto}
       .menu .box {margin:auto}
     }
+    /* Our Family Story */
+    .film.openingPlate .sp {display:block;inset:0}
+    .film.openingPlate .sp img {object-fit:cover;opacity:1;padding:0;filter:sepia(.42) contrast(1.06);animation:openingPan 13s ease-out both}
+    @keyframes openingPan {from{transform:scale(1.07)}to{transform:scale(1)}}
+    .openingPlate .sp:after {content:'';position:absolute;inset:0;background:linear-gradient(#080f20b8,#070c16a8 35%,#090e19ba 65%,#080f20)}
+    .film.title.openingPlate .st {inset:0 0 70px;justify-content:center;align-items:center;animation:openingType 10.5s ease both;text-shadow:0 4px 20px #060912}
+    .film.title.openingPlate .st>* {margin:0}
+    .film.title.openingPlate .st h2 {font-size:clamp(40px,10vmin,120px);line-height:1.1;letter-spacing:.015em}
+    .film.openingPlate .names {font-size:clamp(22px,4.2vmin,58px);font-style:italic;color:#edd6a0;letter-spacing:.04em}
+    .film.openingPlate .names:before {display:block;content:'◆';font-size:12px;margin:2vmin auto;background:linear-gradient(90deg,transparent,#d8c690 40%,transparent 40% 60%,#d8c690 60%,transparent) center/100% 1px no-repeat}
+    .film.openingPlate small {position:absolute;bottom:5%;font-size:clamp(11px,1.6vmin,20px);color:#cec6b6}
+    @keyframes openingType {0%,100%{opacity:0}18%,90%{opacity:1}}
+    .film.doc.documentary .st {max-width:42vw;padding:1.25vmin 1.7vmin;border-left:2px solid var(--brass);background:linear-gradient(95deg,#090e1bd9,#0c111dab);border-radius:0 5px 5px 0}
+    .film.doc.documentary .st .ln {font-size:clamp(14px,2vmin,26px);color:#f3dba6}
+    .film.doc.documentary .sp figure {transition:opacity 1.4s ease}
+    .film.doc.documentary .sp figure img {animation-duration:22s;animation-fill-mode:forwards}
+    .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {display:grid;place-items:center;padding:16vmin 5vmin max(25vmin,170px)}
+    .film.doc.documentary .sp .familyLine:before,.film.doc.documentary .sp .pairShot:before {background:radial-gradient(ellipse at center,#303b50,#0a111e);filter:none}
+    .familyLine div,.pairShot div {position:relative;text-align:center;z-index:2}
+    .familyLine span {display:block;font-size:clamp(17px,3.1vmin,40px);line-height:1.15}
+    .familyLine span+span:before {content:'';display:block;height:2vmin;width:1px;background:var(--brass);margin:.5vmin auto}
+    .familyLine span:last-child {color:var(--brass)}
+    .familyLine.memory span+span:before {background:none}
+    .pairShot div {display:flex;align-items:center;justify-content:center;gap:2vw}
+    .film.doc.documentary .sp .pairShot img {position:static;opacity:1;animation:none;padding:0;width:42vw;height:48vh;max-width:470px}
+    .film.doc.documentary.wedding .sp figure img {filter:none;animation:none;transform:none;padding:2vh 0 max(18vh,148px)}
+    .film.doc.documentary .sp figcaption {font-size:clamp(12px,1.6vmin,19px)}
+    @media(max-width:900px),(orientation:portrait){
+      .film.doc.documentary .st {max-width:none;inset:55px 12px auto;padding:8px 10px}
+      .film.doc.documentary .st .ln {font-size:14px;line-height:1.18}
+      .film.doc.documentary .sp figure img,.film.doc.documentary.wedding .sp figure img {padding:158px 0 32vh}
+      .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {padding:160px 12px 32vh}
+      .film.doc.documentary .sp .pairShot img {padding:0;height:32vh}
+      .film.doc.documentary .sp figcaption {font-size:11px}
+      .film.title.openingPlate .st h2 {font-size:10vw}
+    }
+    @media(prefers-reduced-motion:reduce){.film.title.openingPlate .st,.film.openingPlate .sp img{animation:none}}
   </style>
 </head>
 <body>
@@ -769,18 +806,19 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=207"></script>
   <script src="voice.js?v=156431"></script>
+  <script src="story.js?v=1"></script>
   <script src="narrate.js?v=6"></script>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="visuals.js?v=24"></script>
   <script src="events.js?v=6"></script>
   <script src="grow.js?v=10"></script>
-  <script src="explore.js?v=10"></script>
+  <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=3"></script>
-  <script src="cinema.js?v=1"></script>
-  <script src="walk.js?v=42"></script>
+  <script src="cinema.js?v=2"></script>
+  <script src="walk.js?v=43"></script>
 </body>
 </html>

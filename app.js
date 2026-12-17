@@ -17,6 +17,7 @@
   // brothers and sisters, oldest first: 'Olive (1907), Vivian (1909) …'; the living by name and birth year only
   const sibs = a => (a && a.siblings || []).map(s => { const y = (s.years.match(/\d{4}/) || [''])[0], first = s.name.replace(/["“”].*?["“”]\s*/g, '').split(/\s+/)[0];
     return `${first}${y ? ` <small>${s.living ? 'b. ' : ''}${y}</small>` : ''}`; }).join(', ');
+  for (const side of ['h','c']) D.gallery.unshift({who:[side,1],src:'photos/dewitt-christine-wedding.png',cap:'DeWitt and Christine on their wedding day · 19 August.'});
   const pics = a => (D.gallery || []).filter(g => matches(a, g.who)).sort((x, y) => (x.era ? 1 : 0) - (y.era ? 1 : 0))
     .map(g => ({ src: g.src, cap: g.cap + (g.credit ? `<small class="cr">${g.credit}</small>` : '') }));
   const note = a => (D.notes || []).find(n => matches(a, n.who)) || {};

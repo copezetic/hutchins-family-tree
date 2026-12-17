@@ -35,35 +35,12 @@ window.familyCut = function (mode, list) {
     return item ? { ...FAMILYAPP.credited(item), at: null } : { src, cap: '' };
   };
   const era = file => photo('era/' + file + '.jpg');
-  const overview = title => {
-    const part = D.overview.find(o => o.title === title);
-    return { type:'people', chapter:true, name:title, kick:part.year, lines:[],
-      story:part.say, voice:V.key('i', title), photos:[photo(part.img)] };
-  };
   const ending = { type:'people', opening:true, name:'DeWitt &amp; Christine',
     kick:'Two families, one tree', lines:['Married on 19 August'],
     story:'For the generations who came before us, and those still to come.',
     photos:[], dedication:true };
-  if (mode === 'short') {
-    const scene = key => list.find(s => s.voice === key);
-    const hook = overview('Gettysburg');
-    hook.kick = 'Our Family Story · July 1863';
-    hook.photos.push(era('gettysburg-wheatfield'), era('hanover-junction-1863'));
-    hook.photos[1].at = 'Francis Ogden';
-    hook.photos[2].at = 'Edward Wintrode';
-    hook.opening = true;
-    list = [hook, overview('Broadwindsor, Dorset'), overview('The Mayflower'),
-      scene('h-the-cooper-who-stayed'), scene('h-speak-for-yourself-john'),
-      scene('h-dorset-to-salem'), scene('c-the-palatines'), scene('h-a-farmers-war'),
-      scene('h-north-to-the-canadian-line'), scene('h-lanarkshire-to-lower-canada'),
-      scene('c-alsace-and-bavaria-to-the-prairie'), scene('c-the-adams-county-border-country'),
-      list.find(s => s.id === 'gettysburg'), scene('h-coal-over-the-mountain'),
-      scene('c-west-by-rail'), scene('c-dakota'), scene('c-the-irish-of-brooklyn'),
-      scene('c-luga'), overview('The war'),
-      scene('p-maurice-charles-wintrode-muriel-frances-jackson'),
-      scene('p-dewitt-allen-hutchins-barbara-hammond-hutchins'),
-      scene('c-the-dp-years'), scene('c-paterson'), ending];
-  } else if (mode === 'both') {
+  if (mode === 'short') return buildDocumentary(list);
+  if (mode === 'both') {
     // Both histories use the same seven Gettysburg steps.
     list = list.filter(s => s.id !== 'gettysburg' || s.side === 'c');
     list[list.length - 1] = ending;
@@ -101,4 +78,44 @@ window.familyCut = function (mode, list) {
     if (extras.length > 1 && list.indexOf(s) % 2) extras.reverse();
     return { ...s, photos:[...s.photos,...extras] };
   });
+};
+
+// The short film has its own readings, visual cues and relationship labels.
+// The two family films and the complete history keep the original recordings.
+window.buildDocumentary = function (list) {
+  const D = window.FAMILY;
+  const catalog = new Map([...D.gallery, ...D.history.flatMap(h => h.photos || []),
+    ...Object.values(D.stories).flatMap(s => s.photos || [])].map(p => [p.src,p]));
+  const lines = {
+    dorset:['George & Alice','Mathew','Mathew','Hugh','Thomas · baptized 1693'],
+    salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
+    watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','DeWitt’s paternal grandparents','Allen Hutchins','DeWitt'],
+    luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
+    weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia'],
+    flight:['Alexander Maksimow & Helga Hansen','Alexander Maksimow & Carol Wintrode','Christine'],
+    home:['Francis Ogden','Anna Ogden','Harry Wintrode','Maurice Wintrode','Carol Wintrode','Christine']
+  };
+  const scenes = [{type:'title', cover:true, kick:'DeWitt &amp; Christine', title:'Our Family Story',
+    sub:'', dwell:10500, photos:[], backdrop:'era/ch-gettysburg-from-the-west-met-dp70706.jpg'}];
+  for (const part of FAMILY_STORY) {
+    if (part.id === 'muir') scenes.push(list.find(s => s.id === 'gettysburg'));
+    const photos = part.shots.map(([second,src]) => {
+      if (!src) return {second, lineage:lines[part.id], cap:'', memorial:part.id==='weener'};
+      if (Array.isArray(src)) return {second,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
+      const item = catalog.get(src);
+      return {second,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
+    });
+    scenes.push({type:'people',chapter:true,voice:'doc-'+part.id,kick:part.kick,name:part.name,
+      lines:[part.relation], story:part.story, photos, feature:true, wedding:part.id==='wedding'});
+  }
+  return scenes;
+};
+
+window.documentaryFigure = function (p, i) {
+  const cls = i ? '' : 'on';
+  if (p.lineage) return '<figure class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
+    p.lineage.map(line=>'<span>'+line+'</span>').join('')+'</div></figure>';
+  if (p.pair) return '<figure class="pairShot '+cls+'"><div>'+p.pair.map((src,j)=>
+    '<img src="'+src+'" alt="William David Muir '+(j?'Jr.':'Sr.')+'">').join('')+'</div><figcaption>'+p.cap+'</figcaption></figure>';
+  return `<figure class="${cls}" style="--bg:url('${encodeURI(p.src)}')"><img src="${p.src}" alt="" onload="this.classList.add('ld')"><figcaption>${p.cap}</figcaption></figure>`;
 };
