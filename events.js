@@ -14,7 +14,7 @@
   const readMs = st => Math.max(5000, 2600 + chars(st.t) * 52);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null, include = null } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
+  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null, include = null, pairedView = false } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
     const D = window.FAMILY || {}, spec = (D.maps || {})[id];
     const none = () => {}; none.duration = 0;
     if (!spec) { el.innerHTML = ''; return none; }
@@ -109,6 +109,15 @@
       const a = P(pts[pts.length - 2]), b = P(pts[pts.length - 1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
       const h = float(G('arw'), pts[pts.length - 1], '<polygon points="4,0 -9,-6.5 -9,6.5"/>', 'head' + (slow ? ' wait' : ''), ang); heads.push(h); fit();
       if (slow) later(() => h.classList.remove('wait'), 2300); };
+    // Fixed framing keeps both Gettysburg locations on screen as the narration changes focus.
+    if (pairedView) {
+      const focus = steps[0].pins[0];
+      const [x,y,w,h] = view([-77.244,39.799],2600);
+      setVB([x,y+h*(FY-.49),w,h]);
+      pins.ogden.classList.add('shown');
+      pins[focus].classList.add('shown','on');
+      return none;
+    }
     let t = 600;
     steps.forEach((st, j) => {
       later(() => {

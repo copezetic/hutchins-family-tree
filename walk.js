@@ -139,11 +139,10 @@
   let clock, frozenAnimations = [], offsets = [], lengths = [];
   function estimate(sc) {
     if (sc.cover) return sc.dwell / 1000;
-    if (sc.wedding) return NARR.dur(sc.voice) + 9;
+    if (sc.feature) return NARR.dur(sc.voice) + 1.4 + (sc.wedding ? 6 : 0);
     if (sc.dedication) return 13;
     if (sc.type === 'vis') {
       // Default animation lengths in seconds. Replace estimates as scenes load.
-      if (sc.steps) return 95;
       if (sc.vis === 'event') return ({gettysburg:174,bunkerhill:149,saratoga:138})[sc.id] || 120;
       if (sc.vis === 'map') return sc.side === 'c' ? 70 : 84;
       return sc.vis === 'grow' ? 54.5 : sc.dwell / 1000;
@@ -159,7 +158,10 @@
       if (v?.mode === 'short') {
         // Resume on the same subject after the third cut moved the battlefield map and grouped families.
         if (v.edition === 2) v.n = [0, 1, 4, 9, 10, 5, 12, 6, 7, 8, 13, 2, 3, 14, 15, 16, 17, 18, 11, 19, 20, 21, 22, 23, 24][v.n];
-        else if (v.edition !== 3) return;
+        // Editions two and three used individual biographies. Match the subject in the chronological cut.
+        if (v.edition === 2 || v.edition === 3)
+          v.n = [0,1,6,7,2,4,5,5,5,2,3,10,4,6,7,7,8,8,9,9,9,10,11,12,12][v.n];
+        else if (v.edition !== 4) return;
       }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
@@ -167,7 +169,7 @@
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:3 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:4 }));
     } catch {}
   }
   function paintControls() {
@@ -247,7 +249,7 @@
     }
     // the documentary look, when the scene will be read aloud: the picture fills the screen, the name opens the scene
     // and then sits in a corner, and the story runs as captions in time with the voice
-    docOn = sc.type === 'people' && !!sc.voice && NARR.has(sc.voice) && !NARR.isOff();
+    docOn = sc.type === 'people' && !!sc.voice && NARR.has(sc.voice) && (sc.feature || !NARR.isOff());
     el.className = 'film on ' + sc.type + (sc.chapter ? ' chapter' : '') + (docOn ? ' doc open' : '');
     if (sc.feature) {
       el.classList.remove('open');
@@ -261,6 +263,10 @@
     dwell = sc.dwell || (sc.type === 'title' ? Math.max(6000, 2500 + chars(sc.sub) * 55)
       : Math.max(9000, 4500 + chars(sc.story) * 60 + (sc.lines || []).length * 1500, ph.length * 6500));
     $('sPhoto').innerHTML = sc.feature ? ph.map(documentaryFigure).join('') : ph.map((p, j) => `<figure class="${j ? '' : 'on'}" style="--bg:url('${encodeURI(p.src)}')"><img src="${p.src}" alt="" onload="this.classList.add('ld')"><figcaption>${p.cap}</figcaption></figure>`).join('');
+    // Render the two views ahead of their spoken cues. The chapter audio controls both reveals.
+    if (sc.feature) ph.forEach((p,i) => {
+      if (p.mapStep) FAMILYVIS.event($('sPhoto').children[i], {clock,id:'gettysburg',include:[p.mapStep],pairedView:true});
+    });
     for (const nx of [scenes[n + 1], scenes[n + 2]]) if (nx) pre((nx.photos || []).map(p => p.src));
     $('story').classList.toggle('nophoto', !ph.length);
     $('sMark').textContent = !ph.length && sc.place ? sc.place : '';
@@ -277,13 +283,23 @@
       }
        if (cued) { $('sPhoto').style.setProperty('--kb', '24000ms'); return; } const per = Math.max(sc.opening ? 4500 : 6500, dwell / Math.max(1, ph.length)); $('sPhoto').style.setProperty('--kb', Math.round(per + 2500) + 'ms');
       if (ph.length > 1) timer = clock.setTimeout(function nextPhoto() { figs[j].classList.remove('on'); j = (j + 1) % figs.length; figs[j].classList.add('on'); if (j + 1 < figs.length) timer = clock.setTimeout(nextPhoto, per); }, per); };
-    if (!docOn || !sc.feature) cycle(); started = clock.now();
+    cycle(); started = clock.now();
     // a chapter with a recording is read aloud: the scene then lasts as long as the reading, plus a breath
     const rv = sc.rel && sc.voice && NARR.has('r-' + sc.voice) ? 'r-' + sc.voice : '';   // the relationship, said first
     const read = () => { if (on && scenes[n] === sc) NARR.play(sc.voice, { continueMuted: true,
-      onstart: secs => { const need = clock.now() - started + secs * 1000 + 2500; dwell = docOn ? Math.max(need, sc.opening ? 0 : Math.min(ph.length * 6500, secs * 1000 + 7000), 9000) : Math.max(dwell, need); if (sc.wedding) dwell += 5400; if (docOn) cycle(); },
+      onstart: secs => {
+        const lead = clock.now() - started;
+        if (sc.feature && docOn) {
+          // Leave a short breath between readings and hold the last wedding portrait.
+          dwell = lead + secs * 1000 + (sc.wedding ? 6900 : 900);
+        } else {
+          const need = lead + secs * 1000 + 2500;
+          dwell = docOn ? Math.max(need, sc.opening ? 0 : Math.min(ph.length * 6500, secs * 1000 + 7000), 9000) : Math.max(dwell, need);
+        }
+        if (docOn) cycle();
+      },
       onfail: () => { if (scenes[n] === sc) { docOn = false; clock.clearTimeout(openT); el.classList.remove('doc', 'open', 'closing'); if (sc.feature) cycle(); } } }); };
-    if (sc.voice && NARR.has(sc.voice) && !NARR.isOff()) clock.setTimeout(() => { if (on && !paused && scenes[n] === sc) { if (rv) NARR.play(rv, { continueMuted: true, onend: read, onfail: read }); else read(); } }, 1100);
+    if (sc.voice && NARR.has(sc.voice) && (sc.feature || !NARR.isOff())) clock.setTimeout(() => { if (on && !paused && scenes[n] === sc) { if (rv) NARR.play(rv, { continueMuted: true, onend: read, onfail: read }); else read(); } }, sc.feature ? 500 : 1100);
   }
   function step(d) { n = Math.max(0, Math.min(scenes.length - 1, n + d)); show(); }
   function tick(now) {
@@ -306,6 +322,8 @@
       if (figs[active] && !figs[active].classList.contains('on')) {
         $('sPhoto').querySelector('.on')?.classList.remove('on');
         figs[active].classList.add('on');
+        const label = $('sText').querySelector('.ln');
+        if (label) label.textContent = current.photos[active].label;
       }
     }
     if (docOn && cued && NARR.now() === scenes[n].voice && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
@@ -318,7 +336,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 29 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 19 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
