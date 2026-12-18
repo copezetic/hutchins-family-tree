@@ -86,22 +86,34 @@ window.buildDocumentary = function (list) {
   const D = window.FAMILY;
   const catalog = new Map([...D.gallery, ...D.history.flatMap(h => h.photos || []),
     ...Object.values(D.stories).flatMap(s => s.photos || [])].map(p => [p.src,p]));
+  // Library of Congress, H. M. Caldwell edition, 1909. https://www.loc.gov/item/09016094/
+  const book = {
+    'era/longfellow-1909-7.jpg':'Title page',
+    'era/longfellow-1909-50.jpg':'Priscilla’s question · page 38',
+    'era/longfellow-1909-118.jpg':'The Wedding-Day · page 106',
+    'era/longfellow-1909-121.jpg':'Standish returns · page 109'
+  };
   const lines = {
+    muir:['William Muir · the soldier','William Muir · his son','Marion Muir','Marion Bucher','Sarah Snyder','DeWitt'],
+    revolution:['Thomas Hutchins & Priscilla Dana','Cyrel Hutchins & Betsey Stearns','From Vermont to northern New York'],
+    pleasant:['Allen Hutchins  &  Sarah Snyder','DeWitt'],
     dorset:['George & Alice','Mathew','Mathew','Hugh','Thomas · baptized 1693'],
     salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
-    watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','DeWitt’s paternal grandparents','Allen Hutchins','DeWitt'],
+    watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','Dee Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
     luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
     weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia'],
     flight:['Alexander Maksimow & Helga Hansen','Alexander Maksimow & Carol Wintrode','Christine'],
-    home:['Francis Ogden','Anna Ogden','Harry Wintrode','Maurice Wintrode','Carol Wintrode','Christine']
+    home:['William Muir  ·  Francis Ogden','Four generations later','Sarah Snyder  ·  Carol Wintrode','DeWitt  ·  Christine']
   };
   const scenes = [{type:'title', cover:true, kick:'DeWitt &amp; Christine', title:'Our Family Story',
     sub:'', dwell:10500, photos:[], backdrop:'era/ch-gettysburg-from-the-west-met-dp70706.jpg'}];
   for (const part of FAMILY_STORY) {
-    if (part.id === 'muir') scenes.push(list.find(s => s.id === 'gettysburg'));
+    if (part.id === 'muir') scenes.push({...list.find(s => s.id === 'gettysburg'), steps:[0,1,2,6]});
     const photos = part.shots.map(([second,src]) => {
       if (!src) return {second, lineage:lines[part.id], cap:'', memorial:part.id==='weener'};
       if (Array.isArray(src)) return {second,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
+      if (book[src]) return {second,src,book:true,detail:src.endsWith('-50.jpg'),
+        cap:book[src]+' · 1909 edition · Library of Congress'};
       const item = catalog.get(src);
       return {second,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
     });
@@ -115,6 +127,10 @@ window.documentaryFigure = function (p, i) {
   const cls = i ? '' : 'on';
   if (p.lineage) return '<figure class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
     p.lineage.map(line=>'<span>'+line+'</span>').join('')+'</div></figure>';
+  if (p.book) return `<figure class="poemPage ${cls}" style="--bg:url('${p.src}')">
+    <img src="${p.src}" alt="${p.cap}" onload="this.classList.add('ld')">
+    ${p.detail ? '<div class="verseDetail" aria-label="Why don’t you speak for yourself, John?"></div>' : ''}
+    <figcaption>${p.cap}</figcaption></figure>`;
   if (p.pair) return '<figure class="pairShot '+cls+'"><div>'+p.pair.map((src,j)=>
     '<img src="'+src+'" alt="William David Muir '+(j?'Jr.':'Sr.')+'">').join('')+'</div><figcaption>'+p.cap+'</figcaption></figure>';
   return `<figure class="${cls}" style="--bg:url('${encodeURI(p.src)}')"><img src="${p.src}" alt="" onload="this.classList.add('ld')"><figcaption>${p.cap}</figcaption></figure>`;

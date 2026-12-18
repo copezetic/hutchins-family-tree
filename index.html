@@ -720,6 +720,11 @@
       .film.title.openingPlate .st h2 {font-size:10vw}
     }
     @media(prefers-reduced-motion:reduce){.film.title.openingPlate .st,.film.openingPlate .sp img{animation:none}}
+      .film.doc.documentary .sp figure.poemPage img {animation:none;filter:drop-shadow(0 5px 20px #0006)}
+    .film.doc.documentary .sp .verseDetail {position:absolute;width:min(47vw,85vh);aspect-ratio:4.1;left:50%;top:47%;transform:translate(-50%,-50%);background:var(--bg) center 67%/100% auto no-repeat;box-shadow:0 6px 38px #000a;border:1px solid #dec29a;opacity:0}
+    .film.doc.documentary .sp .on .verseDetail {animation:readVerse 1s ease 2s forwards}
+    @keyframes readVerse {to{opacity:1}}
+    @media(max-width:700px){.film.doc.documentary .sp .verseDetail {width:96vw;top:49%}}
   </style>
 </head>
 <body>
@@ -806,19 +811,19 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=207"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=1"></script>
+  <script src="story.js?v=2"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="visuals.js?v=24"></script>
-  <script src="events.js?v=6"></script>
+  <script src="events.js?v=7"></script>
   <script src="grow.js?v=10"></script>
   <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=3"></script>
-  <script src="cinema.js?v=2"></script>
-  <script src="walk.js?v=43"></script>
+  <script src="cinema.js?v=3"></script>
+  <script src="walk.js?v=44"></script>
 </body>
 </html>

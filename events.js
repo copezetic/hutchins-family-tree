@@ -14,11 +14,11 @@
   const readMs = st => Math.max(5000, 2600 + chars(st.t) * 52);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
+  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null, include = null } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
     const D = window.FAMILY || {}, spec = (D.maps || {})[id];
     const none = () => {}; none.duration = 0;
     if (!spec) { el.innerHTML = ''; return none; }
-    const steps = spec.steps.filter(s => !s.side || s.side === side).slice(from);
+    const steps = spec.steps.filter((s,i) => (!include || include.includes(i)) && (!s.side || s.side === side)).slice(from);
     let stopped = false; const timers = [];
     const later = (f, t) => timers.push((clock ? clock.setTimeout : setTimeout)(() => { if (!stopped) f(); }, t));
 

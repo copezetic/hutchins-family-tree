@@ -143,6 +143,7 @@
     if (sc.dedication) return 13;
     if (sc.type === 'vis') {
       // Default animation lengths in seconds. Replace estimates as scenes load.
+      if (sc.steps) return 95;
       if (sc.vis === 'event') return ({gettysburg:174,bunkerhill:149,saratoga:138})[sc.id] || 120;
       if (sc.vis === 'map') return sc.side === 'c' ? 70 : 84;
       return sc.vis === 'grow' ? 54.5 : sc.dwell / 1000;
@@ -155,14 +156,18 @@
   function savedFilm() {
     try {
       const v = JSON.parse(localStorage.getItem(storageKey));
-      if (v?.mode === 'short' && !v.edition) return;
+      if (v?.mode === 'short') {
+        // Resume on the same subject after the third cut moved the battlefield map and grouped families.
+        if (v.edition === 2) v.n = [0, 1, 4, 9, 10, 5, 12, 6, 7, 8, 13, 2, 3, 14, 15, 16, 17, 18, 11, 19, 20, 21, 22, 23, 24][v.n];
+        else if (v.edition !== 3) return;
+      }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
   }
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:2 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:3 }));
     } catch {}
   }
   function paintControls() {
@@ -231,7 +236,7 @@
       visStop = sc.vis === 'pair' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { clock, pair: true, growMs: 20000 }) : null)
         : sc.vis === 'grow' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { clock, side: sc.side }) : null)
         : sc.vis === 'map' ? window.FAMILYVIS.map($('sVis'), { clock, side: sc.side })
-        : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { clock, id: sc.id, side: sc.side,
+        : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { clock, id: sc.id, side: sc.side, include: sc.steps,
             // each step of a battle map is read aloud, and the step waits for the reading
             voice: NARR.isOff && !NARR.isOff() ? { dur: j => NARR.dur(`m-${sc.id}-${j}`) * 1000, play: j => { if (on && scenes[n] === sc) NARR.play(`m-${sc.id}-${j}`, {continueMuted:true}); } } : null }) : null)
         : window.FAMILYVIS.timeline($('sVis'), { clock, lines: F.TL(sc.side), from: sc.side === 'c' ? 1720 : 1520, events: window.FAMILYVIS.EVENTS[sc.side], sweep: sc.dwell - 3000 });
@@ -313,7 +318,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 30 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 29 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
