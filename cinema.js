@@ -94,33 +94,39 @@ window.buildDocumentary = function (list) {
     'era/longfellow-1909-121.jpg':'Standish returns · page 109'
   };
   const lines = {
-    dorset2:['George & Alice','Mathew','Mathew','Hugh','Thomas · baptized 1693'],
-    salem3:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
-    weener1:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia'],
-    flight4:['Alexander Maksimow & Helga Hansen','Alexander Maksimow & Carol Wintrode','Christine']
+    muir:['William Muir · the soldier','William Muir · his son','Marion Muir','Marion Bucher','Sarah Snyder','DeWitt'],
+    revolution:['Thomas Hutchins & Priscilla Dana','Cyrel Hutchins & Betsey Stearns','From Vermont to northern New York'],
+    pleasant:['Allen Hutchins  &  Sarah Snyder','DeWitt'],
+    dorset:['George & Alice','Mathew','Mathew','Hugh','Thomas · baptized 1693'],
+    salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
+    watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','Dee Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
+    luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
+    weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia'],
+    flight:['Alexander Maksimow & Helga Hansen','Alexander Maksimow & Carol Wintrode','Christine'],
+    home:['William Muir  ·  Francis Ogden','Four generations later','Sarah Snyder  ·  Carol Wintrode','DeWitt  ·  Christine']
   };
   const scenes = [{type:'title', cover:true, kick:'DeWitt &amp; Christine', title:'Our Family Story',
     sub:'', dwell:10500, photos:[], backdrop:'era/ch-gettysburg-from-the-west-met-dp70706.jpg'}];
   for (const part of FAMILY_STORY) {
-    const photos = part.shots.map(([second,src,tag,label]) => {
-      const cue = {second,label};
-      if (tag === 'map1' || tag === 'map2') return {...cue,mapStep:Number(tag.slice(-1))};
-      if (!src) return {...cue,lineage:lines[tag],cap:'',memorial:tag==='weener1'};
-      if (Array.isArray(src)) return {...cue,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
-      if (book[src]) return {...cue,src,book:true,detail:src.endsWith('-50.jpg'),
+    if (part.id === 'muir') scenes.push({...list.find(s => s.id === 'gettysburg'), steps:[0,1,2,6]});
+    let label = part.relation;
+    const photos = part.shots.map(([second,src],i) => {
+      label = part.labels?.[i] || label;
+      if (!src) return {second,label, lineage:lines[part.id], cap:'', memorial:part.id==='weener'};
+      if (Array.isArray(src)) return {second,label,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
+      if (book[src]) return {second,label,src,book:true,detail:src.endsWith('-50.jpg'),
         cap:book[src]+' · 1909 edition · Library of Congress'};
       const item = catalog.get(src);
-      return {...cue,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
+      return {second,label,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
     });
     scenes.push({type:'people',chapter:true,voice:'doc-'+part.id,kick:part.kick,name:part.name,
-      lines:[part.relation], story:part.story, photos, feature:true, wedding:part.id==='home'});
+      lines:[part.relation], story:part.story, photos, feature:true, wedding:part.id==='wedding'});
   }
   return scenes;
 };
 
 window.documentaryFigure = function (p, i) {
   const cls = i ? '' : 'on';
-  if (p.mapStep) return '<figure class="fieldMap '+cls+'"></figure>';
   if (p.lineage) return '<figure class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
     p.lineage.map(line=>'<span>'+line+'</span>').join('')+'</div></figure>';
   if (p.book) return `<figure class="poemPage ${cls}" style="--bg:url('${p.src}')">

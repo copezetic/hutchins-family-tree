@@ -143,6 +143,7 @@
     if (sc.dedication) return 13;
     if (sc.type === 'vis') {
       // Default animation lengths in seconds. Replace estimates as scenes load.
+      if (sc.steps) return 97;
       if (sc.vis === 'event') return ({gettysburg:174,bunkerhill:149,saratoga:138})[sc.id] || 120;
       if (sc.vis === 'map') return sc.side === 'c' ? 70 : 84;
       return sc.vis === 'grow' ? 54.5 : sc.dwell / 1000;
@@ -158,10 +159,12 @@
       if (v?.mode === 'short') {
         // Resume on the same subject after the third cut moved the battlefield map and grouped families.
         if (v.edition === 2) v.n = [0, 1, 4, 9, 10, 5, 12, 6, 7, 8, 13, 2, 3, 14, 15, 16, 17, 18, 11, 19, 20, 21, 22, 23, 24][v.n];
-        // Editions two and three used individual biographies. Match the subject in the chronological cut.
+        // Keep older bookmarks on the corresponding subject when chapters move.
         if (v.edition === 2 || v.edition === 3)
-          v.n = [0,1,6,7,2,4,5,5,5,2,3,10,4,6,7,7,8,8,9,9,9,10,11,12,12][v.n];
-        else if (v.edition !== 4) return;
+          v.n = [0,1,2,3,4,7,8,9,10,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23,24][v.n];
+        else if (v.edition === 4)
+          v.n = [0,1,5,6,7,9,2,3,16,18,11,22,23][v.n];
+        else if (v.edition !== 5) return;
       }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
@@ -169,7 +172,7 @@
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:4 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:5 }));
     } catch {}
   }
   function paintControls() {
@@ -240,7 +243,7 @@
         : sc.vis === 'map' ? window.FAMILYVIS.map($('sVis'), { clock, side: sc.side })
         : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { clock, id: sc.id, side: sc.side, include: sc.steps,
             // each step of a battle map is read aloud, and the step waits for the reading
-            voice: NARR.isOff && !NARR.isOff() ? { dur: j => NARR.dur(`m-${sc.id}-${j}`) * 1000, play: j => { if (on && scenes[n] === sc) NARR.play(`m-${sc.id}-${j}`, {continueMuted:true}); } } : null }) : null)
+            voice: (sc.steps || !NARR.isOff()) ? { dur: j => NARR.dur(`m-${sc.id}-${j}`) * 1000, play: j => { if (on && scenes[n] === sc) NARR.play(`m-${sc.id}-${j}`, {continueMuted:true}); } } : null }) : null)
         : window.FAMILYVIS.timeline($('sVis'), { clock, lines: F.TL(sc.side), from: sc.side === 'c' ? 1720 : 1520, events: window.FAMILYVIS.EVENTS[sc.side], sweep: sc.dwell - 3000 });
       dwell = Math.max(sc.dwell, visStop && visStop.duration ? visStop.duration + 2500 : 0); started = clock.now();
       // the journey maps have one reading over the whole scene
@@ -263,10 +266,6 @@
     dwell = sc.dwell || (sc.type === 'title' ? Math.max(6000, 2500 + chars(sc.sub) * 55)
       : Math.max(9000, 4500 + chars(sc.story) * 60 + (sc.lines || []).length * 1500, ph.length * 6500));
     $('sPhoto').innerHTML = sc.feature ? ph.map(documentaryFigure).join('') : ph.map((p, j) => `<figure class="${j ? '' : 'on'}" style="--bg:url('${encodeURI(p.src)}')"><img src="${p.src}" alt="" onload="this.classList.add('ld')"><figcaption>${p.cap}</figcaption></figure>`).join('');
-    // Render the two views ahead of their spoken cues. The chapter audio controls both reveals.
-    if (sc.feature) ph.forEach((p,i) => {
-      if (p.mapStep) FAMILYVIS.event($('sPhoto').children[i], {clock,id:'gettysburg',include:[p.mapStep],pairedView:true});
-    });
     for (const nx of [scenes[n + 1], scenes[n + 2]]) if (nx) pre((nx.photos || []).map(p => p.src));
     $('story').classList.toggle('nophoto', !ph.length);
     $('sMark').textContent = !ph.length && sc.place ? sc.place : '';
@@ -336,7 +335,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 19 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 29 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
