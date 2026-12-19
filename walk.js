@@ -164,7 +164,8 @@
           v.n = [0,1,2,3,4,7,8,9,10,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23,24][v.n];
         else if (v.edition === 4)
           v.n = [0,1,5,6,7,9,2,3,16,18,11,22,23][v.n];
-        else if (v.edition !== 5) return;
+        else if (v.edition !== 5 && v.edition !== 6) return;
+        if (v.edition !== 6) v.n = [0, 14, 15, 16, 3, 4, 5, 6, 9, 10, 11, 22, 7, 8, 18, 19, 20, 24, 25, 26, 27, 28, 29, 32, 33][v.n];
       }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
@@ -172,7 +173,7 @@
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:5 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:6 }));
     } catch {}
   }
   function paintControls() {
@@ -219,13 +220,8 @@
       el.className = 'film on title openingPlate';
       $('sCount').textContent = '1 / ' + scenes.length;
       $('sMark').textContent = '';
-      $('sPhoto').innerHTML = '<img src="'+sc.backdrop+'" alt="Gettysburg from the West, 1863">';
-      $('sText').innerHTML = filmBranch.tree(0)+'<h2>'+sc.title+'</h2><p class="names">'+sc.kick+'</p><p class="where">Battle of Gettysburg · July 2, 1863</p><small>Gettysburg from the West · The Metropolitan Museum of Art</small>';
-      clock.setTimeout(() => {
-        if (on && scenes[n] === sc) NARR.play(sc.voice, { continueMuted:true,
-          onstart: secs => { dwell = Math.max(dwell, clock.now() - started + secs * 1000 + 1000); }
-        });
-      }, 2450);
+      $('sPhoto').innerHTML = '<div class="album">'+sc.album.map(([url,name]) => `<span><img src="${url}" alt=""><em>${name}</em></span>`).join('')+'</div>';
+      $('sText').innerHTML = '<p class="dedicate">For our parents</p><h2>'+sc.title+'</h2><p class="names">'+sc.kick+'</p><p class="where">A work in progress</p>';
       pre(scenes[1].photos.map(p => p.src));
       started = clock.now(); dwell = sc.dwell;
       return;
@@ -268,7 +264,6 @@
     if (sc.feature) {
       el.classList.remove('open');
       el.classList.add('documentary');
-      filmBranch.show(sc.branch,0);
       if (sc.wedding) el.classList.add('wedding');
     }
     if (docOn && !sc.feature) openT = clock.setTimeout(() => { el.classList.add('closing'); openT = clock.setTimeout(() => el.classList.remove('open', 'closing'), 650); }, 3600);
@@ -284,6 +279,7 @@
     $('sText').innerHTML = sc.type === 'title'
       ? `<p class="kick">${sc.kick}</p><h2>${sc.title}</h2><p class="sub">${sc.sub}</p>`
       : `<p class="kick">${sc.kick}</p>${sc.via ? `<p class="via">${sc.via}</p>` : ''}<h2>${sc.name}</h2>${sc.lines.map(l => `<p class="ln">${l}</p>`).join('')}${sc.story ? `<p class="sub${sc.story.length > 600 ? ' long' : ''}">${sc.story}</p>` : ''}`;
+    if (sc.feature) filmBranch.show(sc.branch,0);
     $('sCount').textContent = `${n + 1} / ${scenes.length}`; $('sText').scrollTop = 0; delete $('sText').dataset.hand;
     timer = null; let j = 0; const figs = $('sPhoto').querySelectorAll('figure');
     cued = docOn && ph.length > 1 && ph.some(p => p.at) ? { ph, figs, j: 0 } : null;
@@ -326,6 +322,7 @@
     if (scenes[n] && scenes[n].type !== 'vis' && !docOn) F.crawl($('sText'), f);
     const current = scenes[n];
     if (current.steps && NARR.now()?.startsWith('story6-map')) {
+      filmBranch.show(NARR.now().slice(7),NARR.time());
       const cue = NARR.cue();
       if (cue && cue !== capNow) {
         capNow = cue;
@@ -336,13 +333,11 @@
       // Never return to the first picture after a cue or at the end of a reading.
       const figs = $('sPhoto').children;
       const t = NARR.time();
+      filmBranch.show(current.branch,t);
       const active = current.photos.findLastIndex(p => p.second <= t);
       if (figs[active] && !figs[active].classList.contains('on')) {
         $('sPhoto').querySelector('.on')?.classList.remove('on');
         figs[active].classList.add('on');
-        const label = $('sText').querySelector('.ln');
-        filmBranch.show(current.branch,active);
-        if (label) label.textContent = current.photos[active].label;
       }
     }
     if (docOn && cued && NARR.now() === scenes[n].voice && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
@@ -355,7 +350,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 31 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 38 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];

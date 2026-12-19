@@ -809,6 +809,68 @@
       .film.title.openingPlate .st small {font-size:10px;bottom:0}
       .film.openingPlate .scap {bottom:100px;font-size:14px}
     }
+    /* Four prints from the family album, followed by the animated pedigree. */
+    .film.title.openingPlate .sp {background:radial-gradient(ellipse at 50% 22%,#574938,#18202b 55%,#080f1b 95%);display:grid;place-items:start center}
+    .film.title.openingPlate .sp:after {background:linear-gradient(transparent 32%,#0b1321bb 56%,#090f1c)}
+    .openingPlate .album {display:flex;justify-content:center;align-items:center;gap:.6vw;height:42vh;margin-top:4vh}
+    .film.title.openingPlate .album img {position:static;object-fit:cover;object-position:50% 28%;width:min(21vw,29vh);height:min(25vw,33vh);border:clamp(3px,.6vw,9px) solid #eee2ca;box-shadow:0 6px 25px #070707cc;animation:none;transform:rotate(-6deg)}
+    .film.title.openingPlate .album img:nth-child(2) {transform:translateY(-2vh) rotate(3deg);object-position:left center}
+    .film.title.openingPlate .album img:nth-child(3) {transform:rotate(-3deg)}
+    .film.title.openingPlate .album img:nth-child(4) {transform:rotate(6deg)}
+    .film.title.openingPlate .st {padding:33vh 0 0!important;overflow:visible}
+    .film.title.openingPlate .st .where {font-size:clamp(13px,2.2vmin,26px);color:#f5e4c3}
+    .film.title.openingPlate .st .names {margin:1vh auto}
+    .film.title.openingPlate .st .dedicate {color:#e6cd99;font-size:clamp(12px,1.9vmin,22px);letter-spacing:.25em;text-transform:uppercase}
+    #filmLine li:last-child {font-weight:600}
+    #filmLine.mapLine {position:absolute;top:15vh;left:2vw;width:21vw;right:auto;background:#091322cc;padding:1vh 1vw;border-left:2px solid var(--ink);text-align:center}
+    #filmLine.mapLine svg {max-height:10vh}
+    #filmLine.mapLine ol {font-size:clamp(14px,2.1vmin,25px)}
+    #filmLine.mapLine li {color:var(--ink)}
+    .film.doc.documentary .sp .heritageScan img {filter:brightness(1.42) contrast(1.05)}
+    @media(min-width:901px) and (orientation:landscape) and (min-height:641px) {
+      #filmLine {top:28vh}
+      #filmLine svg {max-height:12vh}
+      #filmLine ol {font-size:clamp(14px,2.05vh,27px)}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .st {width:29vw}
+      .film.doc.documentary .sp .familyLine div {max-width:60vw}
+    }
+    @media(max-width:900px),(orientation:portrait) {
+      .openingPlate .album {display:grid;grid-template-columns:1fr 1fr;gap:1.2vh;height:auto;margin-top:6vh}
+      .film.title.openingPlate .album img {width:min(36vw,22vh);height:min(36vw,19vh)}
+      .film.title.openingPlate .st {padding-top:43vh!important}
+      .film.doc.documentary .st .ln {font-size:13px}
+      #filmLine.mapLine {top:auto;bottom:106px;left:12px;right:auto;width:54vw;text-align:left;padding:6px}
+      #filmLine.mapLine li {max-width:none}
+      #filmLine:not(.mapLine) li:last-child {max-width:53%}
+      #filmLine ol {font-size:13px}
+      .film.doc.documentary .sp .familyLine span {font-size:clamp(15px,3.7vw,24px)}
+    }
+    @media(max-height:640px) and (orientation:landscape) {
+      .openingPlate .album {display:flex;margin-top:2vh}
+      .film.title.openingPlate .album img {width:18vh;height:24vh}
+      .film.title.openingPlate .st {padding-top:22vh!important}
+    }
+    .film.title.openingPlate .album span {position:relative;display:block;transform:rotate(-6deg);background:#efe4cb;box-shadow:0 4px 20px #0007}
+    .film.title.openingPlate .album span:nth-child(2){transform:rotate(3deg) translateY(-2vh)}
+    .film.title.openingPlate .album span:nth-child(3){transform:rotate(-3deg)}
+    .film.title.openingPlate .album span:nth-child(4){transform:rotate(6deg)}
+    .film.title.openingPlate .album span img {display:block;transform:none;box-shadow:none}
+    .film.title.openingPlate .album span:nth-child(2) img {object-position:left center}
+    .album em {display:block;padding:0 2px .45em;text-align:center;color:#2b231a;font-size:clamp(12px,2vmin,24px)}
+    .film.openingPlate .album {z-index:1}
+    .film.doc.documentary .sp .hucDetail {position:absolute;top:42%;left:64%;width:63vw;aspect-ratio:5.6;transform:translate(-50%,-50%);background:var(--bg) 49% 39.8%/119% auto no-repeat;box-shadow:0 8px 48px #000d;filter:brightness(1.48);opacity:0}
+    .film.doc.documentary .sp .on .hucDetail {animation:readVerse .9s ease 3s forwards}
+    @media(max-width:900px),(orientation:portrait) {
+      .openingPlate .album {margin-top:10vh;gap:1vh 2vw}
+      .film.title.openingPlate .album img {height:min(33vw,16vh)}
+      .film.title.openingPlate .st {padding-top:49vh!important}
+      .film.doc.documentary .sp .hucDetail {left:50%;width:97vw;top:48%}
+    }
+    @media(max-height:640px) and (orientation:landscape) {
+      .openingPlate .album {margin-top:3vh}
+      .film.title.openingPlate .album img {height:18vh}
+      .film.title.openingPlate .st {padding-top:27vh!important}
+    }
   </style>
 </head>
 <body>
@@ -896,7 +958,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=207"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=6"></script>
+  <script src="story.js?v=7"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -908,8 +970,8 @@
   <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=7"></script>
-  <script src="branches.js?v=1"></script>
-  <script src="walk.js?v=48"></script>
+  <script src="cinema.js?v=8"></script>
+  <script src="branches.js?v=2"></script>
+  <script src="walk.js?v=49"></script>
 </body>
 </html>
