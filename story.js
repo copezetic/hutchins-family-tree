@@ -1005,8 +1005,11 @@ for (const part of FAMILY_STORY) {
   FAMILYVOICE.clips[key] = [part.recording || key, part.seconds];
 }
 
-// Separate readings for the four stops in the documentary. The full map keeps its original audio.
+// Separate readings for the four stops in the documentary. Both maps share the Rose farm reading.
 FAMILYVOICE.clips["story6-map0"] = ["story6-map0", 19.7];
-FAMILYVOICE.clips["story6-map1"] = ["story9-map1", 26.7];
+FAMILYVOICE.clips["story6-map1"] = ["story9-rose", 36.2];
 FAMILYVOICE.clips["story6-map2"] = ["story9-map2", 35.9];
 FAMILYVOICE.clips["story6-map6"] = ["story6-map6", 25.9];
+FAMILYVOICE.clips["m-gettysburg-1"] = FAMILYVOICE.clips["story6-map1"];
+FAMILYVOICE.clips["c-the-adams-county-border-country"] = ["story9-c-the-adams-county-border-country", 94.1];
+FAMILYVOICE.clips["p-francis-charles-ogden-elizabeth-polly"] = ["story9-p-francis-charles-ogden-elizabeth-polly", 146.6];

@@ -839,7 +839,8 @@
       .film.title.openingPlate .album img {width:min(36vw,22vh);height:min(36vw,19vh)}
       .film.title.openingPlate .st {padding-top:43vh!important}
       .film.doc.documentary .st .ln {font-size:13px}
-      #filmLine.mapLine {top:auto;bottom:106px;left:12px;right:auto;width:54vw;text-align:left;padding:6px}
+      .film:has(#filmLine.mapLine:not([hidden])) .evkey {bottom:108px;right:16px}
+      #filmLine.mapLine {top:auto;bottom:134px;left:12px;right:auto;width:54vw;text-align:left;padding:6px}
       #filmLine.mapLine li {max-width:none}
       #filmLine:not(.mapLine) li:last-child {max-width:53%}
       #filmLine ol {font-size:13px}
@@ -995,9 +996,9 @@
     <div class="sbar"><i id="sBar"></i></div>
   </div>
   <script src="tree.js?v=34"></script>
-  <script src="data.js?v=207"></script>
+  <script src="data.js?v=208"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=59"></script>
+  <script src="story.js?v=60"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
