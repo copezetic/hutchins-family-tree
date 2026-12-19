@@ -161,6 +161,7 @@
       `<div class="pmeta">${a.living ? (yearOf(a) ? `<div><span>born</span>${yearOf(a)[0]}</div>` : '') : ev('born', a.born) + ev('died', a.died) + (a.buried ? `<div><span>buried</span>${esc(a.buried)}</div>` : '') + (k > 1 || side === 'c' ? ev('married', a.married) : '')}</div>` +
       (F.fact(a) ? `<p class="pfact"><span>Worth knowing</span>${F.fact(a)}</p>` : '') +
       (story ? `<p class="pstory">${story}</p>` : '') +
+      aldenRecords.panel(side,k) +
       svc.map(x => `<div class="psvc"><b>${esc(x.war)} · ${esc(x.when)}</b><span>${esc(x.rank)}${x.unit ? ' — ' + esc(x.unit) : ''}</span><p>${x.did}</p></div>`).join('') +
       (fam ? `<h3>Family</h3><div class="pchips">${fam}</div>` : '') +
       (!M[2 * k] && !M[2 * k + 1] && !a.living ? `<p class="pnone">Parents not yet found.</p>` : '') +

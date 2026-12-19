@@ -901,6 +901,32 @@
       #filmLine .extra+li.aside:last-child:before {content:'↳'}
     }
 
+    .aldenNotes {margin:18px 0;padding-right:35px;font-size:16px;line-height:1.45}
+    .aldenNotes details {border-bottom:1px solid #d5c09040;padding:9px 0}
+    .aldenNotes summary {cursor:pointer;color:var(--brass)}
+    .aldenNotes p {margin:.7em 0;color:#f2e6cd}
+    .aldenNotes a {display:block;padding:5px 0;color:#b8ddee;text-decoration:underline;text-underline-offset:3px}
+    .aldenUnions {padding:0;list-style:none}
+    .aldenUnions li {padding:.36em 0;border-top:1px solid #d5c09040}
+    .aldenUnions b {font-weight:normal}
+    .aldenUnions i,.aldenNotes [data-union="rebecca"] {color:var(--brass)}
+    .sp .aldenScene div {width:min(56vw,780px);font-size:clamp(17px,2.8vmin,32px);line-height:1.22}
+    .aldenScene strong,.aldenScene small,.aldenScene em {display:block;font-weight:400}
+    .aldenScene small {font:normal .62em/1.3 system-ui;text-transform:uppercase;letter-spacing:.14em;color:#efd5a6}
+    .aldenScene strong {font-size:1.55em;margin:.33em 0}
+    .aldenScene em {font-size:.82em;max-width:32em;margin:.5em auto;color:#d4c9b3}
+    .aldenScene svg {width:100%;max-height:25vh}
+    .aldenScene p,.aldenScene ul {margin:.6em auto}
+    .aldenScene [data-union] {transition:color .3s,background .3s}
+    .aldenScene .speaking {color:#ffdc91;background:#efd09015}
+    @media(max-width:900px),(orientation:portrait){
+      .film.doc.documentary .sp .aldenScene div {width:91vw;max-width:91vw;margin-left:0;font-size:clamp(14px,4.2vw,23px)}
+    }
+    @media(max-height:540px) and (orientation:landscape){
+      .film.doc.documentary .sp .aldenScene div {width:60vw;max-width:60vw;margin:0;font-size:clamp(12px,3.65vh,18px)}
+      .aldenScene strong,.aldenScene em,.aldenScene ul {margin:.23em auto}
+      .aldenScene li {padding:.18em}
+    }
   </style>
 </head>
 <body>
@@ -986,9 +1012,9 @@
     <div class="sbar"><i id="sBar"></i></div>
   </div>
   <script src="tree.js?v=34"></script>
-  <script src="data.js?v=208"></script>
+  <script src="data.js?v=209"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=61"></script>
+  <script src="story.js?v=62"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -998,10 +1024,11 @@
   <script src="events.js?v=9"></script>
   <script src="grow.js?v=10"></script>
   <script src="explore.js?v=11"></script>
-  <script src="pedigree.js?v=4"></script>
+  <script src="alden.js?v=1"></script>
+  <script src="pedigree.js?v=5"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=61"></script>
-  <script src="branches.js?v=61"></script>
-  <script src="walk.js?v=59"></script>
+  <script src="cinema.js?v=62"></script>
+  <script src="branches.js?v=62"></script>
+  <script src="walk.js?v=62"></script>
 </body>
 </html>

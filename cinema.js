@@ -132,6 +132,7 @@ window.buildDocumentary = function (list) {
     let label = part.relation;
     const photos = part.shots.map(([second,src],i) => {
       label = part.labels?.[i] || label;
+      if (typeof src === 'string' && src.startsWith('@')) return {second,label,diagram:src.slice(1)};
       if (!src && part.id === 'priscilla') return {second,label,records:true};
       if (captions[src]) return {second,label,src,cap:captions[src]};
       if (!src) return {second,label, lineage:cards[part.id]?.[i] || lines[part.id], cap:'', memorial:part.id==='weener'};
@@ -147,6 +148,23 @@ window.buildDocumentary = function (list) {
 
 window.documentaryFigure = function (p, i) {
   const cls = i ? '' : 'on';
+  if (p.diagram) {
+    const cards = {
+      foundation: `<small>Duxbury · Excavated in 1960</small><strong>The first Alden home</strong>
+        <svg role="img" aria-label="Approximate footprint, 38 feet by 10½ feet. Cellar at the west end." viewBox="0 0 450 181">
+        <path stroke="#c7ac78" fill="none" d="M14 27V15h380v12M409 38h9v105h-9"/>
+        <rect x="14" y="38" width="380" height="105" stroke="#f2d290" fill="#efd1900c" stroke-width="3"/>
+        <path d="M32 90h65m-14-12 14 12-14 12" stroke="#f2d290" fill="none" transform="translate(129 0) scale(-1 1)"/>
+        <g fill="#f8eacc" font-size="18" text-anchor="middle"><text x="204" y="21" stroke="#172232" stroke-width="9" paint-order="stroke">38 ft</text>
+        <text transform="translate(440 91) rotate(90)">10½ ft</text><text x="212" y="97">Stone-lined cellar</text><text x="39" y="169">West</text></g></svg>
+        <em>Approximate footprint · Alden Kindred of America</em>`,
+      household: `<small>Plymouth · 1627</small><strong>One household</strong><p>John Alden &amp; Priscilla Mullins</p><p>Elizabeth &amp; John Jr.</p><em>Division of cattle · John Howland’s company</em>`,
+      passage: `<small>Constant Southworth · 1628</small><strong>A boy of about fourteen</strong><p>Passage · 20 shillings</p><p>Meals · 11 weeks</p><em>Recorded as “Constant Sother”</em>`,
+      marriages: `<small>Duxbury · Two families</small><strong>Three marriages</strong><em data-union="parents">Elizabeth Alden &amp; William Pabodie were the parents of Mary and Rebecca.</em>
+        ${aldenRecords.unions}<small>Rebecca &amp; William → DeWitt’s line</small>`
+    };
+    return `<figure class="familyLine aldenScene ${cls}"><div>${cards[p.diagram]}</div></figure>`;
+  }
   if (p.records) return `<figure class="familyLine registerPair ${cls}">
     <div><section><small>15 November 1693 · Dorset</small><b>Thomas Hutchins</b>Baptized in Broadwindsor</section>
     <section><small>January 1720 · Massachusetts</small><b>Thomas Hutchins</b>Married Sarah Southwick in Salem</section></div>

@@ -103,10 +103,10 @@ window.FAMILY_STORY = [
   },
   {
     "id": "alden",
-    "kick": "Plymouth · 1620",
+    "kick": "Plymouth & Duxbury · 1620–1692",
     "name": "The cooper who stayed",
     "relation": "Grace Southworth · DeWitt’s great-great-grandmother",
-    "seconds": 73.7,
+    "seconds": 210.0,
     "shots": [
       [
         0,
@@ -125,12 +125,52 @@ window.FAMILY_STORY = [
         "era/alden-house.jpg"
       ],
       [
-        56.2,
+        49.3,
+        "era/duxbury-bluefish.jpg"
+      ],
+      [
+        64.4,
+        "@foundation"
+      ],
+      [
+        85.43,
+        "@household"
+      ],
+      [
+        108.87,
+        "era/bradford-statue-plymouth.jpg"
+      ],
+      [
+        116.17,
+        "era/porcellis-ships.jpg"
+      ],
+      [
+        129.2,
+        "@passage"
+      ],
+      [
+        139.91,
+        "era/ch-plymouth-in-1622-86858.jpg"
+      ],
+      [
+        147.3,
+        "@marriages"
+      ],
+      [
+        173.27,
+        "era/little-compton-commons.jpg"
+      ],
+      [
+        182.41,
+        "era/alden-memorials.jpg"
+      ],
+      [
+        192.46,
         "era/ch-witchcraft-at-salem-village.jpg"
       ]
     ],
-    "story": "The two branches meet in the family of Grace Southworth, Allen’s great-grandmother. Grace had a son named Clarence Hutchins. Through Grace, Clarence could trace his family to two passengers on the Mayflower, John Alden and Priscilla Mullins. They were DeWitt’s tenth great-grandparents.\nJohn had a job on the ship. He was a cooper. The passengers depended on wooden barrels for their drinking water and beer, and it was his business to keep those barrels sound. When the ship reached America in 1620, John had a choice. He could go back to England, or he could stay.\nHe stayed. He signed the Mayflower Compact in Provincetown Harbor, married Priscilla, and moved across the bay to Duxbury. For most of the next fifty years he served as one of the governor’s assistants. For a time he kept the colony’s treasury.\nJohn died at Duxbury in 1687, by the usual count the last surviving man to have signed the Compact. Five years later his son, also named John, was accused of witchcraft at Salem. He broke out of jail, went into hiding, and was cleared the following year.\nYet of all the stories the Alden family passed down, the one that made John and Priscilla famous was the story of how they got married.",
-    "recording": "story5-alden",
+    "story": "The two branches meet in the family of Grace Southworth, Allen’s great-grandmother. Grace had a son named Clarence Hutchins. Through Grace, Clarence could trace his family to two passengers on the Mayflower, John Alden and Priscilla Mullins. They were DeWitt’s tenth great-grandparents.\nJohn had a job on the ship. He was a cooper. The passengers depended on wooden barrels for their drinking water and beer, and it was his business to keep those barrels sound. When the ship reached America in 1620, John had a choice. He could go back to England, or he could stay.\nHe stayed. He signed the Mayflower Compact in Provincetown Harbor, married Priscilla, and moved across the bay to Duxbury. For most of the next fifty years he served as one of the governor’s assistants. For a time he kept the colony’s treasury.\nBut what was it like to come home to Priscilla at the end of the day? A clue turned up centuries later, beside the school playing fields in Duxbury.\nThe house visitors see today belongs to a later generation. The first house stood nearer the water. In nineteen sixty, archaeologists uncovered a long, narrow foundation, about thirty-eight feet from end to end, and barely ten and a half feet across. At the west end was a deep, stone-lined cellar. Among the things left behind were bits of window glass, pieces of pottery, and metal objects that may have belonged to a cooper.\nWe even know the names of the two little children who were with them in sixteen twenty-seven. When Plymouth divided up its cattle, someone wrote down the names of all four Aldens together. John and Priscilla, their daughter Elizabeth, and their son John.\nElizabeth is the child to follow. One day, her daughter Rebecca would marry a Southworth. So how did the Southworths get here?\nIn sixteen twenty-three, a widow named Alice Carpenter crossed the Atlantic and married the governor of Plymouth, William Bradford. Her son Constant Southworth was still on the other side of the ocean. Five years would pass before he joined her.\nThe Southworth family history preserves a curious little entry from the account for sixteen twenty-eight. Twenty shillings for Constant’s passage, and a separate charge for eleven weeks of meals. He was about fourteen. The boy who made that crossing was DeWitt’s ninth great-grandfather.\nConstant grew up and raised a family of his own in Duxbury. And here’s where the names in those two households begin to overlap.\nJohn and Priscilla’s son David Alden married Constant’s daughter Mary Southworth. We know her married name because her father put it in his will.\nMeanwhile, David’s sister Elizabeth had married William Pabodie. Two of their daughters married two of Mary Southworth’s brothers. Mary Pabodie married Edward Southworth. And her sister Rebecca married William Southworth.\nOf those three couples, Rebecca Pabodie and William Southworth are DeWitt’s direct ancestors. Their son Nathaniel was a ship carpenter. Follow his family down through the generations and you come to Grace Southworth, the mother of Clarence Hutchins.\nAll three marriages took place in John Alden’s lifetime.\nJohn died at Duxbury in 1687, by the usual count the last surviving man to have signed the Compact. Five years later his son, also named John, was accused of witchcraft at Salem. He broke out of jail, went into hiding, and was cleared the following year.\nYet of all the stories the Alden family passed down, the one that made John and Priscilla famous was the story of how they got married.",
+    "recording": "story11-alden",
     "labels": {
       "0": "Grace Southworth · DeWitt’s great-great-grandmother",
       "1": "John and Priscilla · DeWitt’s tenth great-grandparents"
