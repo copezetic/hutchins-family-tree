@@ -731,6 +731,7 @@
     }
       .film.doc.documentary .registerPair div {display:flex;gap:4vw;align-items:stretch}
     .registerPair section {border-block:1px solid #b99d6670;padding:2.4vmin 1vmin;font-size:clamp(16px,2.5vmin,30px);color:var(--paper)}
+    .registerPair section.reading {background:#efd09015;border-color:var(--brass);color:#ffdc91}
     .registerPair small {color:var(--brass);font-size:.9em}
     .registerPair b {display:block;font-weight:500;font-size:1.45em;margin:.35em 0}
     @media(max-aspect-ratio:1/1){.film.doc.documentary .registerPair div{flex-direction:column;gap:1.7vh}.registerPair section{padding:1vh 0}}
@@ -917,7 +918,13 @@
     .aldenScene em {font-size:.82em;max-width:32em;margin:.5em auto;color:#d4c9b3}
     .aldenScene svg {width:100%;max-height:25vh}
     .aldenScene p,.aldenScene ul {margin:.6em auto}
-    .aldenScene [data-union] {transition:color .3s,background .3s}
+    .aldenScene [data-house],.aldenScene [data-kin] {font-weight:400}
+    .aldenScene .kinPair {display:grid;grid-template-columns:1fr 1fr;gap:1em}
+    .kinPair b {padding:.2em 0;border-bottom:1px solid #eadaba40}
+    .kinPair b.linked {border-color:currentColor}
+    .aldenScene .kinPair [data-kin]:not([data-kin^="-"]).speaking {color:#ffdc91;background:#efd09015}
+    .aldenScene [data-kin].speaking {color:#b3efff;background:#95ddff18}
+    .aldenScene [data-house],.aldenScene [data-union] {transition:color .3s,background .3s}
     .aldenScene .speaking {color:#ffdc91;background:#efd09015}
     @media(max-width:900px),(orientation:portrait){
       .film.doc.documentary .sp .aldenScene div {width:91vw;max-width:91vw;margin-left:0;font-size:clamp(14px,4.2vw,23px)}
@@ -1014,7 +1021,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=209"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=62"></script>
+  <script src="story.js?v=63"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -1027,8 +1034,8 @@
   <script src="alden.js?v=1"></script>
   <script src="pedigree.js?v=5"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=62"></script>
-  <script src="branches.js?v=62"></script>
+  <script src="cinema.js?v=63"></script>
+  <script src="branches.js?v=63"></script>
   <script src="walk.js?v=62"></script>
 </body>
 </html>

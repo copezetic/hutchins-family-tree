@@ -96,6 +96,10 @@ window.FAMILY_STORY = [
       [
         35.34,
         null
+      ],
+      [
+        52.35,
+        "@clarence"
       ]
     ],
     "story": "To follow the Hutchins name back to that wedding, start with DeWitt’s father, Allen. Here’s Allen on his high school football team in Malone, New York. Look for number sixty-one.\nTo find the wedding in the English parish register, we have to cross the Atlantic and go back nearly four hundred years before that photograph was taken. In the village of Broadwindsor, in the hills of Dorset, George Hutchins married Alice on the fifth of June, 1588. If the family history has the right English branch, George and Alice were DeWitt’s twelfth great-grandparents. There’s a gap in the records, and we’ll come to it shortly.\nFor the next century, the name keeps turning up in the same parish. Two generations of boys were called Mathew, father and son. Then came Hugh. On the fifteenth of November, 1693 the parish recorded the baptism of Hugh’s son Thomas.\nKeep that little boy in mind. By the time he was born, another branch of Allen’s family had been in Massachusetts for more than seventy years.",
@@ -167,6 +171,10 @@ window.FAMILY_STORY = [
       [
         192.46,
         "era/ch-witchcraft-at-salem-village.jpg"
+      ],
+      [
+        202.56,
+        "era/ch-priscilla-and-john-alden-by-geo-h-boughton-n.jpg"
       ]
     ],
     "story": "The two branches meet in the family of Grace Southworth, Allen’s great-grandmother. Grace had a son named Clarence Hutchins. Through Grace, Clarence could trace his family to two passengers on the Mayflower, John Alden and Priscilla Mullins. They were DeWitt’s tenth great-grandparents.\nJohn had a job on the ship. He was a cooper. The passengers depended on wooden barrels for their drinking water and beer, and it was his business to keep those barrels sound. When the ship reached America in 1620, John had a choice. He could go back to England, or he could stay.\nHe stayed. He signed the Mayflower Compact in Provincetown Harbor, married Priscilla, and moved across the bay to Duxbury. For most of the next fifty years he served as one of the governor’s assistants. For a time he kept the colony’s treasury.\nBut what was it like to come home to Priscilla at the end of the day? A clue turned up centuries later, beside the school playing fields in Duxbury.\nThe house visitors see today belongs to a later generation. The first house stood nearer the water. In nineteen sixty, archaeologists uncovered a long, narrow foundation, about thirty-eight feet from end to end, and barely ten and a half feet across. At the west end was a deep, stone-lined cellar. Among the things left behind were bits of window glass, pieces of pottery, and metal objects that may have belonged to a cooper.\nWe even know the names of the two little children who were with them in sixteen twenty-seven. When Plymouth divided up its cattle, someone wrote down the names of all four Aldens together. John and Priscilla, their daughter Elizabeth, and their son John.\nElizabeth is the child to follow. One day, her daughter Rebecca would marry a Southworth. So how did the Southworths get here?\nIn sixteen twenty-three, a widow named Alice Carpenter crossed the Atlantic and married the governor of Plymouth, William Bradford. Her son Constant Southworth was still on the other side of the ocean. Five years would pass before he joined her.\nThe Southworth family history preserves a curious little entry from the account for sixteen twenty-eight. Twenty shillings for Constant’s passage, and a separate charge for eleven weeks of meals. He was about fourteen. The boy who made that crossing was DeWitt’s ninth great-grandfather.\nConstant grew up and raised a family of his own in Duxbury. And here’s where the names in those two households begin to overlap.\nJohn and Priscilla’s son David Alden married Constant’s daughter Mary Southworth. We know her married name because her father put it in his will.\nMeanwhile, David’s sister Elizabeth had married William Pabodie. Two of their daughters married two of Mary Southworth’s brothers. Mary Pabodie married Edward Southworth. And her sister Rebecca married William Southworth.\nOf those three couples, Rebecca Pabodie and William Southworth are DeWitt’s direct ancestors. Their son Nathaniel was a ship carpenter. Follow his family down through the generations and you come to Grace Southworth, the mother of Clarence Hutchins.\nAll three marriages took place in John Alden’s lifetime.\nJohn died at Duxbury in 1687, by the usual count the last surviving man to have signed the Compact. Five years later his son, also named John, was accused of witchcraft at Salem. He broke out of jail, went into hiding, and was cleared the following year.\nYet of all the stories the Alden family passed down, the one that made John and Priscilla famous was the story of how they got married.",
@@ -192,19 +200,19 @@ window.FAMILY_STORY = [
         "era/longfellow-house.jpg"
       ],
       [
+        12.55,
+        "era/longfellow-study.jpg"
+      ],
+      [
         18.6,
         "era/ch-john-alden-and-priscilla.jpg"
       ],
       [
         41.2,
-        "era/longfellow-study.jpg"
-      ],
-      [
-        47.8,
         "era/alden-priscilla.jpg"
       ],
       [
-        61.5,
+        57.35,
         "era/duxbury-alden.jpg"
       ],
       [
@@ -214,6 +222,10 @@ window.FAMILY_STORY = [
       [
         92.1,
         "era/ch-elizabeth-alden-pabodie-6.jpg"
+      ],
+      [
+        101.2,
+        "@parents"
       ],
       [
         115.5,
@@ -502,6 +514,10 @@ window.FAMILY_STORY = [
       [
         76.07,
         "era/honesdale-1890-fowler.jpg"
+      ],
+      [
+        94,
+        "@gettysburg"
       ]
     ],
     "story": "The man on the left is William Muir. He survived that wound to his knee at Gettysburg. He spent months in a Philadelphia hospital, until February of 1864. On the right is his son, photographed years later. Both were named William David Muir, and both earned their living as machinists.\nThe older William had grown up in Philadelphia. In 1852, when he was fifteen, he moved to Hawley, in northeastern Pennsylvania, to learn the trade from his uncle, William Stewart. In 1861 he married Charlotte Stephens. Her family had come to Hawley from Orange County, New York. Her brother Henry practiced medicine in Hawley. Their little boy was still a baby when William went off to Gettysburg.\nAfter the war, William went to work on the biggest machine in that part of the world. It stretched right over a mountain range. It was called the Gravity Railroad. Stationary steam engines hauled cars of anthracite up a series of inclines from the mines at Carbondale. Once over the top, the loaded cars rolled down the other side under their own weight.\nAt Honesdale, the coal went onto canal boats for the hundred and eight mile trip to the Hudson. William rose to be a division superintendent on the railroad. In Honesdale, even the name of the neighborhood where the family lived told you something about his work. It was called Gravity Heights.\nHawley and Honesdale are familiar names in the family again. DeWitt and Christine now have a lake house in Lake Ariel, Pennsylvania. The country around their lake house is the same part of Pennsylvania where DeWitt’s third great-grandfather learned his trade and made his living.\nWhile the younger William was still a toddler, another family was gathering for a wedding. It was the spring after the battle, back in Gettysburg.",
@@ -798,11 +814,15 @@ window.FAMILY_STORY = [
     "shots": [
       [
         0,
-        "era/luga-station-postcard.jpg"
+        "@grandfathers"
       ],
       [
         11.1,
         null
+      ],
+      [
+        25.4,
+        "era/luga-station-postcard.jpg"
       ],
       [
         34.3,

@@ -87,23 +87,21 @@ window.buildDocumentary = function (list) {
   const catalog = new Map([...D.gallery, ...D.history.flatMap(h => h.photos || []),
     ...Object.values(D.stories).flatMap(s => s.photos || [])].map(p => [p.src,p]));
   const lines = {
-    ice:['Cyrel Hutchins & Betsey Stearns','Dana Hutchins','Allen Dana Hutchins','DeWitt Hutchins & Grace Southworth','Dr. Clarence Hutchins'],
+    ice:['Thomas Hutchins & Priscilla Dana','Cyrel Hutchins & Betsey Stearns','Dana Hutchins','Allen Dana Hutchins','DeWitt Allen Hutchins & Grace Southworth','Dr. Clarence Hutchins'],
     muir:['William Muir · the soldier','William Muir · his son','Marion Muir','Marion Bucher','Sarah Snyder','DeWitt'],
     revolution:['Thomas Hutchins & Priscilla Dana','Cyrel Hutchins & Betsey Stearns','From Vermont to northern New York'],
     pleasant:['Allen Hutchins  &  Sarah Snyder','DeWitt'],
     dorset:['George & Alice','Mathew · father','Mathew · son','Hugh','Thomas · baptized 1693'],
     salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
-    watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','Dee Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
+    watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','DeWitt “Dee” Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
     luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
     weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia'],
-    flight:['Alexander Maksimow & Helga Hansen','Alexander Maksimow & Carol Wintrode','Christine'],
-    home:['William Muir  ·  Francis Ogden','Four generations later','Sarah Snyder  ·  Carol Wintrode','DeWitt  ·  Christine']
   };
   const cards = {
     welcome:{5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
     names:{0:['Hutchins   ·   Snyder','Wintrode   ·   Maksimow'],4:['Schneider','Tailor','Snyder'],5:['Wenderoth','Winteroth','Winterode','Wintrode'],6:['Maksim','Maksimov   ·   Maksimow']},
-    pleasant:{0:['Carol Wintrode','Christine’s mother','Bammental to Pennsylvania']},
-    snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine'],3:['Anton Laubacher','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder']},
+    pleasant:{0:['Hutchins · Massachusetts','Wenderoth · Bammental to Pennsylvania','Carol Wintrode · Christine’s mother']},
+    snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine','The Laubachers of Lorraine'],3:['Anton Laubacher & Margaret Greiner','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder']},
     clarence:{2:lines.ice,4:lines.watson}, marions:{4:lines.muir}
   };
   // Source photographs and licensing links in era/film-photo-credits.txt.
@@ -133,6 +131,8 @@ window.buildDocumentary = function (list) {
     const photos = part.shots.map(([second,src],i) => {
       label = part.labels?.[i] || label;
       if (typeof src === 'string' && src.startsWith('@')) return {second,label,diagram:src.slice(1)};
+      if (!src && part.id === 'flight') return {second,label,diagram:'christine'};
+      if (!src && part.id === 'home') return {second,label,diagram:'gettysburgLines'};
       if (!src && part.id === 'priscilla') return {second,label,records:true};
       if (captions[src]) return {second,label,src,cap:captions[src]};
       if (!src) return {second,label, lineage:cards[part.id]?.[i] || lines[part.id], cap:'', memorial:part.id==='weener'};
@@ -150,6 +150,26 @@ window.documentaryFigure = function (p, i) {
   const cls = i ? '' : 'on';
   if (p.diagram) {
     const cards = {
+      gettysburgLines: `<small>Gettysburg · July 2, 1863</small>
+        <p class="kinPair"><b data-kin="60">William Muir</b><b data-kin="-50">Francis Ogden</b></p>
+        <em>Four generations later</em>
+        <p class="kinPair"><b data-kin="3">Sarah Snyder</b><b data-kin="-3">Carol Wintrode</b></p>
+        <p class="kinPair"><b data-kin="1">DeWitt</b><b data-kin="-1">Christine</b></p>`,
+      christine: `<small>Christine’s grandparents</small>
+        <p><b data-kin="-4">Alexander Maksimow</b> &amp; <b data-kin="-5">Helga Hansen</b></p>
+        <p><b data-kin="-6">Maurice Wintrode</b> &amp; <b data-kin="-7">Muriel Jackson</b></p>
+        <small>Her parents</small><p><b data-kin="-2">Alexander Maksimow</b> &amp; <b data-kin="-3">Carol Wintrode</b></p>
+        <strong>Christine</strong>`,
+      grandfathers: `<small>Germany · Winter of 1944–45</small><strong>Christine’s two grandfathers</strong>
+        <p data-grandfather="-6">Maurice Wintrode<br><em>A prisoner of war</em></p>
+        <p data-grandfather="-4">Alexander Maksimow<br><em>A boy of seven living in a railway car</em></p>`,
+      gettysburg: `<small>Gettysburg · May 1864</small><strong>Anna Ogden &amp; Edward Wintrode</strong>
+        <em>Christine’s great-great-grandparents</em>`,
+      parents: `<small>Two branches of the family</small><strong>Clarence Hutchins</strong>
+        <p data-parent="17">Grace Southworth · His mother<br><em>Back to John and Priscilla</em></p>
+        <p data-parent="16">DeWitt Hutchins · His father<br><em>Back to Salem</em></p>`,
+      clarence: `<small>Allen’s grandfather</small><strong>Clarence Hutchins</strong>
+        <p>His father · DeWitt Hutchins</p><p>His mother · Grace Southworth</p>`,
       foundation: `<small>Duxbury · Excavated in 1960</small><strong>The first Alden home</strong>
         <svg role="img" aria-label="Approximate footprint, 38 feet by 10½ feet. Cellar at the west end." viewBox="0 0 450 181">
         <path stroke="#c7ac78" fill="none" d="M14 27V15h380v12M409 38h9v105h-9"/>
@@ -158,7 +178,7 @@ window.documentaryFigure = function (p, i) {
         <g fill="#f8eacc" font-size="18" text-anchor="middle"><text x="204" y="21" stroke="#172232" stroke-width="9" paint-order="stroke">38 ft</text>
         <text transform="translate(440 91) rotate(90)">10½ ft</text><text x="212" y="97">Stone-lined cellar</text><text x="39" y="169">West</text></g></svg>
         <em>Approximate footprint · Alden Kindred of America</em>`,
-      household: `<small>Plymouth · 1627</small><strong>One household</strong><p>John Alden &amp; Priscilla Mullins</p><p>Elizabeth &amp; John Jr.</p><em>Division of cattle · John Howland’s company</em>`,
+      household: `<small>Plymouth · 1627</small><strong>One household</strong><p data-house="parents">John Alden &amp; Priscilla Mullins</p><p><b data-house="daughter">Elizabeth</b> &amp; <b data-house="son">John Jr.</b></p><em>Division of cattle · John Howland’s company</em>`,
       passage: `<small>Constant Southworth · 1628</small><strong>A boy of about fourteen</strong><p>Passage · 20 shillings</p><p>Meals · 11 weeks</p><em>Recorded as “Constant Sother”</em>`,
       marriages: `<small>Duxbury · Two families</small><strong>Three marriages</strong><em data-union="parents">Elizabeth Alden &amp; William Pabodie were the parents of Mary and Rebecca.</em>
         ${aldenRecords.unions}<small>Rebecca &amp; William → DeWitt’s line</small>`
