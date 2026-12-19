@@ -1,39 +1,39 @@
 // Short documentary. Each image starts at the specified second of its reading.
 window.FAMILY_STORY = [
   {
-    "kick": "For our parents",
+    "kick": "The family album",
     "name": "Who’s in the album?",
     "relation": "A family history in progress",
     "id": "welcome",
-    "story": "This film is for four people. Allen Hutchins and Sarah Snyder, DeWitt’s parents. And Carol Wintrode and Alexander Maksimow, Christine’s parents.\nIn this picture, Allen is a boy, with John and Leslie. And here are the eleven Wintrode children, all grown up. One of the three brothers is Carol’s father, Maurice.\nThere’s a question that comes up whenever a family opens an old album. Who’s that, and how are we related? Sometimes there’s a name on the back. Sometimes you need someone in the room who remembers.\nThis is a work in progress. DeWitt and Christine have put together what they can from photographs, family stories, and records on both sides of the Atlantic. Some links are still missing. If you recognize a face, or remember a story differently, they’d love to hear it.\nWe’ll start with the four family names. Then we’ll follow the families through the centuries, from parish registers and ships’ lists to a battlefield in Pennsylvania, the Second World War, and the wedding that brought these albums together.",
+    "story": "Who’s that in the picture? And how are we related? Sometimes there’s a name on the back. Sometimes you need someone in the room who remembers.\nTake this photograph of three siblings. That’s Allen Hutchins with his brother John and his sister Leslie. Allen and Sarah Snyder are DeWitt’s parents.\nNow look at the three brothers seated with their eight sisters. One of them is Maurice Wintrode. His daughter Carol and her husband Alexander Maksimow are Christine’s parents.\nThese two albums belong together. The further back we look, the closer these families come to crossing paths, long before DeWitt and Christine ever met.\nThis is a work in progress. DeWitt and Christine have been piecing it together from photographs, family stories, and records on both sides of the Atlantic. There are still gaps. If you recognize a face, or remember a story differently, they’d love to hear it.\nWe’ll start with the four family names. Then we’ll follow the families through the centuries, from parish registers and ships’ lists to a battlefield in Pennsylvania, the Second World War, and the wedding that brought these albums together.",
     "shots": [
       [
         0,
         null
       ],
       [
-        9.1,
+        8.21,
         "photos/01-allen-john-leslie-sibling-portrait.jpg"
       ],
       [
-        12.6,
+        17.98,
         "photos/52-wintrode-siblings-1950s.jpg"
       ],
       [
-        18.9,
+        28.83,
         "photos/39-hutchins-home.jpg"
       ],
       [
-        30.3,
+        38.14,
         "book/introduction.jpg"
       ],
       [
-        46.9,
+        55.04,
         null
       ]
     ],
-    "recording": "story8-welcome",
-    "seconds": 60.1
+    "recording": "story9-welcome",
+    "seconds": 68.3
   },
   {
     "kick": "The four names",
@@ -59,7 +59,7 @@ window.FAMILY_STORY = [
         "book/arms.jpg"
       ],
       [
-        55.0,
+        55,
         null
       ],
       [
@@ -83,23 +83,23 @@ window.FAMILY_STORY = [
     "kick": "Dorset · 1588–1693",
     "name": "The Hutchins name",
     "relation": "Allen Hutchins · DeWitt’s father",
-    "seconds": 53.4,
+    "seconds": 58.1,
     "shots": [
       [
         0,
         "photos/yb/allen-hutchins-franklin-academy-1972.jpg"
       ],
       [
-        10.4,
+        10.27,
         "era/broadwindsor.jpg"
       ],
       [
-        29.6,
+        35.34,
         null
       ]
     ],
-    "story": "The name on that marriage record is the one DeWitt inherited from his father, Allen Hutchins. Here’s Allen on his high school football team in Malone, New York. Look for number sixty-one.\nTo find the earliest Hutchins wedding in the family tree, we have to cross the Atlantic and go back nearly four hundred years before that photograph was taken. In the village of Broadwindsor, in the hills of Dorset, George Hutchins married Alice on the fifth of June, 1588. They were DeWitt’s twelfth great-grandparents.\nFor the next century, the name keeps turning up in the same parish. Two generations of boys were called Mathew, father and son. Then came Hugh. On the fifteenth of November, 1693 the parish recorded the baptism of Hugh’s son Thomas.\nKeep that little boy in mind. By the time he was born, another branch of Allen’s family had been in Massachusetts for more than seventy years.",
-    "recording": "story8-dorset"
+    "story": "To follow the Hutchins name back to that wedding, start with DeWitt’s father, Allen. Here’s Allen on his high school football team in Malone, New York. Look for number sixty-one.\nTo find the wedding in the English parish register, we have to cross the Atlantic and go back nearly four hundred years before that photograph was taken. In the village of Broadwindsor, in the hills of Dorset, George Hutchins married Alice on the fifth of June, 1588. If the family history has the right English branch, George and Alice were DeWitt’s twelfth great-grandparents. There’s a gap in the records, and we’ll come to it shortly.\nFor the next century, the name keeps turning up in the same parish. Two generations of boys were called Mathew, father and son. Then came Hugh. On the fifteenth of November, 1693 the parish recorded the baptism of Hugh’s son Thomas.\nKeep that little boy in mind. By the time he was born, another branch of Allen’s family had been in Massachusetts for more than seventy years.",
+    "recording": "story9-dorset"
   },
   {
     "id": "alden",
@@ -191,27 +191,27 @@ window.FAMILY_STORY = [
     "kick": "Massachusetts · 1720",
     "name": "Three men named Thomas",
     "relation": "Thomas Hutchins and Sarah Southwick · DeWitt’s 8th great-grandparents",
-    "seconds": 63.6,
+    "seconds": 86.8,
     "shots": [
       [
         0,
         "era/salem.jpg"
       ],
       [
-        22.4,
+        29.42,
         "era/ch-cod-fishing-off-newfoundland-lccn90716175.jpg"
       ],
       [
-        36.8,
+        44.3,
         "era/ch-crowninshield-s-wharf-no-frame-edit.jpg"
       ],
       [
-        49.6,
+        71.97,
         null
       ]
     ],
-    "story": "Was this the same Thomas whose baptism we saw in Dorset? The Hutchins family history says so. So far, no one has found a record that actually connects the boy in Broadwindsor with the man in Salem. The trail picks up again in January of 1720, when Thomas married Sarah Southwick, a young woman from an old Salem Quaker family. They were DeWitt’s eighth great-grandparents.\nThe journey itself was a familiar one. Ships from the West Country had been working the Newfoundland fisheries for more than a century. Young men from Dorset crossed the Atlantic as sailors and fishermen. Others paid for their passage with several years of work. Salem was a busy port, shipping dried cod as far away as Spain and the West Indies.\nThomas and Sarah stayed near the coast for another ten years. Then they took their family inland, to Dudley, Massachusetts.\nHere the names can get confusing. Three generations in a row were called Thomas. The first married Sarah in Salem. Their son married Abigail Pierce. And his son, the third Thomas, would be a young father when the American Revolution began.",
-    "recording": "doc3-salem"
+    "story": "Was this the same Thomas whose baptism we saw in Dorset? The 1972 family history leaves that question open. A later volume, published in 1984, identifies him as Hugh’s son. So far, no one has found a record that actually connects the boy in Broadwindsor with the man in Salem. We’re on firmer ground on January seventh, 1720, when Thomas married Sarah Southwick, a young woman from an old Salem Quaker family. They were DeWitt’s eighth great-grandparents.\nThe journey itself was a familiar one. Ships from the West Country had been working the Newfoundland fisheries for more than a century. Young men from Dorset crossed the Atlantic as sailors and fishermen. Others paid for their passage with several years of work. Salem was a busy port, shipping dried cod as far away as Spain and the West Indies.\nThomas and Sarah stayed near the coast for another ten years. In 1730 they took their family inland, to Dudley, Massachusetts. Thomas made his will there in 1745. It was proved two years later. Then, in 1749, a Thomas was buried back in Broadwindsor. The burial entry gives no age. Was that Hugh’s boy, or someone else with the same name?\nHere the names can get confusing. Three generations in a row were called Thomas. The first married Sarah in Salem. Their son married Abigail Pierce. And his son, the third Thomas, would be a young father when the American Revolution began.",
+    "recording": "story9-salem"
   },
   {
     "id": "pleasant",
@@ -241,7 +241,7 @@ window.FAMILY_STORY = [
         "era/ch-storck-abraham-an-english-yacht-saluting-a-d.jpg"
       ],
       [
-        64.0,
+        64,
         "era/ch-an-east-prospect-of-the-city-of-philadelphia.jpg"
       ],
       [
@@ -337,7 +337,7 @@ window.FAMILY_STORY = [
         "era/ch-blantyre-mill-etching.jpg"
       ],
       [
-        6.0,
+        6,
         "era/ch-powerloom-weaving-in-1835.jpg"
       ],
       [
@@ -345,7 +345,7 @@ window.FAMILY_STORY = [
         "era/huntingdon-quebec-1910.jpg"
       ],
       [
-        39.0,
+        39,
         "era/fortcovington.jpg"
       ],
       [
@@ -361,46 +361,46 @@ window.FAMILY_STORY = [
     "name": "From Schneider to Snyder",
     "relation": "Sarah’s father’s family",
     "id": "snyder",
-    "story": "One of those families was Sarah Snyder’s. Her father was Richard Snyder. To find out how his people came to New York, we have to look for two names in the records. Schneider is one. The other is Laubacher.\nIn the village of Montbronn, in Lorraine, Anton Laubacher was born in 1784. He was forty-eight when he took his family to the French port of Le Havre. They sailed aboard the Henri the Fourth and landed in New York on June eleventh, 1832.\nThe Erie Canal had opened just seven years earlier. Along its banks, east of Syracuse, families from Lorraine and Alsace were settling at Manlius Station, the place we now call Minoa. They founded Saint Mary’s parish. By 1838, Anton was one of its trustees. In the parish records he’s Anthony Laubach.\nHis daughter Mary Ann married John Nicholas Schneider. He may have come from Montbronn too. Their son Mathias was born in Minoa in 1849. By the next census there were eight children in the household, along with Mary Ann’s widowed mother, Margaret.\nFollow that little boy forward and you can see the spelling Sarah grew up with. Mathias Snyder became a railroad man. His son William was a civil engineer. William’s son was Richard, Sarah’s father. We’ll meet Richard again on his wedding day.",
+    "story": "One of those families was Sarah Snyder’s. Her father was Richard Snyder. To find out how his people came to New York, we have to look for two names in the records. Schneider is one. The other is Laubacher.\nIn the village of Montbronn, in Lorraine, Anton Laubacher was born in 1784. He was forty-eight when he took his family to the French port of Le Havre. They sailed aboard the Henri the Fourth and landed in New York on June eleventh, 1832.\nThe Erie Canal had opened just seven years earlier. Along its banks, east of Syracuse, families from Lorraine and Alsace were settling at Manlius Station, the place we now call Minoa. They founded Saint Mary’s parish. By 1838, Anton was one of its trustees. In the parish records he’s Anthony Laubach.\nHis daughter Mary Ann married John Nicholas Schneider. He may have come from Montbronn too. Their son Mathias was born in Minoa in 1849. By the next census there were eight children in the household, along with Mary Ann’s widowed mother, Margaret.\nIn July of 1850, a census taker came to the farm in Manlius. On the page for Nicholas Snyder, you can count three cows and two oxen. The farm produced fifty bushels of potatoes and two hundred pounds of butter.\nFollow little Mathias forward and you can see the spelling Sarah grew up with. Mathias Snyder became a railroad man. His son William was a civil engineer. William’s son was Richard, Sarah’s father. We’ll meet Richard again on his wedding day.",
     "shots": [
       [
         0,
         null
       ],
       [
-        12.5,
+        12.49,
         "era/montbronn-postcard.jpg"
       ],
       [
-        26.6,
+        27.53,
         "era/ch-erie-canal-at-salina-street-syracuse.jpg"
       ],
       [
-        45.9,
+        47.45,
         null
       ],
       [
-        61.3,
+        74.69,
         "era/syracuse-salina-street-1920s.jpg"
       ]
     ],
-    "recording": "story8-snyder",
-    "seconds": 76.7
+    "recording": "story9-snyder",
+    "seconds": 89.8
   },
   {
     "kick": "Pennsylvania · 1863",
     "name": "A soldier and a farmer",
     "relation": "The families of Sarah and Carol",
     "id": "fields",
-    "story": "By the summer of eighteen sixty-three, the Schneiders were in New York. The Wintrodes had been farming near Gettysburg for generations. In Pennsylvania, the Civil War was about to bring two sides of our story within half a mile of each other.\nWhat does a soldier’s wound have to do with a field of wheat, and a wedding five generations later?",
+    "story": "By the summer of 1863, the Schneiders were in New York. Now follow Sarah’s other branch, her mother’s family, south into Pennsylvania. That’s where we find a young soldier named William Muir.\nOn Christine’s side, Carol’s Wintrode family had been farming near Gettysburg for generations. Their neighbors included a farmer named Francis Ogden.\nWhat could a soldier’s wound and a field of wheat possibly have to do with a wedding five generations later? The answer begins with two places less than half a mile apart.",
     "shots": [
       [
         0,
         "era/ch-gettysburg-from-the-west-met-dp70706.jpg"
       ]
     ],
-    "recording": "story8-fields",
-    "seconds": 18.6
+    "recording": "story9-fields",
+    "seconds": 32.3
   },
   {
     "id": "orchard",
@@ -438,7 +438,7 @@ window.FAMILY_STORY = [
     "kick": "Pennsylvania · After Gettysburg",
     "name": "The two Williams",
     "relation": "William Muir · Sarah’s great-great-grandfather",
-    "seconds": 86.7,
+    "seconds": 99.6,
     "shots": [
       [
         0,
@@ -448,43 +448,43 @@ window.FAMILY_STORY = [
         ]
       ],
       [
-        15.1,
+        17.64,
         "era/ch-gibson-s-breaker-rushdale-pennsylvania-ia-mm.jpg"
       ],
       [
-        29.7,
+        40.56,
         "era/ch-inclined-plane-f.jpg"
       ],
       [
-        49.0,
+        60.57,
         "era/ch-photocopy-of-photograph-original-canal-coal.jpg"
       ],
       [
-        65.2,
+        76.07,
         "era/honesdale-1890-fowler.jpg"
       ]
     ],
-    "story": "The man on the left is William Muir. He survived the wound to his knee at the Battle of Gettysburg on July second, eighteen sixty-three. On the right is his son, photographed years later. Both were named William David Muir, and both earned their living as machinists.\nThe older William had grown up in Philadelphia. When he was fifteen, he moved to Hawley, in northeastern Pennsylvania, to learn the trade from his uncle. In 1861 he married Charlotte Stephens. Their little boy was still a baby when William went off to Gettysburg.\nAfter the war, William went to work on the biggest machine in that part of the world. It stretched right over a mountain range. It was called the Gravity Railroad. Stationary steam engines hauled cars of anthracite up a series of inclines from the mines at Carbondale. Once over the top, the loaded cars rolled down the other side under their own weight.\nAt Honesdale, the coal went onto canal boats for the hundred and eight mile trip to the Hudson. William rose to be a division superintendent on the railroad. In Honesdale, even the name of the neighborhood where the family lived told you something about his work. It was called Gravity Heights.\nHawley and Honesdale are familiar names in the family again. DeWitt and Christine now have a lake house in Lake Ariel, Pennsylvania. The country around their lake house is the same part of Pennsylvania where DeWitt’s third great-grandfather learned his trade and made his living.\nWe’ll leave the two Williams here for a while. Back in Gettysburg, there was a wedding the spring after the battle.",
-    "recording": "story8-muir"
+    "story": "The man on the left is William Muir. He survived that wound to his knee at Gettysburg. He spent months in a Philadelphia hospital, until February of 1864. On the right is his son, photographed years later. Both were named William David Muir, and both earned their living as machinists.\nThe older William had grown up in Philadelphia. In 1852, when he was fifteen, he moved to Hawley, in northeastern Pennsylvania, to learn the trade from his uncle, William Stewart. In 1861 he married Charlotte Stephens. Her family had come to Hawley from Orange County, New York. Her brother Henry practiced medicine in Hawley. Their little boy was still a baby when William went off to Gettysburg.\nAfter the war, William went to work on the biggest machine in that part of the world. It stretched right over a mountain range. It was called the Gravity Railroad. Stationary steam engines hauled cars of anthracite up a series of inclines from the mines at Carbondale. Once over the top, the loaded cars rolled down the other side under their own weight.\nAt Honesdale, the coal went onto canal boats for the hundred and eight mile trip to the Hudson. William rose to be a division superintendent on the railroad. In Honesdale, even the name of the neighborhood where the family lived told you something about his work. It was called Gravity Heights.\nHawley and Honesdale are familiar names in the family again. DeWitt and Christine now have a lake house in Lake Ariel, Pennsylvania. The country around their lake house is the same part of Pennsylvania where DeWitt’s third great-grandfather learned his trade and made his living.\nWhile the younger William was still a toddler, another family was gathering for a wedding. It was the spring after the battle, back in Gettysburg.",
+    "recording": "story9-muir"
   },
   {
     "kick": "Gettysburg · May 1864",
     "name": "Anna and Edward",
     "relation": "Carol’s great-grandparents",
     "id": "anna",
-    "story": "The bride was Anna Ogden. Her father, Francis, had sown the winter wheat. The groom was Edward Wintrode. His father, Samuel, farmed south of Gettysburg, near the ridge we saw on the map. The Wintrodes and the Ogdens had lived close enough for their children to marry.\nThe spring after the battle, in May of 1864, Edward and Anna married in Gettysburg. They were the grandparents of Christine’s grandfather Maurice, which makes them her great-great-grandparents. The next part of their story takes us away from these familiar roads. To follow them, we’ll need to keep an eye on Anna’s sister Rachel.",
+    "story": "The bride was Anna Ogden. Her father, Francis, had sown the winter wheat. The groom was Edward Wintrode. His father, Samuel, farmed south of Gettysburg, near the ridge we saw on the map. The Wintrodes and the Ogdens had lived close enough for their children to marry. And there’s a detail in Edward’s Army record that puts that wedding in a different light. He’d joined the Pennsylvania cavalry in June of 1863, just days before the battle. His company served at Gettysburg later that summer. Edward finished his term in February.\nThe spring after the battle, in May of 1864, Edward and Anna married in Gettysburg. Less than a year later, Edward enlisted again, this time in the infantry. His regiment guarded the Baltimore and Ohio Railroad in West Virginia.\nEdward and Anna were Christine’s great-great-grandparents. Their grandson was Maurice Wintrode, one of the three brothers in our opening photograph. The next part of their story takes us away from these familiar roads. To follow them, we’ll need to keep an eye on Anna’s sister Rachel.",
     "shots": [
       [
         0,
         "era/ch-gettysburg-south-1858.jpg"
       ],
       [
-        15.7,
+        31.96,
         "era/ch-junction-of-baltimore-pike-and-emmitsburg-ro.jpg"
       ]
     ],
-    "recording": "story8-anna",
-    "seconds": 35.1
+    "recording": "story9-anna",
+    "seconds": 62.0
   },
   {
     "id": "west",
@@ -516,9 +516,9 @@ window.FAMILY_STORY = [
     ],
     "story": "Here’s why Rachel matters. Twice, the sisters made their homes in the same new place. The first time, Rachel went ahead and Anna followed. The second time, it was the other way around.\nFor a time after the war, Edward and Anna Wintrode lived in the lumber country of central Pennsylvania. In 1875 Rachel and her husband, John Maritz, moved to Lee County, Illinois. Three years later, the Wintrodes joined them there.\nThe railroads were selling prairie land on easy terms and advertising it back East. For young families in Adams County, where farms had been divided among children for generations, a move west could mean a farm of their own.\nIn 1880, Anna gave birth to a boy named Harry. He was Christine’s great-grandfather. That same year the Wintrodes moved again, this time to a farm eight miles southeast of Ida Grove, Iowa. Now it was Rachel’s turn to follow. The Maritz family arrived in 1884.\nEdward and Anna farmed there for twenty-five years. And over on the other side of Iowa, another family was raising the little girl Harry would marry.",
     "labels": {
-      "3": "Life on the prairie · A Nebraska homestead, 1886",
       "0": "Anna and Rachel Ogden · Sisters from Gettysburg",
       "1": "Edward and Anna Wintrode · Christine’s great-great-grandparents",
+      "3": "Life on the prairie · A Nebraska homestead, 1886",
       "4": "Edward and Anna Wintrode · Ida Grove, Iowa"
     },
     "recording": "story6-west"
@@ -528,14 +528,14 @@ window.FAMILY_STORY = [
     "kick": "Alsace to Iowa · 1846–1884",
     "name": "A double wedding",
     "relation": "John Fritz and Mary Ann Staebell · Christine’s great-great-grandparents",
-    "seconds": 95.0,
+    "seconds": 95,
     "shots": [
       [
         0,
         "era/alsace.jpg"
       ],
       [
-        14.0,
+        14,
         "photos/anc/frank-staebell-1828-portrait.jpg"
       ],
       [
@@ -555,7 +555,7 @@ window.FAMILY_STORY = [
         "era/tiffin-washington-street-1905.jpg"
       ],
       [
-        79.0,
+        79,
         "photos/27-john-mary-fritz-photo.jpg"
       ]
     ],
@@ -597,31 +597,31 @@ window.FAMILY_STORY = [
     "name": "A name passed down",
     "relation": "Jeanette and Clarence · Allen’s grandparents",
     "id": "clarence",
-    "story": "In 1913, while Harry and Elizabeth were raising their family on the prairie, two families from the Canadian border were joined by a wedding. One family had lived on the New York side, the other in Canada.\nRemember Betsey Stearns, who crossed Lake Champlain on the ice? Betsey lived in Constable until 1862. By then, four generations of her family had made their homes in northern New York. And in the names they chose, you can hear a little of the family’s history.\nCyrel and Betsey called one of their sons Dana Hutchins. It was his grandmother Priscilla’s maiden name. Dana named his son Allen Dana. And Allen Dana was the father of a lumber merchant in Fort Covington, the first DeWitt in the family. The lumber merchant married Grace Southworth. Their son was Clarence, the young doctor.\nThe bride was Jeanette Watson. Her grandparents had come from the Scottish mills to the Canadian side of the border.\nIn November of 1913, Jeanette married a young doctor from Fort Covington. His name was Clarence Hutchins. Jeanette and Clarence were DeWitt’s great-grandparents. Clarence was the son of Grace Southworth, the woman whose family gave us the story of John and Priscilla. His father was a lumber merchant in Fort Covington. And it was the lumber merchant’s first name that Clarence and Jeanette chose for their little boy.",
+    "story": "While Harry and Elizabeth were raising their family on the prairie, a wedding in 1913 joined two families from opposite sides of the Canadian border. To see how the name DeWitt came into the family, we need to go back to the family that crossed Lake Champlain on the ice.\nRemember Betsey Stearns? She lived in Constable until 1862. By then, four generations of her family had made their homes in northern New York. Listen to the way they passed their names along.\nBetsey and Cyrel Hutchins called one of their sons Dana. It was his grandmother Priscilla’s maiden name. Dana named his son Allen Dana. And in 1847, Allen Dana named a son DeWitt Allen Hutchins. He’s the first DeWitt we’ve found in this line.\nThe family book remembers him in the lumber business in Fort Covington. The census gives us a picture of the work he did with his hands. In 1880, he was a farmer. Thirty years later, a house carpenter.\nHe married Grace Southworth, whose family takes us back to John Alden and Priscilla Mullins on the Mayflower. Grace and DeWitt’s son Clarence became a doctor.\nAcross the border in Canada was Jeanette Watson. Her grandparents had come from the Scottish mills to the Trout River.\nIn November of 1913, Jeanette married Doctor Clarence Hutchins of Fort Covington. They were DeWitt’s great-grandparents. And when they had a little boy, they gave him his grandfather’s name, both halves of it.",
     "shots": [
       [
         0,
         "photos/13-clarence-robert-hutchins-marker.jpg"
       ],
       [
-        12.3,
+        15.36,
         "photos/fag/betsey-stearns-1775-stone.jpg"
       ],
       [
-        26.8,
+        27.98,
         null
       ],
       [
-        45.2,
+        65.25,
         "photos/24-jeanette-watson-hutchins-marker.jpg"
       ],
       [
-        51.4,
+        71.85,
         null
       ]
     ],
-    "recording": "story8-clarence",
-    "seconds": 74.6
+    "recording": "story9-clarence",
+    "seconds": 83.8
   },
   {
     "id": "dee",
@@ -719,35 +719,35 @@ window.FAMILY_STORY = [
     "kick": "Brooklyn and Europe · 1941–1950",
     "name": "Maurice and Muriel",
     "relation": "Maurice Wintrode and Muriel Jackson · Christine’s grandparents",
-    "seconds": 94.4,
+    "seconds": 98.2,
     "shots": [
       [
         0,
         "photos/48-maurice-wintrode-studio-portrait.jpg"
       ],
       [
-        19.7,
+        19.79,
         "photos/anc/maurice-wintrode-1923-portrait.jpg"
       ],
       [
-        33.7,
+        33.62,
         "era/hurtgen-forest-1944.jpg"
       ],
       [
-        54.0,
+        57.94,
         "photos/anc/maurice-wintrode-liberated-1945.jpg"
       ],
       [
-        63.4,
+        67.78,
         "photos/49-maurice-wintrode-trumpet.jpg"
       ],
       [
-        75.1,
+        79.25,
         "photos/50-maurice-muriel-wintrode-black-hills.jpg"
       ]
     ],
-    "story": "That trumpet player was Maurice Wintrode. He could run fast enough to make the all-state team, and he could play the trumpet well enough to earn a living at it.\nHe started college in South Dakota in 1941. Then he went to Chicago for defense work. There he stayed with his sister Charlotte and her husband, the musician Walter Bloom.\nOn the first of April, 1943, Maurice joined the Army. Its specialized training program sent him to Pratt Institute in Brooklyn. That assignment brought him to Muriel’s own borough. It was in Brooklyn that he met Muriel Jackson.\nWhen the program closed, Maurice went into the infantry. The family remembered that he’d been captured at the Battle of the Bulge. But the Army’s prisoner records give us a precise date. November twenty-ninth, 1944. The fighting was at the edge of the Hürtgen Forest. The Battle of the Bulge was still three weeks away.\nHe spent the winter in German prison camps. Then, in June of 1945, his name appeared in the Chicago Tribune. It was on a list of liberated prisoners passing through Camp Shanks, New York.\nAfter his discharge, Maurice took his trumpet on the road with Walter Bloom’s dance band. He went back to college on the G.I. Bill, and in 1949 he earned a master’s degree at New York University.\nThe following January, Maurice and Muriel married. They raised four children in Connecticut. One of them was Carol, Christine’s mother.\nMaurice went on to help manage the state budget. Looking back over his life, he wrote that he’d been content to “stop and smell the roses” rather than chase fame and fortune.",
-    "recording": "story6-maurice"
+    "story": "That trumpet player was Maurice Wintrode. He could run fast enough to make the all-state team, and he could play the trumpet well enough to earn a living at it.\nHe started college in South Dakota in 1941. Then he went to Chicago for defense work. There he stayed with his sister Charlotte and her husband, the musician Walter Bloom.\nOn the first of April, 1943, Maurice joined the Army. Its specialized training program sent him to Pratt Institute in Brooklyn. That assignment brought him to Muriel’s own borough. It was in Brooklyn that he met Muriel Jackson.\nWhen the program closed, Maurice went into the infantry. The family remembered that he’d been captured at the Battle of the Bulge. But the Army’s prisoner records give us a precise date. November twenty-ninth, 1944. The fighting was at the edge of the Hürtgen Forest. The Battle of the Bulge was still three weeks away.\nHis prisoner record traces his winter in Germany from a camp at Limburg to another at Bad Orb. Then, in June of 1945, his name appeared in the Chicago Tribune. It was on a list of liberated prisoners passing through Camp Shanks, New York.\nAfter his discharge, Maurice took his trumpet on the road with Walter Bloom’s dance band. He went back to college on the G.I. Bill, and in 1949 he earned a master’s degree at New York University.\nThe following January, Maurice and Muriel married. They raised four children in Connecticut. One of them was Carol, Christine’s mother.\nMaurice went on to help manage the state budget. Looking back over his life, he wrote that he’d been content to “stop and smell the roses” rather than chase fame and fortune.",
+    "recording": "story9-maurice"
   },
   {
     "id": "luga",
@@ -818,31 +818,31 @@ window.FAMILY_STORY = [
     "kick": "Germany · 1945–1956",
     "name": "Eleven years in Germany",
     "relation": "Zinaida · Christine’s great-grandmother",
-    "seconds": 71.0,
+    "seconds": 80.2,
     "shots": [
       [
         0,
         "era/ch-unrra-beamter-und-fl-chtlinge-im-dp-camp-esc.jpg"
       ],
       [
-        21.2,
+        21.57,
         "era/dpcamp.jpg"
       ],
       [
-        33.7,
+        43.98,
         "era/varel-schlosskirche.jpg"
       ],
       [
-        52.6,
+        63.0,
         "era/ch-sas-dc-4-dan-viking-oy-dfi-the-first-sas-fli.jpg"
       ]
     ],
-    "story": "How did Alexander spend those eleven years? In the records from those years, two letters keep turning up beside the family’s names. D. P. Displaced persons.\nAt the end of the war, millions of people were far from home. Relief agencies set up camps across Germany. For some families a camp was a stop on the way home. For others, it was where their children grew up.\nZinaida stayed in Germany with her children. She married Wacław Stelmasik, a former Polish prisoner of war who had worked on a farm at Weener. The family lived in a succession of camps in the northwest of Germany.\nTwo names on their route are worth remembering. Varel and Bockhorn, near the Jade. Both towns turn up again in the family of Helga Hansen, Christine’s grandmother. Helga’s mother, Martha, came from Varel. Her family had roots in the countryside around both towns. Years later, Helga and Alexander would marry in New Jersey.\nFirst, Alexander needed a way to get to America. The United States began admitting more refugees under the Displaced Persons Act of 1948, and later the Refugee Relief Act of 1953. For Alexander, the date that finally mattered was the fourth of July, 1956.",
-    "recording": "story6-camps",
+    "story": "How did Alexander spend those eleven years? In the records from those years, two letters keep turning up beside the family’s names. D. P. Displaced persons.\nAt the end of the war, millions of people were far from home. Relief agencies set up camps across Germany. For some families a camp was a stop on the way home. For others, it was where their children grew up.\nZinaida stayed in Germany with her children. She married Wacław Stelmasik, a former Polish prisoner of war who had worked on a farm at Weener. The family lived in a succession of camps in the northwest of Germany. On a form asking where they hoped to settle, they listed three countries. Canada, Australia, or the United States. For years, they stayed in Germany.\nTwo names on their route are worth remembering. Varel and Bockhorn, near the Jade. Both towns turn up again in the family of Helga Hansen, Christine’s grandmother. Helga’s mother, Martha, came from Varel. Her family had roots in the countryside around both towns. Years later, Helga and Alexander would marry in New Jersey.\nFirst, Alexander needed a way to get to America. The United States began admitting more refugees under the Displaced Persons Act of 1948, and later the Refugee Relief Act of 1953. For Alexander, the date that finally mattered was the fourth of July, 1956.",
+    "recording": "story9-camps",
     "labels": {
+      "1": "Displaced persons in Germany after the war",
       "2": "Martha · Mother of Christine’s grandmother Helga",
-      "3": "An earlier transatlantic flight · New York, 1946",
-      "1": "Displaced persons in Germany after the war"
+      "3": "An earlier transatlantic flight · New York, 1946"
     }
   },
   {
@@ -877,10 +877,10 @@ window.FAMILY_STORY = [
     "recording": "story6-flight",
     "labels": {
       "0": "Alexander Maksimow · Christine’s paternal grandfather",
-      "3": "Paterson looms · Photographed in 1937",
-      "4": "Alexander and Carol · Christine’s parents",
       "1": "Paterson, New Jersey · The Maksimows’ new home",
-      "2": "Paterson · The silk mills"
+      "2": "Paterson · The silk mills",
+      "3": "Paterson looms · Photographed in 1937",
+      "4": "Alexander and Carol · Christine’s parents"
     }
   },
   {
@@ -888,43 +888,43 @@ window.FAMILY_STORY = [
     "name": "Dee and Barbara",
     "relation": "Allen’s parents · Malone, New York",
     "id": "malone",
-    "story": "That brings us to Christine’s parents, Alexander and Carol. What about Allen and Sarah? In the same years that Alexander and Helga were starting out in New Jersey, Allen’s parents were making a home in northern New York.\nRemember the soldier named for his grandfather, DeWitt Allen Hutchins? His friends called him Dee.\nBack in northern New York, around 1952, Dee and a man named Leon Elliott bought an International Harvester dealership in Malone. Leon was known as Duke. The name over the door was Elliott and Hutchins.\nIn the beginning, if you needed a tractor, a chain saw, a refrigerator, or a freezer, you could buy one there.\nAround the time he went into business with Duke, Dee was starting a family of his own. In December of 1953, he married Barbara Hammond in New Kensington, Pennsylvania.\nIn the years that Dee and Barbara were raising their children, the dealership grew into Malone’s largest privately owned industry. By its twenty-fifth anniversary, its trucks were traveling more than three hundred and fifty thousand miles a year.\nA man who worked for the partners for eleven years remembered Duke in a three-piece suit, quiet and reserved. Dee wore a sports jacket and could tell you what needed doing from clear across the office. Here he is on the left, with Duke in the middle.\nDee loved a party. At the snowmobile races, he was the one planning dinner for everybody. It was, that employee remembered, the best job he ever had.\nAnd here’s Dee away from work, on a family trip to Washington with Barbara and their children, Allen, John and Leslie. Allen is DeWitt’s father. His parents had named him Allen DeWitt. And in the next generation, the name DeWitt came first again.",
+    "story": "Now we know how Carol and Alexander’s families came together on Christine’s side. How did Allen and Sarah’s families come together on DeWitt’s?\nGo back a few years, to the nineteen fifties. As Alexander and Helga were starting out in New Jersey, Allen’s parents were making a home in northern New York.\nRemember the soldier named for his grandfather, DeWitt Allen Hutchins? His friends called him Dee.\nBack in northern New York, around 1952, Dee and a man named Leon Elliott bought an International Harvester dealership in Malone. Leon was known as Duke. The name over the door was Elliott and Hutchins.\nIn the beginning, if you needed a tractor, a chain saw, a refrigerator, or a freezer, you could buy one there.\nAround the time he went into business with Duke, Dee was starting a family of his own. In December of 1953, he married Barbara Hammond in New Kensington, Pennsylvania. Barbara was the daughter of Edward Roland Hammond and Margaret Seiferth. Her father was from Olean, New York, and her mother was born in Pittsburgh.\nIn the years that Dee and Barbara were raising their children, the dealership grew into Malone’s largest privately owned industry. By its twenty-fifth anniversary, its trucks were traveling more than three hundred and fifty thousand miles a year.\nA man who worked for the partners for eleven years remembered Duke in a three-piece suit, quiet and reserved. Dee wore a sports jacket and could tell you what needed doing from clear across the office. Here he is on the left, with Duke in the middle.\nDee loved a party. At the snowmobile races, he was the one planning dinner for everybody. It was, that employee remembered, the best job he ever had.\nAnd here’s Dee away from work, on a family trip to Washington with Barbara and their children, Allen, John and Leslie. Allen is DeWitt’s father. His parents had named him Allen DeWitt. And in the next generation, the name DeWitt came first again.",
     "shots": [
       [
         0,
         "era/malone-main-street-1907.jpg"
       ],
       [
-        13.2,
+        16.32,
         "photos/10a-elliott-hutchins-employees-1955.jpg"
       ],
       [
-        20.0,
+        22.08,
         "photos/05-elliott-hutchins-opening-ad.jpg"
       ],
       [
-        34.0,
+        35.29,
         "era/ch-farmall-h.jpg"
       ],
       [
-        40.5,
+        42.76,
         "photos/04-barbara-and-dewitt-hutchins.jpg"
       ],
       [
-        50.8,
+        61.14,
         "photos/06-elliott-hutchins-25th-anniversary.jpg"
       ],
       [
-        64.5,
+        74.6,
         "photos/09-elliott-hutchins-weigh-in.jpg"
       ],
       [
-        88.7,
+        98.2,
         "photos/60-hutchins-family-washington-souvenir-photo.jpg"
       ]
     ],
-    "recording": "story8-malone",
-    "seconds": 103.7
+    "recording": "story9-malone",
+    "seconds": 113.8
   },
   {
     "kick": "Washington · 1954",
@@ -942,7 +942,7 @@ window.FAMILY_STORY = [
         "photos/fag/marion-duncan-muir-1894-portrait-2.jpg"
       ],
       [
-        24.0,
+        24,
         "photos/yb/marion-bucher-bucknell-1951.jpg"
       ],
       [
@@ -962,23 +962,23 @@ window.FAMILY_STORY = [
     "kick": "Five generations later",
     "name": "Back to Gettysburg",
     "relation": "Allen Hutchins and Sarah Snyder · DeWitt’s parents",
-    "seconds": 44.1,
+    "seconds": 56.6,
     "shots": [
       [
         0,
         "photos/yb/sarah-snyder-severn-1975.jpg"
       ],
       [
-        14.6,
+        20.28,
         null
       ],
       [
-        23.1,
+        35.68,
         "era/gettysburg.jpg"
       ]
     ],
-    "story": "On DeWitt’s side, the two families came together when Allen Hutchins married Sarah Snyder. Here’s Sarah in her school days. Put her family tree beside Carol Wintrode’s, and you can follow the two mothers back to the very same afternoon at Gettysburg.\nFour generations back from Sarah, you find William Muir. Four generations back from Carol, you find Francis Ogden.\nOn July second, eighteen sixty-three, William was wounded in the Peach Orchard at the Battle of Gettysburg. Half a mile away the fighting swept across the wheat Francis had planted. We have no record that the soldier and the farmer ever met.\nBut we know where their two stories meet. Five generations later, Sarah’s son and Carol’s daughter were standing together on their wedding day.",
-    "recording": "story7-home",
+    "story": "On DeWitt’s side, the two families came together when Allen Hutchins married Sarah Snyder. Here’s Sarah in her senior year at Severn School in Maryland. Her classmates knew her as a hockey and lacrosse player. But she spent the first semester of that year in France, living with a family in Albi. In one classmate’s yearbook, she signed this picture, “Love, Sarah.” Now put Sarah’s family tree beside Carol Wintrode’s, and you can follow the two mothers back to the very same afternoon at Gettysburg.\nFour generations back from Sarah, you find William Muir. Four generations back from Carol, you find Francis Ogden.\nOn July second, eighteen sixty-three, William was wounded in the Peach Orchard at the Battle of Gettysburg. Half a mile away the fighting swept across the wheat Francis had planted. We have no record that the soldier and the farmer ever met.\nBut we know where their two stories meet. Five generations later, Sarah’s son and Carol’s daughter were standing together on their wedding day.",
+    "recording": "story9-home",
     "labels": {
       "0": "Allen Hutchins and Sarah Snyder · DeWitt’s parents",
       "1": "Sarah and Carol · DeWitt’s mother and Christine’s mother",
@@ -1007,6 +1007,6 @@ for (const part of FAMILY_STORY) {
 
 // Separate readings for the four stops in the documentary. The full map keeps its original audio.
 FAMILYVOICE.clips["story6-map0"] = ["story6-map0", 19.7];
-FAMILYVOICE.clips["story6-map1"] = ["story6-map1", 20.6];
-FAMILYVOICE.clips["story6-map2"] = ["story7-map2", 30.5];
+FAMILYVOICE.clips["story6-map1"] = ["story9-map1", 26.7];
+FAMILYVOICE.clips["story6-map2"] = ["story9-map2", 35.9];
 FAMILYVOICE.clips["story6-map6"] = ["story6-map6", 25.9];

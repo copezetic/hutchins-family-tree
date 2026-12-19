@@ -871,6 +871,45 @@
       .film.title.openingPlate .album img {height:18vh}
       .film.title.openingPlate .st {padding-top:27vh!important}
     }
+      /* Keep the path visible through quick changes of speaker or subject. */
+    #filmLine ol {animation:none}
+    #filmLine li.aside:before {content:'↳';border:0;line-height:1}
+    #filmLine li.aside {font-style:italic}
+    .film.doc.documentary .familyLine.tracked span {color:#efe7d7;transition:color .2s,text-shadow .2s}
+    .film.doc.documentary .familyLine.tracked span.lit {color:#ffda8c;text-shadow:0 0 14px #f4c55d77}
+    .film.doc.documentary:has(#filmLine.christine) .familyLine.tracked span.lit {color:#b3efff;text-shadow:0 0 14px #95ddff77}
+    .film.doc.documentary .pairShot img {transition:opacity .35s}
+    .film.doc.documentary .pairShot:has(.speaking) img:not(.speaking) {opacity:.55}
+    .film.doc.documentary .pairShot img.speaking {filter:drop-shadow(0 0 7px #e6c17d88)}
+    @media (max-height:640px) and (orientation:landscape) {
+      #filmLine:not([hidden]) {display:block;top:43vh;left:2vw;right:auto;width:28vw;background:none}
+      #filmLine svg {position:static;height:10vh;opacity:.9}
+      #filmLine:not(.mapLine) ol {display:block;font-size:12px;line-height:1.15}
+      #filmLine:not(.mapLine) ol li {max-width:none;padding:0}
+      #filmLine li:not(:first-child,:last-child),#filmLine li+li:before {display:none}
+      #filmLine.mapLine {top:31vh;bottom:auto}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .st {top:4vh;left:2vw;max-width:29vw;padding:4px}
+      .film.doc.documentary .st h2 {font-size:16px}
+      .film.doc.documentary .st .kick {font-size:10px}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp figure img:not(.pairShot img) {padding:4vh 5vw 28vh 31vw}
+      .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {padding:3vh 4vw 28vh 30vw}
+      .film.doc.documentary .sp .pairShot img {padding:0!important;width:29vw}
+      .film.doc.documentary .sp .familyLine span {font-size:14px}
+    }
+    .film.doc.documentary:has(#filmLine:not([hidden])) .sp .pairShot img {padding:0}
+    #filmLine li.aside {color:var(--ink);line-height:1.2}
+    @media(max-height:640px) and (orientation:landscape) {
+      .film.doc.documentary .shud {left:auto;right:122px;top:18px}
+      .film.doc.documentary .scap {left:30%;right:8%;font-size:clamp(13px,3.9vh,17px);line-height:1.16;bottom:106px;background:#080f1cb5}
+      .film.doc.documentary .sp figcaption {bottom:77px;max-width:78%;white-space:nowrap}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp figure img:not(.pairShot img) {padding-bottom:35vh}
+      #filmLine:not(.mapLine):not([hidden]) {top:40vh}
+    }
+    #filmLine li.selected {color:var(--ink);font-weight:600}
+    @media (max-width:900px),(orientation:portrait) {
+      #filmLine .extra+li.aside:last-child:before {content:'↳'}
+    }
+
   </style>
 </head>
 <body>
@@ -958,7 +997,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=207"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=7"></script>
+  <script src="story.js?v=59"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -970,8 +1009,8 @@
   <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=8"></script>
-  <script src="branches.js?v=2"></script>
-  <script src="walk.js?v=49"></script>
+  <script src="cinema.js?v=59"></script>
+  <script src="branches.js?v=59"></script>
+  <script src="walk.js?v=59"></script>
 </body>
 </html>

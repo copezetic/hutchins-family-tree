@@ -5,42 +5,42 @@ window.filmBranch = (() => {
   // An entry starts when the narrator changes subject, independently of the photograph.
   // Numbers select real pedigree paths. Text identifies a person outside the direct line.
   const cues = {
-    welcome: [[0, 2, 3], [5.45, -3, -2], [9.55, 2, "Allen with John and Leslie"], [13, -6, "The Wintrode siblings · Maurice’s family"], [19.4, 0]],
-    names: [[0, 0], [13, 2, "Hutchins · King Huc is a family legend"], [42, 2, "The Hutchins name · Hugh and Huchin"], [52, 2048], [55.4, 3], [57.5, 48, "John Nicholas Schneider · Sarah’s great-great-grandfather"], [65.65, -3], [68.8, -384], [76.1, -2], [88, 16384, 16385]],
-    alden: [[0, 17], [5.2, 8], [10.5, 4358, 4359], [17.9, 4358], [39.9, 4358, 4359], [43.4, 4358], [56.4, 4358, "John Alden Jr. · Son of John and Priscilla"], [66.4, 4358, 4359]],
-    priscilla: [[0, 2179, "Henry Wadsworth Longfellow · Also descended from Elizabeth Alden"], [4, 4358, 4359], [8.7, 2179, "Longfellow · The Courtship of Miles Standish"], [19, 4358, "Miles Standish · John Alden’s friend in the poem"], [22, 4358], [32.75, 4359], [39.2, 4358], [41.6, 4359], [48.2, 4358], [61.9, 4358, "Standish · Reported dead in the poem"], [65, 4358, 4359], [71, 4358, "Miles Standish · The friend who returns"], [78.9, 4358], [83.5, 4359], [94.4, 2179, 2178], [98, 2179, "Elizabeth’s descendants · Longfellow’s family"], [101.5, 17], [106.2, 8], [109.6, 17], [111, 16], [115.9, 1024, "Thomas Hutchins · Two records, one question"], [118.5, 2048, "Thomas · Hugh’s son in Dorset, baptized 1693"], [129.2, 1024]],
-    salem: [[0, 1024], [15.6, 1024, 1025], [22.6, 1024], [42.3, 1024, 1025], [56.2, 512, 513], [58.65, 256]],
-    revolution: [[0, 256, 257], [7.35, 128], [19.3, 256, "Asa and Isaac · Cyrel’s uncles"], [27.9, 128], [32, 256, 257], [36.9, 128]],
-    fields: [[0, 48], [3.4, -48], [12, 0]],
+    welcome: [[0, 0], [8.53, 2, "Allen with his brother John and sister Leslie"], [14.91, 2, 3, "Allen & Sarah · DeWitt’s parents"], [18.3, -6, "Maurice and his ten siblings"], [23.96, -3, -2, "Carol & Alexander · Christine’s parents"], [34.3, 1, -1], [38.46, 1, -1], [55.36, 0]],
+    names: [[0, 2, 3], [2.2, -3, -2], [4.55, 0], [13, 2, "King Huc · A story about the Hutchins name"], [42, 2, "The Hutchins name · Hugh and Huchin"], [52, 2048], [55.4, 3], [57.5, 48], [65.65, -3], [68.8, -384], [76.1, -2], [94.95, 16384, 16385]],
+    alden: [[0, 17], [5.2, 8], [12.86, 4358, 4359], [17.9, 4358], [39.9, 4358, 4359], [43.4, 4358], [56.4, 4358, "John Alden Jr. · Son of John and Priscilla", "John Alden Jr."], [66.4, 4358, 4359]],
+    priscilla: [[0, 2179, "Henry Wadsworth Longfellow · Also descended from Elizabeth Alden", "Longfellow"], [4, 4358, 4359], [8.7, 2179, "Longfellow · The Courtship of Miles Standish", "Longfellow"], [19, 4358, "Miles Standish · John Alden’s friend in the poem", "Miles Standish"], [22, 4358], [32.75, 4359], [39.2, 4358], [41.6, 4359], [48.2, 4358], [61.9, 4358, "Standish · Reported dead in the poem", "Miles Standish"], [65, 4358, 4359], [71, 4358, "Miles Standish · The friend who returns", "Miles Standish"], [78.9, 4358], [83.5, 4359], [92.0, 2179], [94.4, 2179, 2178], [98, 2179, "Elizabeth’s descendants · Longfellow’s family", "Longfellow"], [101.5, 17], [106.2, 8], [109.6, 17], [111, 16], [115.9, 1024, "Thomas Hutchins · Two records, one question"], [118.5, 2048, "Thomas · Hugh’s son in Dorset, baptized 1693", "Thomas · Dorset"], [129.2, 1024]],
+    salem: [[0, 1024, "Thomas of Salem · Was he Hugh’s son?"], [18.69, 1024, 1025], [29.74, 1024], [49.79, 1024, 1025], [57.7, 1024], [62.52, 2048, "Thomas buried in Dorset · Identity unknown", "Thomas · Identity unknown"], [72.29, 1024], [77.17, 1024, 1025], [79.37, 512, 513], [81.5, 256]],
+    revolution: [[0, 256, 257], [7.35, 128], [19.3, 256, "Asa and Isaac · Brothers of Thomas Hutchins", "Asa & Isaac"], [27.9, 128], [32, 256, 257], [36.9, 128]],
+    fields: [[0, 48], [3.97, 3], [6.02, 7], [8.94, 60], [12.22, -3], [14.19, -48], [17.85, -50], [21.24, 0]],
     orchard: [[0, 60], [15, -50], [33.55, 0]],
     map0: [[0, 0]],
     map1: [[0, -50]],
-    map2: [[0, 60]],
-    map6: [[0, -48], [9.85, -24, -25], [12.6, -50], [15.7, -24, -25], [18.5, 60], [22.8, 0]],
-    west: [[0, -25, "Rachel and Anna Ogden · Sisters"], [11.7, -24, -25], [17.5, -25, "Rachel, Anna’s sister, and John Maritz"], [23, -24, -25], [38.4, -12], [43.7, -24, -25], [50.2, -25, "Rachel Maritz · Anna’s sister"], [55.1, -24, -25], [58, -13]],
-    fritz: [[0, -13], [2.35, -13, -12], [6.6, -12], [10.6, -13], [14.35, -54], [52.4, -55], [61.45, -54, -55], [63.4, -27], [65.85, -26], [69.75, -106, "The Schmitts · John Fritz’s mother’s family"], [79.35, -27, -26], [85.2, -27, "Caroline · Mary Ann’s sister"], [88.45, -13]],
-    brooklyn: [[0, -7], [4.65, -15], [15.65, -31], [18.55, -62, "James Brady · Probably Frances’s father"], [35.45, -63, "Catharine · James Brady’s widow"], [42.4, -31, -30], [48.2, -15], [56, -31], [59.8, -30], [64.25, -15, "Catherine Duffy · Also called Winchell"], [69.45, -15, -14], [73.5, -15], [81, -7], [89.2, -6]],
-    maurice: [[0, -6], [15, -6, "Charlotte, Maurice’s sister, and Walter Bloom"], [20.1, -6], [28.7, -7], [31.4, -6, -7], [34, -6], [66, -6, "Maurice with Walter Bloom’s band"], [69, -6], [75.4, -6, -7], [81, -3], [83.9, -6]],
+    map2: [[0, 60], [25.79, 60, "Alonzo Benjamin · Came to William’s aid"], [32.18, 60]],
+    map6: [[0, -48], [9.85, -24, -25], [12.6, -50], [15.7, -24, -25], [18.5, 60], [22.8, 1, -1]],
+    west: [[0, -25, "Rachel and Anna Ogden · Sisters", "Rachel & Anna"], [11.7, -24, -25], [17.5, -25, "Rachel, Anna’s sister, and John Maritz", "Rachel & John Maritz"], [23, -24, -25], [38.4, -12], [43.7, -24, -25], [50.2, -25, "Rachel Maritz · Anna’s sister", "Rachel Maritz"], [55.1, -24, -25], [58, -13]],
+    fritz: [[0, -13], [2.35, -13, -12], [6.6, -12], [10.6, -13], [14.35, -54], [52.4, -55], [61.45, -54, -55], [63.4, -27], [65.85, -26], [69.75, -106, "The Schmitts · John Fritz’s mother’s family"], [79.35, -27, -26], [85.2, -27, "Caroline · Mary Ann’s sister", "Caroline"], [88.45, -13]],
+    brooklyn: [[0, -7], [5.9, -15], [15.65, -31], [18.55, -62, "James Brady · Probably Frances’s father"], [35.45, -63, "Catharine · James Brady’s widow"], [42.4, -31, -30], [48.2, -15], [56, -31], [59.8, -30], [64.25, -15, "Catherine Duffy · Also called Winchell"], [69.45, -15, -14], [73.5, -15], [81, -7], [89.2, -6]],
+    maurice: [[0, -6], [15.64, -6, "Charlotte, Maurice’s sister, and Walter Bloom", "Charlotte & Walter"], [20.11, -6], [29.97, -7], [32.33, -6, -7], [33.94, -6], [68.1, -6, "Maurice with Walter Bloom’s band"], [72.96, -6], [79.57, -6, -7], [84.94, -3], [87.64, -6]],
     luga: [[0, -6], [5.6, -4], [17.7, -2], [20.95, -4], [25.7, -9], [30.75, -9, -8], [45.1, -9], [48.5, -4, "Alexander and his siblings · Wasil, Robert and Nina"], [52.85, -4], [62, -9]],
-    weener: [[0, -9], [17.4, -4], [20, -8], [36.35, -4], [41.55, -6, -4], [44.85, -6], [50.15, -4, -9]],
-    camps: [[0, -4], [21.6, -9], [24, -9, "Zinaida and her second husband, Wacław Stelmasik"], [30.35, -9, -4], [38.85, -5], [43.55, -11], [49.65, -5, -4], [53, -4]],
-    flight: [[0, -9], [6.3, -4, "Alexander and his brothers · Wasilij and Robert"], [11.25, -4, "Nina · Alexander’s sister"], [18, -4], [38.55, -9], [49.7, -4], [54.95, -4, -5], [59.2, -2], [61.5, -2, -3], [64.6, -6, -7], [66.65, -2, -3], [69.15, -4, -6]],
-    home: [[0, 2, 3], [5.65, 3], [8.9, 3, -3], [15, 60], [19.25, -50], [23.45, 60], [29.4, -50], [33.05, 0], [40.55, 1, -1]],
+    weener: [[0, -9], [17.4, -4], [20, -8], [36.35, -4], [41.55, -6, -4], [44.85, -6], [50.15, -4, -9], [55.5, -4, -6]],
+    camps: [[0, -4], [21.89, -9], [24.3, -9, "Zinaida and her second husband Wacław Stelmasik", "Zinaida & Wacław"], [30.42, -9, -4], [49.34, -5], [54.08, -11], [59.91, -5, -4], [63.32, -4]],
+    flight: [[0, -9], [6.3, -4, "Alexander and his brothers · Wasilij and Robert"], [11.25, -4, "Nina · Alexander’s sister", "Nina"], [18, -4], [24.35, -4, "Alexander · Five when deported, eighteen on arrival"], [28.3, -4], [38.55, -9], [49.7, -4], [54.95, -4, -5], [59.2, -2], [61.5, -2, -3], [64.6, -6, -7], [66.65, -2, -3], [69.15, -4, -6]],
+    home: [[0, 2, 3], [4.67, 3], [20.6, 3, -3], [27.73, 60], [31.72, -50], [36.0, 60], [42.14, -50], [45.84, 0], [51.45, 1, -1]],
     wedding: [],
-    dorset: [[0, 2], [19.4, 16384, 16385], [33.6, 8192, 4096], [37.25, 2048], [40.2, 2048, "Thomas · Son of Hugh, baptized in Dorset"], [47.15, 2]],
+    dorset: [[0, 2], [18.59, 16384, 16385], [39.29, 8192, 4096], [43.0, 2048], [48.43, 2048, "Thomas · Hugh’s son in Dorset", "Thomas · Dorset"], [52.48, 2]],
     pleasant: [[0, 1024, 1025], [3.9, -384, -385], [7, -3], [16.3, -50], [20.75, -3], [28, -384], [64.4, -384, -385], [84.4, -192]],
     border: [[0, -192], [24.75, -96], [37.25, -192], [47.4, 256]],
-    ice: [[0, 128, 129], [37.85, 128], [49.4, 9]],
-    watson: [[0, 9], [6.45, 36, 37], [31.55, 36], [36.65, 37], [39.5, 36, 37], [51.2, 18], [55, 18, 19], [59.45, 9], [68.1, 3]],
-    snyder: [[0, 3], [2.6, 6], [9.55, 48], [11.1, 98], [46.35, 49, 48], [49.5, 48], [51.65, 24], [58.35, 99], [61.65, 24], [69.15, 12], [71.65, 6]],
-    muir: [[0, 60], [7.75, 30], [10.9, 60, 30], [15.5, 60], [23.45, 60, 61], [26.4, 30], [30.15, 60], [69.15, 1, -1], [76.3, 60], [80.5, 60, 30], [82.9, -24, -25]],
-    anna: [[0, -25], [2.05, -50], [4.85, -24], [7, -48], [12, -24, -25], [21.55, -6], [24.9, -24, -25], [31.2, -25, "Rachel · Anna Ogden’s sister"]],
-    dakota: [[0, -13, -12], [7.8, -24, -25], [13, -12], [22.65, -26, -27], [28.85, -12, "Harry Wintrode’s brothers · South Dakota"], [35.5, -12, -13]],
-    clarence: [[0, -12, -13], [4.8, 8, 9], [12.65, 129], [27.15, 128, 129], [29.25, 64], [30.25, 257], [33, 64, 32], [35.3, 32], [37.7, 16], [40.85, 16, 17], [43.35, 8], [45.65, 9], [47.5, 36, 37], [51.75, 9, 8], [61.35, 17], [66.95, 16], [72.7, 4]],
-    dee: [[0, 4], [20.45, -6]],
-    twins: [[0, -12, -13], [4.45, -6, "Maurice and his twin sister Maurine"], [11.95, -6], [16, -12], [19.3, -13], [28.85, -6], [43, -7]],
-    malone: [[0, -2, -3], [4.65, 2, 3], [6.7, -4, -5], [10.5, 4, 5], [13.55, 4], [24.15, 4, "Dee Hutchins and his business partner Duke Elliott"], [40.85, 4], [45.95, 4, 5], [54.3, 4], [65, 4, "Duke Elliott · Dee’s partner in Malone"], [72.1, 4], [89.15, 4, 5], [95.75, 2], [100.1, 1]],
-    marions: [[0, 2], [2.4, 3], [5.8, 6], [10.2, 60, 30], [14.2, 30, 31], [17.9, 15, 14], [22, 7], [31.45, 7, 6], [40.65, 3], [43.35, 60], [46, 3]]
+    ice: [[0, 128, 129], [8.82, 256, 257], [11.77, 128, 129], [37.85, 128], [49.4, 9]],
+    watson: [[0, 9], [2.1, 4], [6.45, 36, 37], [31.55, 36], [36.65, 37], [39.5, 36, 37], [51.2, 18], [55, 18, 19], [59.45, 9], [68.1, 3]],
+    snyder: [[0, 3], [2.65, 6], [9.77, 48], [11.12, 98], [47.77, 49, 48], [50.66, 48], [52.81, 24], [59.1, 99], [61.87, 48], [75.01, 24], [82.23, 12], [84.97, 6]],
+    muir: [[0, 60], [10.12, 30], [13.16, 60, 30], [17.96, 60], [26.39, 60, "William Stewart · Muir’s uncle", "William Stewart"], [28.84, 60, 61], [31.72, 61], [34.67, 61, "Dr. Henry Stephens · Charlotte’s brother", "Dr. Henry Stephens"], [37.37, 60, 30], [40.88, 60], [79.78, 1, -1], [87.32, 60], [91.7, 30], [94.12, -24, -25]],
+    anna: [[0, -25], [2.3, -50], [5.45, -24], [7.54, -48], [12.64, -24, -25], [16.56, -24], [32.28, -24, -25], [37.63, -24], [46.25, -24, -25], [49.56, -6], [54.78, -24, -25], [58.45, -25, "Rachel · Anna Ogden’s sister", "Rachel Ogden"]],
+    dakota: [[0, -13, -12], [7.8, -24, -25], [13, -12], [22.65, -26, -27], [28.85, -12, "Harry Wintrode’s brothers · South Dakota", "Harry’s brothers"], [35.5, -12, -13]],
+    clarence: [[0, -12, -13], [3.45, 8, 9], [15.68, 129], [28.3, 129, 128], [30.54, 64], [31.77, 257], [34.11, 64, 32], [36.7, 32], [39.33, 16], [56.1, 16, 17], [59.33, 4358, 4359], [62.43, 8], [65.57, 9], [68.52, 36, 37], [72.17, 9, 8], [79.5, 4]],
+    dee: [[0, 4], [11.28, 4, "Dee Hutchins · U.S. Army"], [16.7, 4], [20.45, -6]],
+    twins: [[0, -12, -13], [4.45, -6, "Maurice & Maurine · Twins", "Maurice & Maurine"], [11.95, -6], [16, -12], [19.3, -13], [28.85, -6], [43, -7]],
+    malone: [[0, -3, -2], [4.22, 2, 3], [10.64, -4, -5], [13.73, 4, 5], [16.64, 4], [25.58, 4, "Dee and his business partner Duke Elliott"], [43.08, 4], [47.81, 4, 5], [53.46, 5], [54.62, 10, 11], [57.28, 10], [59.18, 11], [61.46, 4, 5], [74.92, 4, "Duke Elliott · Dee’s business partner", "Duke Elliott"], [81.59, 4], [102.08, 4, 5], [105.83, 2], [110.06, 1]],
+    marions: [[0, 2], [2.4, 3], [5.8, 6], [11.65, 60, 30], [14.2, 30, 31], [17.9, 15, 14], [22, 7], [31.45, 7, 6], [40.65, 3], [43.35, 60], [45.8, 60, 30], [46.76, 15, 7], [47.78, 3]]
   };
   const short = {
     "1": "DeWitt",
@@ -52,10 +52,11 @@ window.filmBranch = (() => {
     "7": "Marion Bucher",
     "8": "Clarence Hutchins",
     "9": "Jeanette Watson",
+    "10": "Edward Hammond", "11": "Margaret Seiferth",
     "12": "William H. Snyder",
     "14": "Harold Bucher",
     "15": "Marion Muir",
-    "16": "DeWitt Hutchins",
+    "16": "DeWitt Hutchins · 1847",
     "19": "Margaret Moore",
     "30": "William Muir · son",
     "31": "Anna Yeager",
@@ -63,6 +64,7 @@ window.filmBranch = (() => {
     "49": "Mary Ann Laubacher",
     "60": "William Muir · soldier",
     "61": "Charlotte Stephens",
+    "2048": "Hugh Hutchins",
     "256": "Thomas · third",
     "512": "Thomas · second",
     "1024": "Thomas · Salem",
@@ -100,6 +102,7 @@ window.filmBranch = (() => {
   function name(k) {
     return short[k] || person(k)?.name || '';
   }
+  const depths = sides.map(people => Math.max(6, ...Array.from(people.keys(), k => Math.floor(Math.log2(k)))));
   const cache = new Map();
   function tree(key,second) {
     const token=key+':'+second;
@@ -111,7 +114,7 @@ window.filmBranch = (() => {
       const active = new Set();
       for (const tip of tips) for (let k=tip;k;k>>=1) active.add(k);
       const ink = i ? '#add8de' : '#f2ca80';
-      const depth = Math.max(6, Math.floor(Math.log2(Math.max(1,...tips))));
+      const depth = depths[i];
       // Weight each fork by its known descendants in the drawing.
       const widths = new Map();
       function width(k,g) {
@@ -150,12 +153,38 @@ window.filmBranch = (() => {
     for (;k && person(k);k=parent(k)) keys.unshift(k);
     return keys;
   }
+  // Use the same point of reference as the film, even for two people with the same name.
   function relation(k) {
-    const path=line(k);
-    if (path.length===1) return 'DeWitt & Christine';
-    if (path.length===2) return name(path[0])+'’s '+FAMILYAPP.kin(Math.abs(k));
-    const root=path[1];
-    return name(root).split(' ')[0]+'’s '+FAMILYAPP.kin(Math.abs(k)-(Math.abs(root)-1)*2**(path.length-2));
+    return name(Math.sign(k))+'’s '+FAMILYAPP.kin(Math.abs(k));
+  }
+  // Each row is a generation on the large family cards. Keys can also identify
+  // a historical spelling, or one of two people with the same name.
+  const rows = {
+    welcome:[[2,3],[-2,-3]],names:[[2,3],[-3,-2]],
+    dorset:[[16384,16385],[8192],[4096],[2048],[]],
+    salem:[[1024,1025],[512,513],[256,257],[128]],
+    revolution:[[256,257],[128,129],[]],pleasant:[[-3],[-3],[]],
+    snyder:[[3],[6],[48]],farm:[[98],[49,48],[24],[12],[6],[3]],
+    clarence:[[128,129],[64],[32],[16,17],[8]],
+    watson:[[36,37],[18,19],[9,8],[4,5],[2],[1]],
+    marions:[[60],[30],[15],[7],[3],[1]],
+    luga:[[-8,-9],[-4],[-2],[-1]],flight:[[-4,-5],[-2,-3],[-1]],
+    home:[[60,-50],[],[3,-3],[1,-1]]
+  };
+  function accent(id,k,next,note) {
+    const figs=document.querySelectorAll('#sPhoto .familyLine');
+    figs.forEach((fig,i)=>{
+      const row=rows[id==='snyder' && i?'farm':id==='clarence' && i?'watson':id];
+      if (!row || (id==='welcome'||id==='names') && i) return;
+      fig.classList.add('tracked');
+      fig.querySelectorAll('span').forEach((el,j)=>{
+        const match=row[j]?.some(n=>n===k || n===next);
+        el.classList.toggle('lit',id==='dorset' && note.startsWith('Thomas')?j===4:!!match);
+      });
+    });
+    document.querySelectorAll('#sPhoto .pairShot img').forEach((el,j)=>{
+      el.classList.toggle('speaking',!next && k===(j?30:60));
+    });
   }
   function show(id,seconds) {
     const slot=document.getElementById('filmLine');
@@ -164,14 +193,19 @@ window.filmBranch = (() => {
     const index=track.findLastIndex(c=>c[0]<=seconds);
     const stamp=id+':'+index;
     if (slot.dataset.stamp===stamp && !slot.hidden) return;
-    const [,k,other]=track[Math.max(0,index)];
+    const [,k,other,detail]=track[Math.max(0,index)];
     const next=typeof other==='number'?other:null;
     const note=typeof other==='string'?other:'';
     const pair=next!==null;
     const map=id.startsWith('map');
-    const kin=pair||!k?'':relation(k);
-    const title=note || (k===1 && next===-1 ? 'Lake Ariel · Pennsylvania' : '') || (k===0?(id==='welcome'||id==='names'?'Allen, Sarah, Carol and Alexander':'The Muir and Ogden families'):
-      pair?name(k)+' & '+name(next):(k===-2||k===-4?'Alexander Maksimow':name(k))+' · '+kin);
+    const both=k===1 && next===-1;
+    const intro=id==='welcome'||id==='names';
+    const title=(pair && detail) || note || (both ? (id==='muir'?'Lake Ariel · Pennsylvania':'DeWitt & Christine') :
+      !k ? (intro?'The four family names':'The Muir and Ogden families') :
+      pair ? name(k)+' & '+name(next) :
+      Math.abs(k)===1 ? name(k) :
+      (k===-2||k===-4?'Alexander Maksimow':name(k))+' · '+relation(k));
+    accent(id,k,next,note);
     slot.dataset.stamp=stamp;
     slot.hidden=false;
     slot.dataset.focus=pair?k+','+next:String(k);
@@ -187,24 +221,37 @@ window.filmBranch = (() => {
       while(n<Math.min(path.length,alt.length)&&path[n]===alt[n]) n++;
       labels=path.slice(0,n).map(name);
       if (n===0) labels=['DeWitt & Christine'];
-      if (n===path.length||n===alt.length) labels=(path.length>alt.length?path:alt).map(name);
+      if (n===path.length||n===alt.length) {
+        labels=(path.length>alt.length?path:alt).map(name);
+      }
       else {
-        if (Math.max(path.length,alt.length)>n+1) labels.push('…');
+        if (Math.max(path.length,alt.length)>n+1 && n>0) labels.push('…');
         labels.push(name(k)+' & '+name(next));
       }
     }
     if (k===1 && next===-1) labels=['DeWitt & Christine'];
     if (!k) labels=id==='welcome'||id==='names'?['DeWitt · Allen & Sarah','Christine · Alexander & Carol']:['DeWitt … William Muir','Christine … Francis Ogden'];
     if (labels.length>6) labels=[...labels.slice(0,3),'…',...labels.slice(-2)];
+    // A collateral relative or a friend branches off the documented line.
+    // Avoid presenting them as another parent in the chain.
+    const sideName = !pair && detail;
+    if (sideName) {
+      // Keep the relative who connects the speaker's subject to the family.
+      // The fork marker means "connected through", not direct descent.
+      if (labels.length>=6) labels=[labels[0],labels[1],'…',labels.at(-1)];
+      labels.push(sideName);
+    }
     if (map) labels=[title];
     labels.forEach((text,j)=>{
       const li=document.createElement('li');
       li.textContent=text;
       if (j>1 && j<labels.length-1) li.className='extra';
+      if (sideName && j===labels.length-1) li.classList.add('aside');
+      if (pair && (text===name(k) || text===name(next))) li.classList.add('selected');
       chain.appendChild(li);
     });
     slot.appendChild(chain);
-    if (k>=1024 && path.includes(1024)) {
+    if (k>=2048 && path.includes(1024)) {
       const warning=document.createElement('small');
       warning.textContent='Dorset to Salem · link unconfirmed';
       slot.appendChild(warning);

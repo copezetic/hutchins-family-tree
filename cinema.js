@@ -98,7 +98,7 @@ window.buildDocumentary = function (list) {
     muir:['William Muir · the soldier','William Muir · his son','Marion Muir','Marion Bucher','Sarah Snyder','DeWitt'],
     revolution:['Thomas Hutchins & Priscilla Dana','Cyrel Hutchins & Betsey Stearns','From Vermont to northern New York'],
     pleasant:['Allen Hutchins  &  Sarah Snyder','DeWitt'],
-    dorset:['George & Alice','Mathew','Mathew','Hugh','Thomas · baptized 1693'],
+    dorset:['George & Alice','Mathew · father','Mathew · son','Hugh','Thomas · baptized 1693'],
     salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
     watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','Dee Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
     luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
@@ -107,7 +107,7 @@ window.buildDocumentary = function (list) {
     home:['William Muir  ·  Francis Ogden','Four generations later','Sarah Snyder  ·  Carol Wintrode','DeWitt  ·  Christine']
   };
   const cards = {
-    welcome:{0:['Allen Hutchins & Sarah Snyder','Alexander Maksimow & Carol Wintrode','For our parents'],5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
+    welcome:{0:['DeWitt · Allen Hutchins & Sarah Snyder','Christine · Carol Wintrode & Alexander Maksimow'],5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
     names:{0:['Hutchins   ·   Snyder','Wintrode   ·   Maksimow'],4:['Schneider','Tailor','Snyder'],5:['Wenderoth','Winteroth','Winterode','Wintrode'],6:['Maksim','Maksimov   ·   Maksimow']},
     pleasant:{0:['Carol Wintrode','Christine’s mother','Bammental to Pennsylvania']},
     snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine'],3:['Anton Laubacher','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder']},

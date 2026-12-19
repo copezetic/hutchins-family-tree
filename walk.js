@@ -221,7 +221,7 @@
       $('sCount').textContent = '1 / ' + scenes.length;
       $('sMark').textContent = '';
       $('sPhoto').innerHTML = '<div class="album">'+sc.album.map(([url,name]) => `<span><img src="${url}" alt=""><em>${name}</em></span>`).join('')+'</div>';
-      $('sText').innerHTML = '<p class="dedicate">For our parents</p><h2>'+sc.title+'</h2><p class="names">'+sc.kick+'</p><p class="where">A work in progress</p>';
+      $('sText').innerHTML = '<h2>'+sc.title+'</h2><p class="names">'+sc.kick+'</p><p class="where">A work in progress</p>';
       pre(scenes[1].photos.map(p => p.src));
       started = clock.now(); dwell = sc.dwell;
       return;
@@ -350,7 +350,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 38 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 40 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
