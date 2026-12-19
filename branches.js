@@ -5,7 +5,7 @@ window.filmBranch = (() => {
   // An entry starts when the narrator changes subject, independently of the photograph.
   // Numbers select real pedigree paths. Text identifies a person outside the direct line.
   const cues = {
-    welcome: [[0, 0], [8.53, 2, "Allen with his brother John and sister Leslie"], [14.91, 2, 3, "Allen & Sarah · DeWitt’s parents"], [18.3, -6, "Maurice and his ten siblings"], [23.96, -3, -2, "Carol & Alexander · Christine’s parents"], [34.3, 1, -1], [38.46, 1, -1], [55.36, 0]],
+    welcome: [[0, 0, "George and Margaret Hutchins"], [8.53, 2, "Allen with his brother John and sister Leslie"], [14.91, 2, 3, "Allen & Sarah · DeWitt’s parents"], [18.3, -6, "Maurice and his ten siblings"], [23.96, -3, -2, "Carol & Alexander · Christine’s parents"], [34.3, 1, -1], [38.46, 1, -1], [55.36, 0]],
     names: [[0, 2, 3], [2.2, -3, -2], [4.55, 0], [13, 2, "King Huc · A story about the Hutchins name"], [42, 2, "The Hutchins name · Hugh and Huchin"], [52, 2048], [55.4, 3], [57.5, 48], [65.65, -3], [68.8, -384], [76.1, -2], [94.95, 16384, 16385]],
     alden: [[0, 17], [5.2, 8], [12.86, 4358, 4359], [17.9, 4358], [39.9, 4358, 4359], [43.4, 4358], [56.4, 4358, "John Alden Jr. · Son of John and Priscilla", "John Alden Jr."], [66.4, 4358, 4359]],
     priscilla: [[0, 2179, "Henry Wadsworth Longfellow · Also descended from Elizabeth Alden", "Longfellow"], [4, 4358, 4359], [8.7, 2179, "Longfellow · The Courtship of Miles Standish", "Longfellow"], [19, 4358, "Miles Standish · John Alden’s friend in the poem", "Miles Standish"], [22, 4358], [32.75, 4359], [39.2, 4358], [41.6, 4359], [48.2, 4358], [61.9, 4358, "Standish · Reported dead in the poem", "Miles Standish"], [65, 4358, 4359], [71, 4358, "Miles Standish · The friend who returns", "Miles Standish"], [78.9, 4358], [83.5, 4359], [92.0, 2179], [94.4, 2179, 2178], [98, 2179, "Elizabeth’s descendants · Longfellow’s family", "Longfellow"], [101.5, 17], [106.2, 8], [109.6, 17], [111, 16], [115.9, 1024, "Thomas Hutchins · Two records, one question"], [118.5, 2048, "Thomas · Hugh’s son in Dorset, baptized 1693", "Thomas · Dorset"], [129.2, 1024]],
@@ -160,7 +160,7 @@ window.filmBranch = (() => {
   // Each row is a generation on the large family cards. Keys can also identify
   // a historical spelling, or one of two people with the same name.
   const rows = {
-    welcome:[[2,3],[-2,-3]],names:[[2,3],[-3,-2]],
+    names:[[2,3],[-3,-2]],
     dorset:[[16384,16385],[8192],[4096],[2048],[]],
     salem:[[1024,1025],[512,513],[256,257],[128]],
     revolution:[[256,257],[128,129],[]],pleasant:[[-3],[-3],[]],
@@ -230,7 +230,8 @@ window.filmBranch = (() => {
       }
     }
     if (k===1 && next===-1) labels=['DeWitt & Christine'];
-    if (!k) labels=id==='welcome'||id==='names'?['DeWitt · Allen & Sarah','Christine · Alexander & Carol']:['DeWitt … William Muir','Christine … Francis Ogden'];
+    if (id==='welcome' && index===0) labels=['DeWitt','Hutchins family album'];
+    else if (!k) labels=id==='welcome'||id==='names'?['DeWitt · Allen & Sarah','Christine · Alexander & Carol']:['DeWitt … William Muir','Christine … Francis Ogden'];
     if (labels.length>6) labels=[...labels.slice(0,3),'…',...labels.slice(-2)];
     // A collateral relative or a friend branches off the documented line.
     // Avoid presenting them as another parent in the chain.

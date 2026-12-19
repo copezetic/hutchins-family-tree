@@ -720,11 +720,6 @@
       .film.title.openingPlate .st h2 {font-size:10vw}
     }
     @media(prefers-reduced-motion:reduce){.film.title.openingPlate .st,.film.openingPlate .sp img{animation:none}}
-      .film.doc.documentary .sp figure.poemPage img {animation:none;filter:drop-shadow(0 5px 20px #0006)}
-    .film.doc.documentary .sp .verseDetail {position:absolute;width:min(47vw,85vh);aspect-ratio:4.1;left:50%;top:47%;transform:translate(-50%,-50%);background:var(--bg) center 67%/100% auto no-repeat;box-shadow:0 6px 38px #000a;border:1px solid #dec29a;opacity:0}
-    .film.doc.documentary .sp .on .verseDetail {animation:readVerse 1s ease 2s forwards}
-    @keyframes readVerse {to{opacity:1}}
-    @media(max-width:700px){.film.doc.documentary .sp .verseDetail {width:96vw;top:49%}}
       .film.documentary .fieldMap .evm {background:#101c2c}
     .film.documentary .fieldMap :is(.evcap,.evscale,.evkey) {display:none}
     .film.documentary .fieldMap .evcr {bottom:64px;left:6%;right:6%;text-align:center}
@@ -764,7 +759,6 @@
       .film.doc.documentary:has(#filmLine:not([hidden])) .sp .pairShot div {margin-left:27vw}
       .film.doc.documentary .sp .pairShot img {width:31vw}
       .film.doc.documentary .sp .familyLine div {margin-left:25vw}
-      .film.doc.documentary .sp .verseDetail {left:64%;width:min(52vw,85vh)}
       #filmLine {left:2vw;width:28vw;top:27vh;text-align:center}
       #filmLine svg {max-height:14vh}
       #filmLine ol {font-size:clamp(14px,2.2vh,27px);line-height:1.15}
@@ -826,7 +820,6 @@
     #filmLine.mapLine svg {max-height:10vh}
     #filmLine.mapLine ol {font-size:clamp(14px,2.1vmin,25px)}
     #filmLine.mapLine li {color:var(--ink)}
-    .film.doc.documentary .sp .heritageScan img {filter:brightness(1.42) contrast(1.05)}
     @media(min-width:901px) and (orientation:landscape) and (min-height:641px) {
       #filmLine {top:28vh}
       #filmLine svg {max-height:12vh}
@@ -859,13 +852,10 @@
     .film.title.openingPlate .album span:nth-child(2) img {object-position:left center}
     .album em {display:block;padding:0 2px .45em;text-align:center;color:#2b231a;font-size:clamp(12px,2vmin,24px)}
     .film.openingPlate .album {z-index:1}
-    .film.doc.documentary .sp .hucDetail {position:absolute;top:42%;left:64%;width:63vw;aspect-ratio:5.6;transform:translate(-50%,-50%);background:var(--bg) 49% 39.8%/119% auto no-repeat;box-shadow:0 8px 48px #000d;filter:brightness(1.48);opacity:0}
-    .film.doc.documentary .sp .on .hucDetail {animation:readVerse .9s ease 3s forwards}
     @media(max-width:900px),(orientation:portrait) {
       .openingPlate .album {margin-top:10vh;gap:1vh 2vw}
       .film.title.openingPlate .album img {height:min(33vw,16vh)}
       .film.title.openingPlate .st {padding-top:49vh!important}
-      .film.doc.documentary .sp .hucDetail {left:50%;width:97vw;top:48%}
     }
     @media(max-height:640px) and (orientation:landscape) {
       .openingPlate .album {margin-top:3vh}
@@ -998,7 +988,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=208"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=60"></script>
+  <script src="story.js?v=61"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -1010,8 +1000,8 @@
   <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=59"></script>
-  <script src="branches.js?v=59"></script>
+  <script src="cinema.js?v=61"></script>
+  <script src="branches.js?v=61"></script>
   <script src="walk.js?v=59"></script>
 </body>
 </html>

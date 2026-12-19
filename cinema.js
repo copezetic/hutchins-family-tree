@@ -86,13 +86,6 @@ window.buildDocumentary = function (list) {
   const D = window.FAMILY;
   const catalog = new Map([...D.gallery, ...D.history.flatMap(h => h.photos || []),
     ...Object.values(D.stories).flatMap(s => s.photos || [])].map(p => [p.src,p]));
-  // Library of Congress, H. M. Caldwell edition, 1909. https://www.loc.gov/item/09016094/
-  const book = {
-    'era/longfellow-1909-7.jpg':'Title page',
-    'era/longfellow-1909-50.jpg':'Priscilla’s question · page 38',
-    'era/longfellow-1909-118.jpg':'The Wedding-Day · page 106',
-    'era/longfellow-1909-121.jpg':'Standish returns · page 109'
-  };
   const lines = {
     ice:['Cyrel Hutchins & Betsey Stearns','Dana Hutchins','Allen Dana Hutchins','DeWitt Hutchins & Grace Southworth','Dr. Clarence Hutchins'],
     muir:['William Muir · the soldier','William Muir · his son','Marion Muir','Marion Bucher','Sarah Snyder','DeWitt'],
@@ -107,17 +100,23 @@ window.buildDocumentary = function (list) {
     home:['William Muir  ·  Francis Ogden','Four generations later','Sarah Snyder  ·  Carol Wintrode','DeWitt  ·  Christine']
   };
   const cards = {
-    welcome:{0:['DeWitt · Allen Hutchins & Sarah Snyder','Christine · Carol Wintrode & Alexander Maksimow'],5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
+    welcome:{5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
     names:{0:['Hutchins   ·   Snyder','Wintrode   ·   Maksimow'],4:['Schneider','Tailor','Snyder'],5:['Wenderoth','Winteroth','Winterode','Wintrode'],6:['Maksim','Maksimov   ·   Maksimow']},
     pleasant:{0:['Carol Wintrode','Christine’s mother','Bammental to Pennsylvania']},
     snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine'],3:['Anton Laubacher','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder']},
     clarence:{2:lines.ice,4:lines.watson}, marions:{4:lines.muir}
   };
-  const pages = {
-    'book/introduction.jpg':'Introduction · The Hutchins family book',
-    'book/heritage.jpg':'Hutchins Family Heritage · Page v · A family tradition',
-    'book/arms.jpg':'Early spellings of Hutchins · Page vi',
-    'book/first-settlers.jpg':'The Hutchins family book',
+  // Source photographs and licensing links in era/film-photo-credits.txt.
+  const captions = {
+    'photos/38-george-and-margaret-hutchins.jpg':'George and Margaret Hutchins · Family photograph',
+    'photos/03-family-company-event.jpg':'Hutchins family collection · Do you recognize anyone?',
+    'era/kronborg.jpg':'Kronborg today · Helsingør, Denmark · The setting of a family legend · Dennis G. Jarvis · CC BY-SA 2.0',
+    'era/blackdown-road.jpg':'Blackdown · Broadwindsor parish, Dorset · Derek Harper · CC BY-SA 2.0',
+    'era/blackdown-dorset.jpg':'The countryside around Blackdown · Broadwindsor, Dorset · Rupert Fleetingly · CC BY-SA 2.0',
+    'era/longfellow-house.jpg':'Longfellow’s home · Cambridge, Massachusetts · c. 1882 · National Park Service · Public domain',
+    'era/standish-monument.jpg':'Myles Standish Monument · Duxbury, Massachusetts · Pete Forsyth · Public domain',
+    'era/duxbury-alden.jpg':'Alden House · Duxbury, Massachusetts · Pete Forsyth · Public domain',
+    'era/longfellow-study.jpg':'Longfellow in his study · Cambridge, Massachusetts · 1875–82 · George K. Warren · National Park Service · Public domain',
     'era/hastings.jpg':'The Bayeux Tapestry · Hastings, 1066 · Historical context',
     'era/ch-gettysburg-from-the-west-met-dp70706.jpg':'Gettysburg from the West, 1863 · The Metropolitan Museum of Art'
   };
@@ -134,11 +133,9 @@ window.buildDocumentary = function (list) {
     const photos = part.shots.map(([second,src],i) => {
       label = part.labels?.[i] || label;
       if (!src && part.id === 'priscilla') return {second,label,records:true};
-      if (pages[src]) return {second,label,src,cap:pages[src],scan:src.startsWith('book/')};
+      if (captions[src]) return {second,label,src,cap:captions[src]};
       if (!src) return {second,label, lineage:cards[part.id]?.[i] || lines[part.id], cap:'', memorial:part.id==='weener'};
       if (Array.isArray(src)) return {second,label,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
-      if (book[src]) return {second,label,src,book:true,detail:src.endsWith('-50.jpg'),
-        cap:book[src]+' · 1909 edition · Library of Congress'};
       const item = catalog.get(src);
       return {second,label,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
     });
@@ -156,12 +153,8 @@ window.documentaryFigure = function (p, i) {
     <figcaption>Family tradition connects the two men. A record confirming the link has yet to be found.</figcaption></figure>`;
   if (p.lineage) return '<figure class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
     p.lineage.map(line=>'<span>'+line+'</span>').join('')+'</div></figure>';
-  if (p.book) return `<figure class="poemPage ${cls}" style="--bg:url('${p.src}')">
-    <img src="${p.src}" alt="${p.cap}" onload="this.classList.add('ld')">
-    ${p.detail ? '<div class="verseDetail" aria-label="Why don’t you speak for yourself, John?"></div>' : ''}
-    <figcaption>${p.cap}</figcaption></figure>`;
   if (p.pair) return '<figure class="pairShot '+cls+'"><div>'+p.pair.map((src,j)=>
     '<img src="'+src+'" alt="William David Muir '+(j?'Jr.':'Sr.')+'">').join('')+'</div><figcaption>'+p.cap+'</figcaption></figure>';
-  return `<figure class="${p.scan ? 'heritageScan ' : ''}${cls}" style="--bg:url('${encodeURI(p.src)}')">    ${p.src==='book/heritage.jpg'?'<div class="hucDetail" aria-hidden="true" style="z-index:2"></div>':''}
+  return `<figure class="${cls}" style="--bg:url('${encodeURI(p.src)}')">
     <img src="${p.src}" alt="" onload="this.classList.add('ld')"><figcaption>${p.cap}</figcaption></figure>`;
 };

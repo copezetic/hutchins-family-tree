@@ -9,7 +9,7 @@ window.FAMILY_STORY = [
     "shots": [
       [
         0,
-        null
+        "photos/38-george-and-margaret-hutchins.jpg"
       ],
       [
         8.21,
@@ -25,14 +25,14 @@ window.FAMILY_STORY = [
       ],
       [
         38.14,
-        "book/introduction.jpg"
+        "photos/03-family-company-event.jpg"
       ],
       [
         55.04,
         null
       ]
     ],
-    "recording": "story9-welcome",
+    "recording": "story10-welcome",
     "seconds": 68.3
   },
   {
@@ -48,7 +48,7 @@ window.FAMILY_STORY = [
       ],
       [
         15.8,
-        "book/heritage.jpg"
+        "era/kronborg.jpg"
       ],
       [
         31.1,
@@ -56,7 +56,7 @@ window.FAMILY_STORY = [
       ],
       [
         41.6,
-        "book/arms.jpg"
+        "era/blackdown-dorset.jpg"
       ],
       [
         55,
@@ -72,7 +72,7 @@ window.FAMILY_STORY = [
       ],
       [
         87.6,
-        "book/first-settlers.jpg"
+        "era/blackdown-road.jpg"
       ]
     ],
     "recording": "story8-names",
@@ -149,7 +149,7 @@ window.FAMILY_STORY = [
       ],
       [
         8.3,
-        "era/longfellow-1909-7.jpg"
+        "era/longfellow-house.jpg"
       ],
       [
         18.6,
@@ -157,7 +157,7 @@ window.FAMILY_STORY = [
       ],
       [
         41.2,
-        "era/longfellow-1909-50.jpg"
+        "era/longfellow-study.jpg"
       ],
       [
         47.8,
@@ -165,11 +165,11 @@ window.FAMILY_STORY = [
       ],
       [
         61.5,
-        "era/longfellow-1909-118.jpg"
+        "era/duxbury-alden.jpg"
       ],
       [
         70.7,
-        "era/longfellow-1909-121.jpg"
+        "era/standish-monument.jpg"
       ],
       [
         92.1,
@@ -180,8 +180,8 @@ window.FAMILY_STORY = [
         null
       ]
     ],
-    "story": "Henry Wadsworth Longfellow had a personal reason to tell this story. John Alden and Priscilla Mullins were his ancestors, just as they were DeWitt’s.\nIn 1858, Longfellow published The Courtship of Miles Standish. The first surprise is right there in the title. The man whose name is on the title page doesn’t get the girl.\nIn the poem, Captain Standish, a widower, asks his friend John Alden to propose to Priscilla on his behalf. John loves her too. But he gives his word, and off he goes to tell her what a fine husband the captain would make.\nPriscilla has a question. If the captain wants to marry her, why couldn’t he come and ask her himself? John just keeps on praising his friend.\nThen she smiles. Here’s the line, near the bottom of the page.\n“Why don’t you speak for yourself, John?”\nJohn goes straight back and tells the captain exactly what she said. Standish accuses him of betrayal. John nearly sails home to England on the Mayflower. He stays in Plymouth, but he still feels bound by his loyalty to his friend.\nThen word comes that Standish has been killed. John and Priscilla finally acknowledge their love. On their wedding day, a figure in armor appears in the doorway.\nIt’s Miles Standish, very much alive. He walks up to the groom, takes him by the hand, and asks for forgiveness. By the end of the poem, John has a wife, and he has his friend back, too.\nDid Priscilla really say those words? The Aldens passed down a version of the story, but no surviving record from Plymouth tells us what she said.\nWhat we can follow is the family. John and Priscilla’s daughter Elizabeth married William Pabodie. One branch of Elizabeth’s family leads to Longfellow’s mother. Another leads through the Southworths to Grace, the mother of Clarence Hutchins.\nSo now we know how the Mayflower story came down to Clarence, through his mother, Grace. His father gave him the Hutchins name. And to follow that name from England to Massachusetts, we have to put two records side by side.\nThe first is the baptism we saw in Broadwindsor. While the Aldens’ grandchildren were growing up in Massachusetts, a boy named Thomas Hutchins was baptized in Dorset, in 1693. The second is a marriage record from Salem, twenty-seven years later. The groom’s name was Thomas Hutchins.",
-    "recording": "story6-priscilla",
+    "story": "Henry Wadsworth Longfellow had a personal reason to tell this story. John Alden and Priscilla Mullins were his ancestors, just as they were DeWitt’s.\nIn 1858, Longfellow published The Courtship of Miles Standish. The first surprise is right there in the title. The man whose name is on the title page doesn’t get the girl.\nIn the poem, Captain Standish, a widower, asks his friend John Alden to propose to Priscilla on his behalf. John loves her too. But he gives his word, and off he goes to tell her what a fine husband the captain would make.\nPriscilla has a question. If the captain wants to marry her, why couldn’t he come and ask her himself? John just keeps on praising his friend.\nThen she smiles. Here’s the line.\n“Why don’t you speak for yourself, John?”\nJohn goes straight back and tells the captain exactly what she said. Standish accuses him of betrayal. John nearly sails home to England on the Mayflower. He stays in Plymouth, but he still feels bound by his loyalty to his friend.\nThen word comes that Standish has been killed. John and Priscilla finally acknowledge their love. On their wedding day, a figure in armor appears in the doorway.\nIt’s Miles Standish, very much alive. He walks up to the groom, takes him by the hand, and asks for forgiveness. By the end of the poem, John has a wife, and he has his friend back, too.\nDid Priscilla really say those words? The Aldens passed down a version of the story, but no surviving record from Plymouth tells us what she said.\nWhat we can follow is the family. John and Priscilla’s daughter Elizabeth married William Pabodie. One branch of Elizabeth’s family leads to Longfellow’s mother. Another leads through the Southworths to Grace, the mother of Clarence Hutchins.\nSo now we know how the Mayflower story came down to Clarence, through his mother, Grace. His father gave him the Hutchins name. And to follow that name from England to Massachusetts, we have to put two records side by side.\nThe first is the baptism we saw in Broadwindsor. While the Aldens’ grandchildren were growing up in Massachusetts, a boy named Thomas Hutchins was baptized in Dorset, in 1693. The second is a marriage record from Salem, twenty-seven years later. The groom’s name was Thomas Hutchins.",
+    "recording": "story10-priscilla",
     "labels": {
       "8": "The Hutchins family · Two records, one question"
     }
