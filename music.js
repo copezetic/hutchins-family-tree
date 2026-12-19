@@ -53,7 +53,20 @@
     decks.forEach((d, j) => { if (!d.el.paused && ((d.lv === 0 && d.to === 0 && (j !== cur || !want)) || (M.lv === 0 && M.to === 0))) d.el.pause(); });
     out(); if (!moving) { clearInterval(timer); timer = 0; }
   }
-  const master = () => goTo(M, off || !want ? 0 : (soft ? SOFT : LEVEL) * (ducked ? DUCK : 1), 1.2);
+  // Keep the score under the narrator across short breaths. The next reading cancels the release.
+  let release = 0;
+  const master = () => goTo(M, off || !want ? 0 : (soft ? SOFT : LEVEL) * (ducked ? DUCK : 1),
+    want === 'short' && !soft ? (ducked ? .45 : 2.0) : 1.2);
+  function duck(b) {
+    clearTimeout(release);
+    if (ducked === !!b) return;
+    if (!b && want === 'short' && !soft) {
+      release = setTimeout(() => { ducked = false; master(); }, 2800);
+    } else {
+      ducked = !!b; master();
+    }
+  }
+  function resetDuck() { clearTimeout(release); ducked = false; }
 
   function next(fade = XF) {
     if (!want) return;
@@ -104,14 +117,15 @@
     },
     // a set for the intro, a side's walkthrough or both; the same set keeps playing
     play(set, opts = {}) {
+      if (set !== want) resetDuck();
       soft = !!opts.soft; $('mNow').hidden = false;
       if (set === want && (decks[cur].k && !decks[cur].el.paused || off || blocked)) { master(); return; }
       want = set; idx = 0; next(set === 'intro' ? 2 : XF);
     },
     // the menu: whatever was playing carries on softly; after a quiet view, the intro's pieces from Clair de lune on
-    menu() { soft = true; $('mNow').hidden = false; if (!want) { want = 'intro'; idx = 1; next(3); } else master(); },
+    menu() { resetDuck(); soft = true; $('mNow').hidden = false; if (!want) { want = 'intro'; idx = 1; next(3); } else master(); },
     state: () => ({ want, off, soft, blocked, piece: decks[cur].k, paused: decks[cur].el.paused, t: Math.round(decks[cur].el.currentTime), level: +(M.lv * decks[cur].lv).toFixed(2) }),   // for checking without ears
-    duck(b) { if (ducked === !!b) return; ducked = !!b; master(); },   // narrate.js: under a reading, and back up after it
-    stop() { want = null; decks.forEach(d => goTo(d, 0, 1.5)); master(); $('mNow').classList.remove('say'); $('mNow').hidden = true; },
+    duck,   // narrate.js: under a reading, and back up after it
+    stop() { resetDuck(); want = null; decks.forEach(d => goTo(d, 0, 1.5)); master(); $('mNow').classList.remove('say'); $('mNow').hidden = true; },
   };
 })();

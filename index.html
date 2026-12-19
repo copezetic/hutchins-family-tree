@@ -734,6 +734,12 @@
       .film.doc.documentary .sp figure:first-child.on {animation:enterPicture .65s ease both}
       @keyframes enterPicture {from{opacity:0}to{opacity:1}}
     }
+      .film.doc.documentary .registerPair div {display:flex;gap:4vw;align-items:stretch}
+    .registerPair section {border-block:1px solid #b99d6670;padding:2.4vmin 1vmin;font-size:clamp(16px,2.5vmin,30px);color:var(--paper)}
+    .registerPair small {color:var(--brass);font-size:.9em}
+    .registerPair b {display:block;font-weight:500;font-size:1.45em;margin:.35em 0}
+    @media(max-aspect-ratio:1/1){.film.doc.documentary .registerPair div{flex-direction:column;gap:1.7vh}.registerPair section{padding:1vh 0}}
+    .film.vis .evcap .t {min-height:2.9em}
   </style>
 </head>
 <body>
@@ -820,19 +826,19 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=207"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=4"></script>
+  <script src="story.js?v=5"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="visuals.js?v=24"></script>
-  <script src="events.js?v=8"></script>
+  <script src="events.js?v=9"></script>
   <script src="grow.js?v=10"></script>
   <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
-  <script src="music.js?v=3"></script>
-  <script src="cinema.js?v=5"></script>
-  <script src="walk.js?v=46"></script>
+  <script src="music.js?v=4"></script>
+  <script src="cinema.js?v=6"></script>
+  <script src="walk.js?v=47"></script>
 </body>
 </html>

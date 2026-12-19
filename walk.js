@@ -143,7 +143,7 @@
     if (sc.dedication) return 13;
     if (sc.type === 'vis') {
       // Default animation lengths in seconds. Replace estimates as scenes load.
-      if (sc.steps) return 97;
+      if (sc.steps) return 4 + sc.steps.reduce((t,j) => t + NARR.dur('story6-map'+j) + 2, 0);
       if (sc.vis === 'event') return ({gettysburg:174,bunkerhill:149,saratoga:138})[sc.id] || 120;
       if (sc.vis === 'map') return sc.side === 'c' ? 70 : 84;
       return sc.vis === 'grow' ? 54.5 : sc.dwell / 1000;
@@ -238,14 +238,18 @@
       el.className = 'film on vis'; $('sPhoto').innerHTML = ''; $('sMark').textContent = '';
       $('sText').innerHTML = `<p class="kick">${sc.kick}</p><h2>${sc.title}</h2>`;
       $('sCount').textContent = `${n + 1} / ${scenes.length}`;
+      const voiceKey = j => sc.steps ? 'story6-map' + j : 'm-' + sc.id + '-' + j;
       visStop = sc.vis === 'pair' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { clock, pair: true, growMs: 20000 }) : null)
         : sc.vis === 'grow' ? (window.FAMILYGROW ? window.FAMILYGROW.grow($('sVis'), { clock, side: sc.side }) : null)
         : sc.vis === 'map' ? window.FAMILYVIS.map($('sVis'), { clock, side: sc.side })
-        : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { clock, id: sc.id, side: sc.side, include: sc.steps,
+        : sc.vis === 'event' ? (window.FAMILYVIS.event ? window.FAMILYVIS.event($('sVis'), { clock, id: sc.id, side: sc.side, include: sc.steps, stepTitles: sc.stepTitles, timed: !!sc.steps,
             // each step of a battle map is read aloud, and the step waits for the reading
-            voice: (sc.steps || !NARR.isOff()) ? { dur: j => NARR.dur(`m-${sc.id}-${j}`) * 1000, play: j => { if (on && scenes[n] === sc) NARR.play(`m-${sc.id}-${j}`, {continueMuted:true}); } } : null }) : null)
+            voice: (sc.steps || !NARR.isOff()) ? { dur: j => NARR.dur(voiceKey(j)) * 1000, play: (j, onend, onfail) => {
+              if (!on || scenes[n] !== sc) return;
+              if (!NARR.play(voiceKey(j), {continueMuted:true, onend, onfail})) onfail?.();
+            } } : null }) : null)
         : window.FAMILYVIS.timeline($('sVis'), { clock, lines: F.TL(sc.side), from: sc.side === 'c' ? 1720 : 1520, events: window.FAMILYVIS.EVENTS[sc.side], sweep: sc.dwell - 3000 });
-      dwell = Math.max(sc.dwell, visStop && visStop.duration ? visStop.duration + 2500 : 0); started = clock.now();
+      dwell = Math.max(sc.dwell, visStop && visStop.duration ? visStop.duration + (sc.steps ? 0 : 2500) : 0); started = clock.now();
       // the journey maps have one reading over the whole scene
       if (sc.voice && NARR.has(sc.voice) && !NARR.isOff()) clock.setTimeout(() => { if (on && scenes[n] === sc) NARR.play(sc.voice, { continueMuted: true, onstart: secs => { dwell = Math.max(dwell, clock.now() - started + secs * 1000 + 2500); } }); }, 1500);
       return;
@@ -313,6 +317,13 @@
     if ($('filmTime').textContent !== elapsed) $('filmTime').textContent = elapsed; $('sBar').style.width = (f * 100).toFixed(2) + '%';
     if (scenes[n] && scenes[n].type !== 'vis' && !docOn) F.crawl($('sText'), f);
     const current = scenes[n];
+    if (current.steps && NARR.now()?.startsWith('story6-map')) {
+      const cue = NARR.cue();
+      if (cue && cue !== capNow) {
+        capNow = cue;
+        $('sVis').querySelector('.evcap .t').textContent = cue;
+      }
+    }
     if (docOn && current.feature && NARR.now() === current.voice) {
       // Never return to the first picture after a cue or at the end of a reading.
       const figs = $('sPhoto').children;
@@ -331,11 +342,11 @@
       if (want && since > 18) want = 0;   // a picture for one remark gives way to the chapter's own once the story has moved on
       if (want !== cued.j) { cued.figs[cued.j].classList.remove('on'); cued.figs[want].classList.add('on'); cued.j = want; } }
     if (docOn) { const c = NARR.cue(), cap = $('sCap'); if (c !== capNow) { capNow = c; cap.classList.remove('on'); if (c) { cap.textContent = c; void cap.offsetWidth; cap.classList.add('on'); } } }
-    if (f >= 1 && !NARR.now()) { if (n < scenes.length - 1) step(1); else { dwell = 0; savePosition(true); clock.setTimeout(() => on && menu(), 6000); } }
+    if (f >= 1 && !NARR.now() && !visStop?.pending?.()) { if (n < scenes.length - 1) step(1); else { dwell = 0; savePosition(true); clock.setTimeout(() => on && menu(), 6000); } }
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 29 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 31 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];

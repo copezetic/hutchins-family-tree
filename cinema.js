@@ -94,6 +94,7 @@ window.buildDocumentary = function (list) {
     'era/longfellow-1909-121.jpg':'Standish returns · page 109'
   };
   const lines = {
+    ice:['Cyrel Hutchins & Betsey Stearns','Dana Hutchins','Allen Dana Hutchins','DeWitt Hutchins & Grace Southworth','Dr. Clarence Hutchins'],
     muir:['William Muir · the soldier','William Muir · his son','Marion Muir','Marion Bucher','Sarah Snyder','DeWitt'],
     revolution:['Thomas Hutchins & Priscilla Dana','Cyrel Hutchins & Betsey Stearns','From Vermont to northern New York'],
     pleasant:['Allen Hutchins  &  Sarah Snyder','DeWitt'],
@@ -108,10 +109,11 @@ window.buildDocumentary = function (list) {
   const scenes = [{type:'title', cover:true, kick:'DeWitt &amp; Christine', title:'Our Family Story',
     sub:'', dwell:10500, photos:[], backdrop:'era/ch-gettysburg-from-the-west-met-dp70706.jpg'}];
   for (const part of FAMILY_STORY) {
-    if (part.id === 'muir') scenes.push({...list.find(s => s.id === 'gettysburg'), steps:[0,1,2,6]});
+    if (part.id === 'muir') scenes.push({...list.find(s => s.id === 'gettysburg'), steps:[0,1,2,6], stepTitles:{6:'Three places, two weddings'}});
     let label = part.relation;
     const photos = part.shots.map(([second,src],i) => {
       label = part.labels?.[i] || label;
+      if (!src && part.id === 'priscilla') return {second,label,records:true};
       if (!src) return {second,label, lineage:lines[part.id], cap:'', memorial:part.id==='weener'};
       if (Array.isArray(src)) return {second,label,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
       if (book[src]) return {second,label,src,book:true,detail:src.endsWith('-50.jpg'),
@@ -127,6 +129,10 @@ window.buildDocumentary = function (list) {
 
 window.documentaryFigure = function (p, i) {
   const cls = i ? '' : 'on';
+  if (p.records) return `<figure class="familyLine registerPair ${cls}">
+    <div><section><small>15 November 1693 · Dorset</small><b>Thomas Hutchins</b>Baptized in Broadwindsor</section>
+    <section><small>January 1720 · Massachusetts</small><b>Thomas Hutchins</b>Married Sarah Southwick in Salem</section></div>
+    <figcaption>Family tradition connects the two men. A record confirming the link has yet to be found.</figcaption></figure>`;
   if (p.lineage) return '<figure class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
     p.lineage.map(line=>'<span>'+line+'</span>').join('')+'</div></figure>';
   if (p.book) return `<figure class="poemPage ${cls}" style="--bg:url('${p.src}')">

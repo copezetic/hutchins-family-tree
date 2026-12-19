@@ -14,7 +14,7 @@
   const readMs = st => Math.max(5000, 2600 + chars(st.t) * 52);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null, include = null, pairedView = false } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
+  function event(el, { clock = null, id, side = 'h', from = 0, top = .06, voice = null, include = null, stepTitles = {}, timed = false, pairedView = false } = {}) {   // voice: { dur(j) ms, play(j) }, the film's narrator, by the step's place in the full list
     const D = window.FAMILY || {}, spec = (D.maps || {})[id];
     const none = () => {}; none.duration = 0;
     if (!spec) { el.innerHTML = ''; return none; }
@@ -99,7 +99,7 @@
 
     // the story: zoom, then the caption, then the pins it names
     const say = st => { cap.classList.remove('on');
-      later(() => { cap.querySelector('.k').innerHTML = st.k || ''; cap.querySelector('.t').innerHTML = st.t || ''; cap.classList.add('on'); }, 350); };
+      later(() => { cap.querySelector('.k').innerHTML = stepTitles[spec.steps.indexOf(st)] || st.k || ''; cap.querySelector('.t').innerHTML = timed ? '' : (st.t || ''); cap.classList.add('on'); }, 350); };
     let heads = [];
     const clearArrows = () => { G('arw').innerHTML = ''; const gone = new Set(heads); heads = []; for (let i = floats.length - 1; i >= 0; i--) if (gone.has(floats[i].el)) floats.splice(i, 1); };
     const arrow = pts => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', line(pts)); p.setAttribute('class', 'go');
@@ -118,21 +118,48 @@
       pins[focus].classList.add('shown','on');
       return none;
     }
+    const focusStep = (st, j) => {
+      zoomTo(view(st.at || spec.view.at, st.w || spec.view.w), j ? ZOOM : 0);
+      el.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on'));
+      clearArrows();
+      (st.pins || []).forEach(pid => { if (pins[pid]) pins[pid].classList.add('shown', 'on'); });
+      if (st.arrow) later(() => arrow(st.arrow), ZOOM * .6);
+      say(st);
+    };
+    const stop = () => { stopped = true; timers.forEach(clock ? clock.clearTimeout : clearTimeout); };
     let t = 600;
+    if (timed && voice) {
+      // Let each recording finish even when a connection is slow. Keep pauses on the film clock.
+      const sequence = steps.map((st, j) => {
+        const index = spec.steps.indexOf(st);
+        const lead = j ? Math.max(700, ZOOM * .55) : 700;
+        const length = voice.dur(index) || readMs(st);
+        t += lead + length + 1050;
+        return {st, index, lead, length};
+      });
+      let pending = true;
+      stop.pending = () => pending;
+      stop.duration = t + 1200;
+      function advance(j) {
+        if (j === sequence.length) { pending = false; return; }
+        const {st, index, lead, length} = sequence[j];
+        focusStep(st, j);
+        const next = () => later(() => advance(j + 1), 1050);
+        const fallback = () => {
+          cap.querySelector('.t').innerHTML = st.t || '';
+          later(next, length);
+        };
+        later(() => voice.play(index, next, fallback), lead);
+      }
+      later(() => advance(0), 600);
+      return stop;
+    }
     steps.forEach((st, j) => {
-      later(() => {
-        zoomTo(view(st.at || spec.view.at, st.w || spec.view.w), j ? ZOOM : 0);
-        el.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on'));
-        clearArrows();
-        (st.pins || []).forEach(pid => { if (pins[pid]) pins[pid].classList.add('shown', 'on'); });
-        if (st.arrow) later(() => arrow(st.arrow), ZOOM * .6);
-        say(st);
-      }, t);
+      later(() => focusStep(st, j), t);
       const vj = spec.steps.indexOf(st), spoken = voice ? voice.dur(vj) : 0;
       if (spoken) later(() => voice.play(vj), t + (j ? ZOOM * .5 : 0) + 700);
       t += (j ? ZOOM : 0) + Math.max(readMs(st), spoken ? spoken + (j ? ZOOM * .5 : 0) + 2000 : 0);
     });
-    const stop = () => { stopped = true; timers.forEach(clock ? clock.clearTimeout : clearTimeout); };
     stop.duration = t + 1200;
     return stop;
   }
