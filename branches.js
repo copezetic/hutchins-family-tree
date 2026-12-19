@@ -5,6 +5,36 @@ window.filmBranch = (() => {
   // An entry starts when the narrator changes subject, independently of the photograph.
   // Numbers select real pedigree paths. Text identifies a person outside the direct line.
   const cues = {
+    // Optional fifth value highlights relatives on a card, including people off the direct line.
+    crossing: [
+      [0,60,30,"William Muir · Father and son"], [2.85,60,61], [5.4,30], [7.86,61],
+      [12.8,4358,4359], [17.4,2], [19.3,3],
+      [23.3,7832,"George Soule · Sarah’s Mayflower line"],
+      [29.8,7832,"Edward Winslow’s household", "Edward Winslow"], [31.77,7832],
+      [38.65,4358,7832,"John Alden and George Soule · Duxbury",null,[4358,7832,2176]],
+      [47.4,4358], [48.58,7832], [49.87,2176,"Constant Southworth · Allen’s family"],
+      [55.4,4358,7832,"Alden and Soule · Mayflower passengers"],
+      [61.3,2,3,"Allen and Sarah · The same court entry",null,[4358,7832,2176]],
+      [65.05,7832], [70.3,7832,"John · George’s son","John Soule",["john"]],
+      [79.6,7832,"Patience · George’s daughter","Patience Haskell",["patience"]],
+      [81,7832,"John · George’s son","John Soule",["john"]],
+      [82.99,7832,"Patience · George’s daughter","Patience Haskell",["patience"]],
+      [88.91,7836,"Francis Eaton · Bristol carpenter"],
+      [100.5,7836,"Edward Winslow · Buyer of the land","Edward Winslow"],
+      [102.6,7832,"George Soule · Winslow’s household"], [104.05,7836,"Francis Eaton · Four acres for a calf"],
+      [119.78,7836,"Samuel · Francis and Sarah’s son","Samuel Eaton",["samuel"]],
+      [122.56,3918], [125.84,7836,7837], [129,3918],
+      [134.3,3918,"Bridget Fuller · Benjamin’s apprenticeship","Bridget Fuller"],
+      [137.92,3918], [142.8,1958,1959], [146.58,7832], [147.94,1958],
+      [149.3,1958,1959,"William Soule and Hannah · Dartmouth"], [151.9,1959],
+      [153,3918,"Benjamin Eaton · Likely father of Hannah"], [154.3,7836,"Francis Eaton · A link under research"],
+      [157.62,1958,1959], [158.68,979,"Hannah Soule · Daughter of William and Hannah"],
+      [160.52,489,488], [163.36,61], [166.05,30],
+      [167.65,2,3,"DeWitt’s parents · Both Mayflower lines"], [171,2],
+      [172,4358,4359], [174.67,8718,"William Mullins · Priscilla’s father"],
+      [176.32,3], [177.27,7832], [178.9,7836,"Francis Eaton · Probable ancestor"],
+      [180.78,2,3,"Allen Hutchins and Sarah Snyder",null,[4358,4359,8718,7832,7836]]
+    ],
     welcome: [[0, 0, "George and Margaret Hutchins"], [8.53, 2, "Allen with his brother John and sister Leslie"], [14.91, 2, 3, "Allen & Sarah · DeWitt’s parents"], [18.3, -6, "Maurice and his ten siblings"], [23.96, -3, -2, "Carol & Alexander · Christine’s parents"], [29.15, 1, -1], [55.36, 0]],
     names: [[0, 2, 3], [2.2, -3, -2], [4.55, 0], [13, 2, "King Huc · A story about the Hutchins name"], [42, 2, "The Hutchins name · Hugh and Huchin"], [52, 2048], [55.4, 3], [57.5, 48], [65.65, -3], [68.8, -384], [76.1, -2], [88, 0], [94.95, 16384, 16385]],
     alden: [[0, 17], [5.2, 8], [12.86, 4358, 4359], [17.9, 4358], [39.9, 4358, 4359], [43.4, 4358], [49.47, 4358, 4359], [97.77, 2179], [99.23, 4358, "John Alden Jr. · Elizabeth’s brother", "John Alden Jr."], [100.97, 2179], [104.12, 1089], [106.97, 1088, 1089], [109.04, 4353], [114.93, 4353, "William Bradford · Alice’s second husband", "William Bradford"], [116.34, 2176], [147.47, 4358, "David Alden · Elizabeth’s brother", "David Alden"], [149.48, 2176, "Mary Southworth · William’s sister", "Mary Southworth"], [155.21, 2179, 2178], [158.72, 1089, 1088, "Two Pabodie sisters married two Southworth brothers"], [162.35, 1089, "Mary Pabodie · Rebecca’s sister", "Mary Pabodie"], [163.5, 1088, "Edward Southworth · William’s brother", "Edward Southworth"], [164.9, 1089, 1088, "Rebecca & William · DeWitt’s direct line"], [173.44, 544], [178.73, 17], [180.58, 8], [182.58, 4358], [192.66, 4358, "John Alden Jr. · Son of John and Priscilla", "John Alden Jr."], [202.66, 4358, 4359]],
@@ -64,6 +94,9 @@ window.filmBranch = (() => {
     "49": "Mary Ann Laubacher",
     "60": "William Muir · soldier",
     "61": "Charlotte Stephens",
+    "3916": "George Soule · son",
+    "979": "Hannah Soule",
+    "1959": "Hannah · probably Eaton",
     "2048": "Hugh Hutchins",
     "256": "Thomas · third",
     "512": "Thomas · second",
@@ -208,6 +241,12 @@ window.filmBranch = (() => {
       grandfathers ? 'Christine’s two grandfathers' : pair ? pairLabel :
       Math.abs(k)===1 ? name(k) :
       (k===-2||k===-4?'Alexander Maksimow':name(k))+' · '+relation(k));
+    if (id==='crossing') {
+      const route=track[index][4] || [k,next];
+      document.querySelectorAll('#sPhoto [data-route]').forEach(el=>{
+        el.classList.toggle('speaking',route.some(n=>String(n)===el.dataset.route));
+      });
+    }
     if (id==='alden') {
       // The spoken list moves from the household to the children, then to the three marriages.
       const member=k===2179?'daughter':k===4358?(pair?'parents':'son'):'';
@@ -283,6 +322,11 @@ window.filmBranch = (() => {
       chain.appendChild(li);
     });
     slot.appendChild(chain);
+    if (id==='crossing' && [1959,3918,7836,7837].some(n=>path.includes(n)||alt.includes(n))) {
+      const warning=document.createElement('small');
+      warning.textContent='Eaton line · probable';
+      slot.appendChild(warning);
+    }
     if (k>=2048 && path.includes(1024)) {
       const warning=document.createElement('small');
       warning.textContent='Dorset to Salem · link unconfirmed';

@@ -106,6 +106,15 @@ window.buildDocumentary = function (list) {
   };
   // Source photographs and licensing links in era/film-photo-credits.txt.
   const captions = {
+    'era/bristol.jpg':'Bristol in 1673 · James Millerd, later edition · Public domain',
+    'era/shore.jpg':'Powder Point, Duxbury · Postcard, c. 1910 · Public domain',
+    'era/crossing.jpg':'The Mayflower at Sea · Tichnor Bros. postcard, c. 1930–45 · Public domain',
+    'era/compact.jpg':'The signing of the Mayflower Compact · Percy Moran · Historical illustration',
+    'era/winslow.jpg':'Edward Winslow · Portrait, 1651 · Public domain',
+    'era/potter.jpg':'Cows in a Meadow near a Farm · Paulus Potter · A Dutch scene from the same century',
+    'photos/fag/george-soule-stone.jpg':'George Soule memorial · Duxbury, Massachusetts · Walt Perro, Find a Grave',
+    'photos/fag/benjamin-eaton-1628-stone.jpg':'Benjamin Eaton · Hillcrest Cemetery, Plympton, Massachusetts · Tedd Lodi, Find a Grave',
+
     'photos/38-george-and-margaret-hutchins.jpg':'George and Margaret Hutchins · Family photograph',
     'photos/03-family-company-event.jpg':'Hutchins family collection · Do you recognize anyone?',
     'era/kronborg.jpg':'Kronborg today · Helsingør, Denmark · The setting of a family legend · Dennis G. Jarvis · CC BY-SA 2.0',
@@ -130,7 +139,7 @@ window.buildDocumentary = function (list) {
     let label = part.relation;
     const photos = part.shots.map(([second,src],i) => {
       label = part.labels?.[i] || label;
-      if (typeof src === 'string' && src.startsWith('@')) return {second,label,diagram:src.slice(1)};
+      if (typeof src === 'string' && src.startsWith('@')) return {second,label,diagram:src.slice(1),crossing:part.id==='crossing'};
       if (!src && part.id === 'flight') return {second,label,diagram:'christine'};
       if (!src && part.id === 'home') return {second,label,diagram:'gettysburgLines'};
       if (!src && part.id === 'priscilla') return {second,label,records:true};
@@ -150,6 +159,38 @@ window.documentaryFigure = function (p, i) {
   const cls = i ? '' : 'on';
   if (p.diagram) {
     const cards = {
+      twoWilliams: `<small>Sarah’s family · Pennsylvania</small><strong>The two Williams</strong>
+        <p><b data-route="60">William Muir · The soldier</b></p>
+        <p><b data-route="61">Charlotte Stephens · His wife</b></p>
+        <em>Their son</em><p><b data-route="30">William Muir · Born 1862</b></p>`,
+      court: `<small>4 June 1645 · Plymouth Colony</small><strong>Three of the six trustees</strong>
+        <p><b data-route="4358">John Alden · Allen’s family</b></p>
+        <p><b data-route="7832">George Soule · Sarah’s family</b></p>
+        <p><b data-route="2176">Constant Southworth · Allen’s family</b></p>
+        <em>Plymouth Colony Records · Vol. 2, p. 88</em>`,
+      patience: `<small>Duxbury · 1677</small><strong>George Soule’s will</strong>
+        <p><b data-route="john">John Soule · His son</b></p>
+        <em>11 August · George thanks John for his care</em>
+        <p><b data-route="patience">Patience Haskell · His daughter</b></p>
+        <em>20 September · A condition to protect her land</em>`,
+      sons: `<small>Plymouth · Two half brothers</small><strong>Francis Eaton’s sons</strong>
+        <p><b data-route="samuel">Samuel · Crossed on the Mayflower</b></p><em>His mother was Sarah</em>
+        <p><b data-route="3918">Benjamin · Born in Plymouth</b></p><em>His mother was Christian Penn</em>`,
+      school: `<small>Plymouth · February 1636</small><strong><b data-route="3918">Benjamin Eaton</b></strong>
+        <p>Seven years old</p><p>Fourteen years with Bridget Fuller</p><em>Plymouth Colony Records · Vol. 1, pp. 36–37</em>`,
+      daughters: `<small>Dartmouth · Massachusetts</small><strong>The two Hannahs</strong>
+        <p><b data-route="1958">William Soule</b> &amp; <b data-route="1959">Hannah</b></p>
+        <em>Probably Hannah Eaton, daughter of Benjamin</em>
+        <p>Their daughter</p><strong><b data-route="979">Hannah Soule</b></strong>`,
+      steps: `<small>From Massachusetts to Pennsylvania</small><strong>The Stephens family</strong>
+        <p><b data-route="489">Elsie Holloway</b> &amp; Eliphalet Stephens</p>
+        <p>Holloway Stephens</p><p>Holloway Judson Stephens</p>
+        <p><b data-route="61">Charlotte Stephens</b></p>`,
+      passengers: `<small>The Mayflower · 1620</small><strong>Both sides of DeWitt’s family</strong>
+        <p><b data-route="2">Allen Hutchins</b></p>
+        <em><b data-route="4358">John Alden</b> · <b data-route="4359">Priscilla Mullins</b> · <b data-route="8718">William Mullins</b></em>
+        <p><b data-route="3">Sarah Snyder</b></p>
+        <em><b data-route="7832">George Soule</b> · <b data-route="7836">Francis Eaton (probable)</b></em>`,
       gettysburgLines: `<small>Gettysburg · July 2, 1863</small>
         <p class="kinPair"><b data-kin="60">William Muir</b><b data-kin="-50">Francis Ogden</b></p>
         <em>Four generations later</em>
@@ -183,7 +224,7 @@ window.documentaryFigure = function (p, i) {
       marriages: `<small>Duxbury · Two families</small><strong>Three marriages</strong><em data-union="parents">Elizabeth Alden &amp; William Pabodie were the parents of Mary and Rebecca.</em>
         ${aldenRecords.unions}<small>Rebecca &amp; William → DeWitt’s line</small>`
     };
-    return `<figure class="familyLine aldenScene ${cls}"><div>${cards[p.diagram]}</div></figure>`;
+    return `<figure class="familyLine aldenScene ${cls}"><div class="${p.crossing?'crossing':''}">${cards[p.diagram]}</div></figure>`;
   }
   if (p.records) return `<figure class="familyLine registerPair ${cls}">
     <div><section><small>15 November 1693 · Dorset</small><b>Thomas Hutchins</b>Baptized in Broadwindsor</section>

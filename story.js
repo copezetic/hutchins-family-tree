@@ -1018,6 +1018,81 @@ window.FAMILY_STORY = [
     "seconds": 48.9
   },
   {
+    "id": "crossing",
+    "kick": "Plymouth & Duxbury · 1620–1677",
+    "name": "One ship, both sides",
+    "relation": "DeWitt’s parents · Allen Hutchins and Sarah Snyder",
+    "seconds": 183.7,
+    "recording": "story12-crossing",
+    "shots": [
+      [
+        0,
+        "@twoWilliams"
+      ],
+      [
+        9.6,
+        "era/crossing.jpg"
+      ],
+      [
+        23.09,
+        "photos/fag/george-soule-stone.jpg"
+      ],
+      [
+        31.55,
+        "era/compact.jpg"
+      ],
+      [
+        38.45,
+        "@court"
+      ],
+      [
+        55.1,
+        "era/shore.jpg"
+      ],
+      [
+        69.02,
+        "@patience"
+      ],
+      [
+        88.69,
+        "era/bristol.jpg"
+      ],
+      [
+        97.45,
+        "era/winslow.jpg"
+      ],
+      [
+        105.95,
+        "era/potter.jpg"
+      ],
+      [
+        119.52,
+        "@sons"
+      ],
+      [
+        129,
+        "photos/fag/benjamin-eaton-1628-stone.jpg"
+      ],
+      [
+        137.65,
+        "@school"
+      ],
+      [
+        142.65,
+        "@daughters"
+      ],
+      [
+        160.42,
+        "@steps"
+      ],
+      [
+        167.44,
+        "@passengers"
+      ]
+    ],
+    "story": "There’s another story hidden between those two Williams. The soldier’s wife was Charlotte Stephens. She was the younger William Muir’s mother. Follow Charlotte’s family back, and we find ourselves on a ship we’ve already been aboard.\n\nWhen we first met John Alden and Priscilla Mullins, we got there by following the family of DeWitt’s father, Allen. Now we’re coming to the Mayflower through his mother, Sarah Snyder.\n\nOn board in sixteen twenty was a young man called George Soule. Governor Bradford counted him among the servants in Edward Winslow’s household. George signed the Mayflower Compact. And twenty-five years later, look whose name turns up beside his.\n\nOn June fourth, sixteen forty-five, the Plymouth court recorded the names of six men chosen to divide land for the people of Duxbury. Three of them were John Alden, George Soule, and Constant Southworth. Remember Constant, the boy whose passage cost twenty shillings? Here he is, a grown man, helping divide up land with two passengers from the Mayflower. Allen’s family and Sarah’s, in the very same entry.\n\nGeorge had some strong ideas about dividing up his own land, too. In his will, he thanked his son John for taking such good care of him in his old age. Then, a few weeks later, he added a condition. If John ever won back the land George had given his daughter Patience, John would lose his inheritance. Patience would get all her father’s land in Duxbury, and she’d be in charge of settling his estate.\n\nBack aboard the Mayflower, another passenger had brought along his wife and their baby boy. His name was Francis Eaton, a carpenter from Bristol. And who bought four acres from him in Plymouth? Edward Winslow, the same man George had served.\n\nThe price for all four acres? A calf that hadn’t even been born. Francis was to get the second female calf born to Winslow after the agreement. He’d have to wait until she was six months old. If she didn’t survive, he was to get the next one.\n\nThe little boy who crossed the Atlantic was Samuel. His younger half brother was born later, in Plymouth, to Francis and his third wife, Christian Penn. His name was Benjamin. He was only five when his father died. When he was seven, a widow named Bridget Fuller agreed to take him in for fourteen years. The court made a point of putting one thing in writing. She had to send him to school.\n\nTwo generations after the crossing, the names come together. George Soule’s grandson William married a woman named Hannah. Researchers believe she was Hannah Eaton, Benjamin’s daughter. That’s the link to Francis we’re still working to confirm.\n\nWilliam and Hannah had a daughter, also named Hannah. Her daughter Elsie married into the Stephens family. Three generations later we’re back with Charlotte, the mother of William Muir.\n\nSo the Mayflower turns up on both sides of DeWitt’s family. On Allen’s side, John Alden, Priscilla Mullins, and her father William Mullins. On Sarah’s side, George Soule, and very likely Francis Eaton. All aboard the same ship, bound for the same shore."
+  },
+  {
     "id": "home",
     "kick": "Five generations later",
     "name": "Back to Gettysburg",

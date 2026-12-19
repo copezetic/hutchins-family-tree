@@ -918,6 +918,14 @@
     .aldenScene em {font-size:.82em;max-width:32em;margin:.5em auto;color:#d4c9b3}
     .aldenScene svg {width:100%;max-height:25vh}
     .aldenScene p,.aldenScene ul {margin:.6em auto}
+    .aldenScene .crossing b {font-weight:400;transition:color .2s,background .2s}
+    .aldenScene .crossing b.speaking {color:#ffdf98;background:#ffda8117}
+    .aldenScene .crossing p {margin:.52em 0}
+    .aldenScene .crossing small {letter-spacing:.1em}
+    .aldenScene .crossing strong {font-size:1.32em}
+    @media(max-height:540px) and (orientation:landscape){
+      .aldenScene .crossing p {margin:.28em 0}
+    }
     .aldenScene [data-house],.aldenScene [data-kin] {font-weight:400}
     .aldenScene .kinPair {display:grid;grid-template-columns:1fr 1fr;gap:1em}
     .kinPair b {padding:.2em 0;border-bottom:1px solid #eadaba40}
@@ -1021,7 +1029,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=209"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=63"></script>
+  <script src="story.js?v=64"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -1034,8 +1042,8 @@
   <script src="alden.js?v=1"></script>
   <script src="pedigree.js?v=5"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=63"></script>
-  <script src="branches.js?v=63"></script>
-  <script src="walk.js?v=62"></script>
+  <script src="cinema.js?v=64"></script>
+  <script src="branches.js?v=64"></script>
+  <script src="walk.js?v=64"></script>
 </body>
 </html>
