@@ -2,37 +2,41 @@
 window.FAMILY_STORY = [
   {
     "id": "orchard",
-    "kick": "Gettysburg, July 1863",
+    "kick": "Battle of Gettysburg · July 2, 1863",
     "name": "The orchard and the wheat field",
-    "relation": "Christine’s third great-grandfather Francis Ogden · DeWitt’s third great-grandfather William Muir",
-    "seconds": 31.6,
+    "relation": "William Muir · DeWitt’s third great-grandfather",
+    "seconds": 41.3,
     "shots": [
       [
         0,
         "era/gettysburg-peach-orchard-tipton-1880s.jpg"
       ],
       [
-        9.5,
-        "era/gettysburg-wheatfield.jpg"
-      ],
-      [
-        18.2,
+        6.6,
         "era/gettysburg-141st-pa-peach-orchard-1889.jpg"
       ],
       [
-        25.0,
+        14.6,
+        "era/gettysburg-wheatfield.jpg"
+      ],
+      [
+        33.2,
         "era/gettysburg-evergreen-gatehouse-1863.jpg"
       ]
     ],
-    "story": "At Gettysburg, you can walk from the Peach Orchard to the Wheatfield in a few minutes. If you’re looking for the beginning of DeWitt and Christine’s story, it’s a good place to start.\nIn the summer of 1863, the wheat ripening here had been planted by Francis Ogden, Christine’s third great-grandfather.\nNearby, a young machinist named William Muir was wounded in the Peach Orchard. He was DeWitt’s third great-grandfather.\nThere’s no record that the two men ever met. But on a map of the battlefield, you can see just how close they came.",
-    "recording": "doc3-orchard"
+    "story": "On July second, eighteen sixty-three, William Muir was shot through the left knee at the Battle of Gettysburg. He was a young machinist from Pennsylvania, fighting for the Union in a place called the Peach Orchard. William was DeWitt’s third great-grandfather.\nA few minutes’ walk from the orchard, a crop of winter wheat stood ready for harvest. The man who’d planted it was Francis Ogden, Christine’s third great-grandfather.\nFrancis had moved away that spring. He meant to come back to cut the wheat. Instead, that same afternoon, the fighting swept across his field.\nThere’s no record that William and Francis ever met. To see how their stories came so close together, start with a map of Gettysburg.",
+    "recording": "story7-orchard",
+    "labels": {
+      "2": "Francis Ogden · Christine’s third great-grandfather",
+      "3": "William Muir and Francis Ogden · July 2, 1863"
+    }
   },
   {
     "id": "muir",
     "kick": "DeWitt’s mother’s family",
     "name": "Two Williams, two Marions",
-    "relation": "William Muir · Third great-grandfather of DeWitt, through Sarah Snyder",
-    "seconds": 96.2,
+    "relation": "William Muir · Wounded at Gettysburg, July 2, 1863",
+    "seconds": 102.0,
     "shots": [
       [
         0,
@@ -42,36 +46,36 @@ window.FAMILY_STORY = [
         ]
       ],
       [
-        10.8,
+        16.2,
         "era/ch-gibson-s-breaker-rushdale-pennsylvania-ia-mm.jpg"
       ],
       [
-        25.8,
+        31.4,
         "era/ch-inclined-plane-f.jpg"
       ],
       [
-        44.9,
+        51.1,
         "era/ch-photocopy-of-photograph-original-canal-coal.jpg"
       ],
       [
-        65.04,
+        70.6,
         "photos/fag/marion-duncan-muir-1894-portrait-2.jpg"
       ],
       [
-        71.4,
+        76.9,
         "photos/yb/marion-bucher-bucknell-1951.jpg"
       ],
       [
-        78.5,
+        84.0,
         "photos/45-marion-bucher-bride.jpg"
       ],
       [
-        87.7,
+        93.3,
         null
       ]
     ],
-    "story": "William Muir survived the wound to his knee. Here he is beside his son, photographed years later. Both were named William David Muir, and both earned their living as machinists.\nThe older William had grown up in Philadelphia. When he was fifteen, he moved to Hawley, in northeastern Pennsylvania, to learn the trade from his uncle. In 1861 he married Charlotte Stephens. Their little boy was still a baby when William went off to Gettysburg.\nAfter the war, William went to work on the biggest machine in that part of the world. It stretched right over a mountain range. It was called the Gravity Railroad. Stationary steam engines hauled cars of anthracite up a series of inclines from the mines at Carbondale. Once over the top, the loaded cars rolled down the other side under their own weight.\nAt Honesdale, the coal went onto canal boats for the hundred and eight mile trip to the Hudson. William rose to be a division superintendent on the railroad. In Honesdale, even the name of the neighborhood where the family lived told you something about his work. It was called Gravity Heights.\nThe boy who’d been a baby during the battle grew up to marry Anna Yeager. Their daughter Marion Muir married Harold Bucher in 1918. They had a daughter and named her Marion, too.\nThat second Marion, Marion Sarah Bucher, was DeWitt’s grandmother. Here she is as a student at Bucknell.\nIn December of 1954, she married Richard Snyder in a candlelight service at the Navy Chapel in Washington. That’s where the name Snyder enters the story.\nTheir daughter Sarah Snyder is DeWitt’s mother. So the road from the Peach Orchard to DeWitt comes down through two Williams, two Marions, and Sarah.",
-    "recording": "story6-muir",
+    "story": "The man on the left is William Muir. He survived the wound to his knee at the Battle of Gettysburg on July second, eighteen sixty-three. On the right is his son, photographed years later. Both were named William David Muir, and both earned their living as machinists.\nThe older William had grown up in Philadelphia. When he was fifteen, he moved to Hawley, in northeastern Pennsylvania, to learn the trade from his uncle. In 1861 he married Charlotte Stephens. Their little boy was still a baby when William went off to Gettysburg.\nAfter the war, William went to work on the biggest machine in that part of the world. It stretched right over a mountain range. It was called the Gravity Railroad. Stationary steam engines hauled cars of anthracite up a series of inclines from the mines at Carbondale. Once over the top, the loaded cars rolled down the other side under their own weight.\nAt Honesdale, the coal went onto canal boats for the hundred and eight mile trip to the Hudson. William rose to be a division superintendent on the railroad. In Honesdale, even the name of the neighborhood where the family lived told you something about his work. It was called Gravity Heights.\nThe boy who’d been a baby during the battle grew up to marry Anna Yeager. Their daughter Marion Muir married Harold Bucher in 1918. They had a daughter and named her Marion, too.\nThat second Marion, Marion Sarah Bucher, was DeWitt’s grandmother. Here she is as a student at Bucknell.\nIn December of 1954, she married Richard Snyder in a candlelight service at the Navy Chapel in Washington. That’s where the name Snyder enters the story.\nTheir daughter Sarah Snyder is DeWitt’s mother. So the road from the Peach Orchard to DeWitt comes down through two Williams, two Marions, and Sarah.",
+    "recording": "story7-muir",
     "labels": {
       "4": "Marion Muir · DeWitt’s great-grandmother",
       "5": "Marion Bucher · DeWitt’s grandmother",
@@ -79,7 +83,8 @@ window.FAMILY_STORY = [
       "7": "Sarah Snyder · DeWitt’s mother",
       "1": "Pennsylvania coal country · Gibson’s Breaker at Rushdale",
       "2": "The Gravity Railroad · Inclined Plane F, about 1860",
-      "3": "Honesdale · The Delaware and Hudson Canal"
+      "3": "Honesdale · The Delaware and Hudson Canal",
+      "0": "William Muir · Wounded at Gettysburg, July 2, 1863"
     }
   },
   {
@@ -809,23 +814,23 @@ window.FAMILY_STORY = [
     "kick": "Five generations later",
     "name": "Back to Gettysburg",
     "relation": "Allen Hutchins and Sarah Snyder · DeWitt’s parents",
-    "seconds": 42.3,
+    "seconds": 44.1,
     "shots": [
       [
         0,
         "photos/yb/sarah-snyder-severn-1975.jpg"
       ],
       [
-        13.9,
+        14.6,
         null
       ],
       [
-        21.7,
+        23.1,
         "era/gettysburg.jpg"
       ]
     ],
-    "story": "On DeWitt’s side, the two families came together when Allen Hutchins married Sarah Snyder. Here’s Sarah in her school days. Put her family tree beside Carol Wintrode’s, and you can follow the two mothers back to the very same afternoon at Gettysburg.\nFour generations back from Sarah, you find William Muir. Four generations back from Carol, you find Francis Ogden.\nOn the second of July, 1863, William was wounded in the Peach Orchard. Half a mile away the fighting swept across the wheat Francis had planted. We have no record that the soldier and the farmer ever met.\nBut we know where their two stories meet. Five generations later, Sarah’s son and Carol’s daughter were standing together on their wedding day.",
-    "recording": "story6-home",
+    "story": "On DeWitt’s side, the two families came together when Allen Hutchins married Sarah Snyder. Here’s Sarah in her school days. Put her family tree beside Carol Wintrode’s, and you can follow the two mothers back to the very same afternoon at Gettysburg.\nFour generations back from Sarah, you find William Muir. Four generations back from Carol, you find Francis Ogden.\nOn July second, eighteen sixty-three, William was wounded in the Peach Orchard at the Battle of Gettysburg. Half a mile away the fighting swept across the wheat Francis had planted. We have no record that the soldier and the farmer ever met.\nBut we know where their two stories meet. Five generations later, Sarah’s son and Carol’s daughter were standing together on their wedding day.",
+    "recording": "story7-home",
     "labels": {
       "0": "Allen Hutchins and Sarah Snyder · DeWitt’s parents",
       "1": "Sarah and Carol · DeWitt’s mother and Christine’s mother",
@@ -855,5 +860,6 @@ for (const part of FAMILY_STORY) {
 // Separate readings for the four stops in the documentary. The full map keeps its original audio.
 FAMILYVOICE.clips["story6-map0"] = ["story6-map0", 19.7];
 FAMILYVOICE.clips["story6-map1"] = ["story6-map1", 20.6];
-FAMILYVOICE.clips["story6-map2"] = ["story6-map2", 24.1];
+FAMILYVOICE.clips["story6-map2"] = ["story7-map2", 30.5];
 FAMILYVOICE.clips["story6-map6"] = ["story6-map6", 25.9];
+FAMILYVOICE.clips["story7-title"] = ["story7-title", 5.4];

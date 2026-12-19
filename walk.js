@@ -213,12 +213,19 @@
     const sc = scenes[n], el = $('story');
     NARR.stop(); capNow = ''; docOn = false; $('sCap').textContent = ''; $('sCap').classList.remove('on');
     if (visStop) { visStop(); visStop = null; } $('sVis').innerHTML = '';
+    $('filmLine').hidden = true;
+    delete $('filmLine').dataset.focus;
     if (sc.cover) {
       el.className = 'film on title openingPlate';
       $('sCount').textContent = '1 / ' + scenes.length;
       $('sMark').textContent = '';
       $('sPhoto').innerHTML = '<img src="'+sc.backdrop+'" alt="Gettysburg from the West, 1863">';
-      $('sText').innerHTML = '<h2>'+sc.title+'</h2><p class="names">'+sc.kick+'</p><small>Gettysburg, 1863 · The Metropolitan Museum of Art</small>';
+      $('sText').innerHTML = filmBranch.tree(0)+'<h2>'+sc.title+'</h2><p class="names">'+sc.kick+'</p><p class="where">Battle of Gettysburg · July 2, 1863</p><small>Gettysburg from the West · The Metropolitan Museum of Art</small>';
+      clock.setTimeout(() => {
+        if (on && scenes[n] === sc) NARR.play(sc.voice, { continueMuted:true,
+          onstart: secs => { dwell = Math.max(dwell, clock.now() - started + secs * 1000 + 1000); }
+        });
+      }, 2450);
       pre(scenes[1].photos.map(p => p.src));
       started = clock.now(); dwell = sc.dwell;
       return;
@@ -261,6 +268,7 @@
     if (sc.feature) {
       el.classList.remove('open');
       el.classList.add('documentary');
+      filmBranch.show(sc.branch,0);
       if (sc.wedding) el.classList.add('wedding');
     }
     if (docOn && !sc.feature) openT = clock.setTimeout(() => { el.classList.add('closing'); openT = clock.setTimeout(() => el.classList.remove('open', 'closing'), 650); }, 3600);
@@ -333,6 +341,7 @@
         $('sPhoto').querySelector('.on')?.classList.remove('on');
         figs[active].classList.add('on');
         const label = $('sText').querySelector('.ln');
+        filmBranch.show(current.branch,active);
         if (label) label.textContent = current.photos[active].label;
       }
     }
@@ -341,7 +350,7 @@
       cued.ph.forEach((p, q) => { if (!q) return; let w = p.at ? NARR.when(p.at) : Infinity; if (w === -1) return; if (w === Infinity) w = total * q / cued.ph.length; if (w - .4 <= t) { want = q; since = t - w; } });
       if (want && since > 18) want = 0;   // a picture for one remark gives way to the chapter's own once the story has moved on
       if (want !== cued.j) { cued.figs[cued.j].classList.remove('on'); cued.figs[want].classList.add('on'); cued.j = want; } }
-    if (docOn) { const c = NARR.cue(), cap = $('sCap'); if (c !== capNow) { capNow = c; cap.classList.remove('on'); if (c) { cap.textContent = c; void cap.offsetWidth; cap.classList.add('on'); } } }
+    if (docOn || current.cover) { const c = NARR.cue(), cap = $('sCap'); if (c !== capNow) { capNow = c; cap.classList.remove('on'); if (c) { cap.textContent = c; void cap.offsetWidth; cap.classList.add('on'); } } }
     if (f >= 1 && !NARR.now() && !visStop?.pending?.()) { if (n < scenes.length - 1) step(1); else { dwell = 0; savePosition(true); clock.setTimeout(() => on && menu(), 6000); } }
   }
   let level = 'top', mside = 'h', mode = 'both';

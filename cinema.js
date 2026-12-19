@@ -106,7 +106,7 @@ window.buildDocumentary = function (list) {
     flight:['Alexander Maksimow & Helga Hansen','Alexander Maksimow & Carol Wintrode','Christine'],
     home:['William Muir  ·  Francis Ogden','Four generations later','Sarah Snyder  ·  Carol Wintrode','DeWitt  ·  Christine']
   };
-  const scenes = [{type:'title', cover:true, kick:'DeWitt &amp; Christine', title:'Our Family Story',
+  const scenes = [{type:'title', cover:true, voice:'story7-title', kick:'DeWitt &amp; Christine', title:'Our Family Story',
     sub:'', dwell:10500, photos:[], backdrop:'era/ch-gettysburg-from-the-west-met-dp70706.jpg'}];
   for (const part of FAMILY_STORY) {
     if (part.id === 'muir') scenes.push({...list.find(s => s.id === 'gettysburg'), steps:[0,1,2,6], stepTitles:{6:'Three places, two weddings'}});
@@ -121,7 +121,7 @@ window.buildDocumentary = function (list) {
       const item = catalog.get(src);
       return {second,label,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
     });
-    scenes.push({type:'people',chapter:true,voice:'doc-'+part.id,kick:part.kick,name:part.name,
+    scenes.push({type:'people',chapter:true,branch:part.id,voice:'doc-'+part.id,kick:part.kick,name:part.name,
       lines:[part.relation], story:part.story, photos, feature:true, wedding:part.id==='wedding'});
   }
   return scenes;

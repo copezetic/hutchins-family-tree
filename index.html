@@ -740,6 +740,75 @@
     .registerPair b {display:block;font-weight:500;font-size:1.45em;margin:.35em 0}
     @media(max-aspect-ratio:1/1){.film.doc.documentary .registerPair div{flex-direction:column;gap:1.7vh}.registerPair section{padding:1vh 0}}
     .film.vis .evcap .t {min-height:2.9em}
+    /* The two pedigrees meet at the wedding. Let the tree recede behind the film. */
+    .film.title.openingPlate .st {overflow:hidden;animation-duration:10.5s; padding:0}
+    .film.title.openingPlate .st svg {width:min(90vw,95vh);height:auto;max-height:32vh;color:#f0dbb0;animation:none}
+    .film.title.openingPlate .st svg path {stroke-dasharray:260;animation:traceTree 3s ease-out both}
+    @keyframes traceTree {from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+    .film.title.openingPlate .st h2 {font-size:clamp(32px,min(10vw,8.5vh),110px);margin-top:1vh}
+    .film.title.openingPlate .names:before {display:none}
+    .film.title.openingPlate .st .where {font-size:clamp(12px,2.1vmin,24px);color:#fbedd6;letter-spacing:.12em;margin-top:2.5vh}
+    .film.title.openingPlate .st small {bottom:1vh}
+    .film.openingPlate .scap {display:block;position:absolute;bottom:calc(70px + 6vh);left:8%;right:8%;margin:0;text-align:center;font-size:clamp(16px,2.8vmin,32px);color:#fff1d9;text-shadow:0 1px 6px #000}
+    .film.openingPlate .st {padding-bottom:10vh!important}
+    #filmLine {position:absolute;z-index:2;pointer-events:none;color:#e1c791;--ink:#f1cd87}
+    #filmLine.christine {--ink:#b3dfe5}
+    #filmLine svg {width:100%;filter:drop-shadow(0 2px 4px #0007)}
+    #filmLine ol {list-style:none;padding:0;margin:0;color:#faf1dd;text-shadow:0 1px 5px #000;animation:docin .7s ease both}
+    #filmLine li:last-child {color:var(--ink)}
+    #filmLine small {display:block;color:#ffdfab;margin-top:6px}
+    @media(min-width:901px) and (orientation:landscape) and (min-height:641px) {
+      .film.doc.documentary:has(#filmLine:not([hidden])) .st {max-width:30vw;left:3vw;background:none;top:6vh;padding:.5vmin 1.4vmin}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp:after {background:linear-gradient(90deg,#080e1cf2,#0a1120bd 24%,transparent 46%),linear-gradient(0deg,#080e1c 0%,transparent 34%)}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp figure img:not(.pairShot img) {padding-left:31vw;padding-right:3vw}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp .pairShot div {margin-left:27vw}
+      .film.doc.documentary .sp .pairShot img {width:31vw}
+      .film.doc.documentary .sp .familyLine div {margin-left:25vw}
+      .film.doc.documentary .sp .verseDetail {left:64%;width:min(52vw,85vh)}
+      #filmLine {left:2vw;width:28vw;top:27vh;text-align:center}
+      #filmLine svg {max-height:14vh}
+      #filmLine ol {font-size:clamp(14px,2.2vh,27px);line-height:1.15}
+      #filmLine li+li:before {content:'';display:block;height:1.25vh;border-left:1px solid var(--ink);margin:.5vh auto;width:0}
+      #filmLine small {font-size:clamp(11px,1.55vh,19px)}
+    }
+    @media(max-width:900px),(orientation:portrait),(max-height:539px) {
+      #filmLine {left:12px;right:12px;top:155px;text-align:center;background:linear-gradient(90deg,transparent,#081221db,transparent)}
+      #filmLine svg {position:absolute;left:0;width:100%;height:75px;bottom:4px;opacity:.32;z-index:-1}
+      #filmLine ol {display:flex;align-items:center;justify-content:center;font-size:clamp(13px,3.6vw,17px);line-height:1.05}
+      #filmLine li {max-width:36%}
+      #filmLine li+li {padding-left:16px;position:relative}
+      #filmLine li+li:before {content:'›';position:absolute;left:5px;color:var(--ink)}
+      #filmLine .extra {display:none}
+      #filmLine small {font-size:11px}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp figure img {padding-top:205px}
+      .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {padding-top:205px}
+      .film.title.openingPlate .st {bottom:105px}
+      .film.openingPlate .scap {bottom:calc(110px + 5vh)}
+    }
+    @media(max-height:640px) {
+      #filmLine {display:none}
+      .film.doc.documentary:has(#filmLine:not([hidden])) .sp figure img {padding-top:110px}
+      .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {padding-top:100px}
+      .film.title.openingPlate .st svg {max-height:18vh}
+    }
+    @media(prefers-reduced-motion:reduce){.film.title.openingPlate .st svg path,#filmLine ol{animation:none}}
+    #filmLine[data-focus="0"] li+li:before {display:none}
+    #filmLine[data-focus="0"] li:first-child {color:#f1cd87}
+    #filmLine[data-focus="0"] li:last-child {color:#b3dfe5}
+    @media(max-width:900px),(orientation:portrait) {
+      .film.openingPlate .scap {left:6%;right:16%;bottom:calc(120px + 6vh)}
+      #filmLine .extra+li:last-child:before {content:'…'}
+      #filmLine .extra+li:last-child {padding-left:24px}
+      #filmLine[data-focus="0"] li {max-width:48%}
+      #filmLine[data-focus="0"] li+li {margin-left:6px;border-left:1px solid #fff4}
+    }
+    @media(max-height:640px) and (orientation:landscape) {
+      .film.title.openingPlate .st {bottom:76px}
+      .film.title.openingPlate .st svg {max-height:15vh}
+      .film.title.openingPlate .st .where {margin-top:4px}
+      .film.title.openingPlate .st small {font-size:10px;bottom:0}
+      .film.openingPlate .scap {bottom:100px;font-size:14px}
+    }
   </style>
 </head>
 <body>
@@ -809,6 +878,7 @@
     <div class="svis" id="sVis"></div>
     <p class="wm" id="sMark"></p>
     <div class="sp" id="sPhoto"></div>
+    <div id="filmLine" hidden></div>
     <div class="st" id="sText"></div>
     <p class="scap" id="sCap" aria-live="off"></p>
     <p class="skeys">◀ ▶ scene · OK pause · Back: menu</p>
@@ -826,7 +896,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=207"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=5"></script>
+  <script src="story.js?v=6"></script>
   <script src="narrate.js?v=6"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -838,7 +908,8 @@
   <script src="explore.js?v=11"></script>
   <script src="pedigree.js?v=4"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=6"></script>
-  <script src="walk.js?v=47"></script>
+  <script src="cinema.js?v=7"></script>
+  <script src="branches.js?v=1"></script>
+  <script src="walk.js?v=48"></script>
 </body>
 </html>
