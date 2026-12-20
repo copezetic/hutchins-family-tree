@@ -218,17 +218,81 @@ window.filmBranch = (() => {
       el.classList.toggle('speaking',!next && k===(j?30:60));
     });
   }
-  function show(id,seconds) {
+  // The large tree travels with the active text frame. Build its branches once.
+  const canopy=document.createElement('aside');
+  canopy.className='canopy';
+  canopy.setAttribute('aria-hidden','true');
+  const twigs=new Map();
+  let litKeys=new Set();
+  function plant() {
+    sides.forEach((people,i)=>{
+      const sign=i?-1:1, depth=depths[i];
+      const size=new Map();
+      function weight(k) {
+        if(!people.has(k)) return 0;
+        const w=Math.max(1,weight(2*k)+weight(2*k+1));
+        size.set(k,w);
+        return w;
+      }
+      weight(1);
+      let ink='';
+      function grow(k,g,l,r,x,y) {
+        if(!size.has(k)) return;
+        const f=g/depth;
+        const u=(l+r)/2-.5;
+        const X=180+u*342*(.44+.56*Math.sqrt(f));
+        const Y=368-(350-u*u*258)*Math.pow(f,.82);
+        const mid=(Y+y)*.5;
+        const key=k*sign;
+        ink+='<g data-k="'+key+'"><path d="M'+x+' '+y+' C'+x+' '+mid+' '+X+' '+mid+' '+X+' '+Y+
+          '" stroke-width="'+Math.max(1,5-g*.56)+'"'+(key===2048||key===1959?' stroke-dasharray="4 4"':'')+'/>'+
+          '<circle cx="'+X+'" cy="'+Y+'" r="'+(g?2.6:6)+'"/></g>';
+        const split=l+(r-l)*(size.get(2*k)||0)/size.get(k);
+        grow(2*k,g+1,l,split,X,Y);
+        grow(2*k+1,g+1,split,r,X,Y);
+      }
+      grow(1,0,0,1,180,392);
+      const wing=document.createElement('article');
+      wing.innerHTML='<svg viewBox="0 0 360 398" preserveAspectRatio="none" fill="none" stroke="currentColor">'+ink+'</svg><b>'+name(sign)+'</b>';
+      wing.querySelectorAll('g').forEach(g=>twigs.set(+g.dataset.k,g));
+      canopy.appendChild(wing);
+    });
+  }
+  function backdrop(frame,tips) {
+    if(!frame?.classList.contains('familyLine')) return;
+    if(!twigs.size) plant();
+    if(canopy.parentElement!==frame) frame.prepend(canopy);
+    const active=new Set(tips.flatMap(line));
+    for(const k of litKeys) if(!active.has(k)) twigs.get(k)?.classList.remove('lit','tip');
+    for(const k of active) {
+      const node=twigs.get(k);
+      if(!node) continue;
+      node.classList.add('lit');
+      node.classList.toggle('tip',tips.includes(k));
+    }
+    litKeys=active;
+    canopy.firstChild.classList.toggle('active',active.has(1));
+    canopy.lastChild.classList.toggle('active',active.has(-1));
+  }
+  function show(id,seconds,frame) {
     const slot=document.getElementById('filmLine');
     const track=cues[id];
     if (!track?.length) {slot.hidden=true;return;}
     const index=track.findLastIndex(c=>c[0]<=seconds);
     const stamp=id+':'+index;
-    if (slot.dataset.stamp===stamp && !slot.hidden) return;
+    const same=slot.dataset.stamp===stamp && !slot.hidden;
+    const figure=frame || document.querySelector('#sPhoto figure.on');
+    if (same && (!figure?.classList.contains('familyLine') || canopy.parentElement===figure)) return;
     const [,k,other,detail]=track[Math.max(0,index)];
     const next=typeof other==='number'?other:null;
     const note=typeof other==='string'?other:'';
     const pair=next!==null;
+    if (figure?.classList.contains('familyLine')) {
+      const route=id==='crossing' && track[index][4];
+      const extra=route && route.filter(n=>typeof n==='number');
+      backdrop(figure,extra?.length ? extra : !k ? [2,3,-2,-3] : pair ? [k,next] : [k]);
+    }
+    if (same) return;
     const map=id.startsWith('map');
     const both=k===1 && next===-1;
     const grandfathers=(k===-4 && next===-6)||(k===-6 && next===-4);

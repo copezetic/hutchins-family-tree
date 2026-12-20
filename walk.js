@@ -334,12 +334,12 @@
       // Never return to the first picture after a cue or at the end of a reading.
       const figs = $('sPhoto').children;
       const t = NARR.time();
-      filmBranch.show(current.branch,t);
       const active = current.photos.findLastIndex(p => p.second <= t);
       if (figs[active] && !figs[active].classList.contains('on')) {
         $('sPhoto').querySelector('.on')?.classList.remove('on');
         figs[active].classList.add('on');
       }
+      filmBranch.show(current.branch,t,figs[active]);
     }
     if (docOn && cued && NARR.now() === scenes[n].voice && NARR.time() > 0) {   // the picture that goes with what is being said: the last one whose phrase has been reached
       const t = NARR.time(), total = NARR.dur(scenes[n].voice) || 60; let want = 0, since = 0;

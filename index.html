@@ -942,6 +942,78 @@
       .aldenScene strong,.aldenScene em,.aldenScene ul {margin:.23em auto}
       .aldenScene li {padding:.18em}
     }
+    /* Text scenes open up the two halves of the actual pedigree. */
+    .canopy {position:absolute;inset:20% 1.6% 34%;display:flex;justify-content:space-between;pointer-events:none}
+    .canopy article {width:27%;color:#f4cb85;text-align:center}
+    .canopy article+article {color:#a3e5fa}
+    .canopy svg {display:block;width:100%;height:100%;overflow:visible}
+    .canopy b {display:block;font-size:clamp(17px,2.6vmin,36px);font-weight:400;letter-spacing:.04em;margin-top:.65vh;opacity:.57}
+    .canopy .active b {opacity:1}
+    .canopy g {opacity:.19}
+    .canopy .active g {opacity:.32}
+    .canopy circle {fill:currentColor}
+    .canopy article g.lit {opacity:1}
+    .canopy .lit path {stroke-width:4.3}
+    .canopy .lit circle {r:4.8px}
+    .canopy .tip circle {r:7px;fill:#fffcf2;stroke-width:3px;filter:drop-shadow(0 0 5px currentColor)}
+    .film.doc.documentary .sp .familyLine .canopy svg {max-height:none}
+    .film.doc.documentary .sp .familyLine:before {background:radial-gradient(ellipse at 50% 40%,#27344a,#0b1424 69%,#070e18)}
+    .film.doc.documentary:has(.familyLine.on) #filmLine>svg {display:none}
+    @media(min-width:901px) and (orientation:landscape) and (min-height:641px) {
+      .film.doc.documentary .sp .familyLine {padding:17vh 0 30vh}
+      .film.doc.documentary .sp .familyLine>div {margin:0;max-width:43vw;line-height:1.14}
+      .film.doc.documentary .sp .familyLine.aldenScene>div {font-size:clamp(17px,min(1.76vw,2.8vh),36px)}
+      .film.doc.documentary .sp .familyLine:not(.aldenScene) span {font-size:clamp(17px,min(2vw,3.12vh),40px)}
+      .film.doc.documentary:has(.familyLine.on) .st {top:3.4vh;width:auto;max-width:72vw}
+      .film.doc.documentary:has(.familyLine.on) #filmLine {top:71%;left:4%;width:92%;text-align:center}
+      .film.doc.documentary:has(.familyLine.on) #filmLine ol {display:flex;align-items:center;justify-content:center;line-height:1.14;font-size:clamp(16px,2.2vmin,31px)}
+      .film.doc.documentary:has(.familyLine.on) #filmLine li+li:before {display:inline-block;content:'›';width:auto;height:auto;margin:0 1vw;border:0;color:var(--ink)}
+      .film.doc.documentary:has(.familyLine.on) #filmLine li.aside:before {content:'↳'}
+      .film.doc.documentary:has(.familyLine.on) #filmLine[data-focus="0"] li+li:before {content:'·'}
+    }
+    @media(max-width:900px),(orientation:portrait) {
+      .canopy {inset:21% 5% 61%}
+      .canopy article {width:44%}
+      .canopy b {font-size:15px}
+      .film.doc.documentary .sp .familyLine {padding:43vh 10px 26vh}
+      .film.doc.documentary .sp .familyLine>div {margin:0}
+      .film.doc.documentary:has(.familyLine.on) #filmLine {top:16%;left:2%;right:2%}
+    }
+    @media(max-height:640px) and (orientation:landscape) {
+      .canopy {inset:32% 69% 39% 2%}
+      .canopy article {width:48%}
+      .canopy b {font-size:12px}
+      .film.doc.documentary .sp .familyLine {padding:3vh 4vw 29vh 31vw}
+      .film.doc.documentary:has(.familyLine.on) #filmLine:not(.mapLine):not([hidden]) {top:67%;left:2%;width:28%}
+    }
+    .film.doc.documentary:has(#filmLine):has(.familyLine.on) .sp:after {background:linear-gradient(0deg,#080e1c,transparent 29%)}
+    @media(orientation:portrait) {
+      .film.doc.documentary:has(.familyLine.on) .st {top:48px;max-height:90px}
+      .film.doc.documentary:has(.familyLine.on) #filmLine {display:block;top:130px}
+      .canopy {top:175px;bottom:60%}
+      .film.doc.documentary .sp .familyLine {padding:44vh 10px 26vh}
+      .film.doc.documentary .sp .familyLine .canopy article {width:46%}
+    }
+    @media(orientation:portrait) and (max-height:760px) {
+      .film.doc.documentary:has(.familyLine.on) .st {top:42px;padding:4px 9px}
+      .film.doc.documentary:has(.familyLine.on) .st h2 {font-size:20px;margin:2px 0}
+      .film.doc.documentary:has(.familyLine.on) .st .kick {font-size:10px}
+      .film.doc.documentary:has(.familyLine.on) #filmLine {top:108px}
+      .canopy {top:150px;bottom:63%}
+      .canopy b {font-size:13px}
+      .film.doc.documentary .sp .familyLine {padding:41vh 10px 31vh}
+      .film.doc.documentary .sp .familyLine.aldenScene div {font-size:clamp(13px,2.1vh,16px)}
+      .film.doc.documentary .sp .familyLine span {font-size:14px}
+      .aldenScene em,.aldenScene p,.aldenScene ul {margin:.3em auto}
+      .aldenScene li {padding:.23em}
+      .film.doc.documentary:has(.familyLine.on) .scap {font-size:15px;line-height:1.21;bottom:112px}
+    }
+    .film.doc.documentary .sp .familyLine figcaption {color:#d5c9b4;opacity:.9}
+    @media(orientation:portrait) and (max-height:760px) {
+      .film.doc.documentary .sp .registerPair section {padding:3px 0;font-size:15px}
+      .film.doc.documentary .sp .registerPair section b {margin:.16em 0}
+      .film.doc.documentary:has(.registerPair.on) .scap {bottom:calc(128px + env(safe-area-inset-bottom))}
+    }
   </style>
 </head>
 <body>
@@ -1043,7 +1115,7 @@
   <script src="pedigree.js?v=5"></script>
   <script src="music.js?v=4"></script>
   <script src="cinema.js?v=64"></script>
-  <script src="branches.js?v=64"></script>
-  <script src="walk.js?v=64"></script>
+  <script src="branches.js?v=65"></script>
+  <script src="walk.js?v=65"></script>
 </body>
 </html>
