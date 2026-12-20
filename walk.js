@@ -164,9 +164,10 @@
           v.n = [0,1,2,3,4,7,8,9,10,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23,24][v.n];
         else if (v.edition === 4)
           v.n = [0,1,5,6,7,9,2,3,16,18,11,22,23][v.n];
-        else if (![5,6,7].includes(v.edition)) return;
+        else if (![5,6,7,8].includes(v.edition)) return;
         if (v.edition < 6) v.n = [0, 14, 15, 16, 3, 4, 5, 6, 9, 10, 11, 22, 7, 8, 18, 19, 20, 24, 25, 26, 27, 28, 29, 32, 33][v.n];
         if (v.edition < 7 && v.n >= 32) v.n++; // The new chapter precedes the return to Gettysburg.
+        if (v.edition < 8 && v.n >= 28) v.n++; // Six digits on the back
       }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
@@ -174,7 +175,7 @@
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:7 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:8 }));
     } catch {}
   }
   function paintControls() {
@@ -351,7 +352,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 46 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 49 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
@@ -373,7 +374,7 @@
     opts().forEach((b, j) => { b.onclick = () => choose(j); b.onmouseenter = () => focus(j); });
   }
   const MUSIC = window.FAMILYMUSIC || { play() {}, menu() {}, stop() {} };   // music.js: classical music under the films
-  function start(md, resume = 0) { clearTimeout(idle); treeBg('off'); on = true; paused = false; mode = md; const source = md === 'short' ? 'both' : md; scenes = familyCut(md, voiced(opened(source, build(source)))); n = Math.min(resume, scenes.length - 1);
+  function start(md, resume = 0) { clearTimeout(idle); treeBg('off'); on = true; paused = false; mode = md; const source = md === 'short' ? 'both' : md; scenes = familyCut(md, voiced(opened(source, build(source)))); n = typeof resume==='string' ? Math.max(0,scenes.findIndex(sc=>sc.branch===resume)) : Math.min(resume, scenes.length - 1);
     let cumulative = 0;
     lengths = scenes.map(estimate);
     offsets = lengths.map(duration => { const t = cumulative; cumulative += duration; return t; });
@@ -585,7 +586,11 @@
     pre.textContent = JSON.stringify(all.filter(s => s.voice).map(s => ({ voice: s.voice, type: s.type, chapter: !!s.chapter, title: plain(s.type === 'title' ? s.title : s.type === 'vis' ? '' : s.name), sub: plain(s.sub || ''), story: plain(s.story || '') })));
     document.body.appendChild(pre);
   }
-  if (q.get('walk') === 'short') NARR.invite(() => start('short'));
+  if (q.get('walk') === 'short') {
+    const portraits=q.get('chapter')==='portraits';
+    NARR.invite(() => start('short',portraits?'portraits':0));
+    if (portraits) $('voiceHint').textContent='Six digits on the back · The Maksimow family';
+  }
   else if (q.has('walk')) start(qs === 'h' || qs === 'c' ? qs : 'both');
   else if (q.get('ped') != null) {   // ?ped=h4358 opens the tree view on that person (the view keeps the address up to date)
     const m = (q.get('ped') || '').match(/^([hc])(\d*)$/); if (m) mside = m[1]; level = 'side'; drawMenu(); treeBg('off'); window.FAMILYPED.open(mside, m && m[2] ? +m[2] : 1); }

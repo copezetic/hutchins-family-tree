@@ -95,7 +95,7 @@ window.buildDocumentary = function (list) {
     salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
     watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','DeWitt “Dee” Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
     luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
-    weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia'],
+    weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia','Burial entry · Exact grave unconfirmed'],
   };
   const cards = {
     welcome:{5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
@@ -144,7 +144,7 @@ window.buildDocumentary = function (list) {
       if (!src && part.id === 'home') return {second,label,diagram:'gettysburgLines'};
       if (!src && part.id === 'priscilla') return {second,label,records:true};
       if (captions[src]) return {second,label,src,cap:captions[src]};
-      if (!src) return {second,label, lineage:cards[part.id]?.[i] || lines[part.id], cap:'', memorial:part.id==='weener'};
+      if (!src) return {second,label, lineage:part.plates?.[i] || cards[part.id]?.[i] || lines[part.id], cap:'', memorial:part.id==='weener'};
       if (Array.isArray(src)) return {second,label,src:src[0],pair:src,cap:'William David Muir · Father, born 1837, and son, born 1862'};
       const item = catalog.get(src);
       return {second,label,src,cap:item ? FAMILYAPP.credited(item).cap : ''};

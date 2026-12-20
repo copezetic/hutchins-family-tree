@@ -161,6 +161,9 @@
       `<div class="pmeta">${a.living ? (yearOf(a) ? `<div><span>born</span>${yearOf(a)[0]}</div>` : '') : ev('born', a.born) + ev('died', a.died) + (a.buried ? `<div><span>buried</span>${esc(a.buried)}</div>` : '') + (k > 1 || side === 'c' ? ev('married', a.married) : '')}</div>` +
       (F.fact(a) ? `<p class="pfact"><span>Worth knowing</span>${F.fact(a)}</p>` : '') +
       (story ? `<p class="pstory">${story}</p>` : '') +
+      (side==='c' && D.weener?.[k] ? D.weener[k].map(([heading,body])=>
+        `<h3>${esc(heading)}</h3><p class="pstory">${esc(body)}</p>`).join('') +
+        '<p class="psibs">Klaus-Dieter Schökel · Weener study, expanded edition, 2023 · pp. 7–34, 53–55, 96–97</p>' : '') +
       aldenRecords.panel(side,k) +
       svc.map(x => `<div class="psvc"><b>${esc(x.war)} · ${esc(x.when)}</b><span>${esc(x.rank)}${x.unit ? ' — ' + esc(x.unit) : ''}</span><p>${x.did}</p></div>`).join('') +
       (fam ? `<h3>Family</h3><div class="pchips">${fam}</div>` : '') +

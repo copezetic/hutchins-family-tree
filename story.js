@@ -874,6 +874,177 @@ window.FAMILY_STORY = [
     "recording": "story6-weener"
   },
   {
+    "id": "portraits",
+    "name": "Six digits on the back",
+    "kick": "The Maksimows · 1944–1956",
+    "relation": "Alexander Maksimow · Christine’s grandfather",
+    "seconds": 181.3,
+    "shots": [
+      [
+        0,
+        "photos/weener/alexander.jpg"
+      ],
+      [
+        5.57,
+        "photos/weener/verso.jpg"
+      ],
+      [
+        13.62,
+        null
+      ],
+      [
+        22.99,
+        "photos/weener/valentin.jpg"
+      ],
+      [
+        28.42,
+        null
+      ],
+      [
+        41.73,
+        "photos/weener/burial.jpg"
+      ],
+      [
+        53.18,
+        null
+      ],
+      [
+        66.87,
+        null
+      ],
+      [
+        88.3,
+        null
+      ],
+      [
+        95.84,
+        null
+      ],
+      [
+        104.19,
+        "photos/weener/nina.jpg"
+      ],
+      [
+        109.41,
+        "photos/weener/robert.jpg"
+      ],
+      [
+        111.97,
+        "photos/weener/wasil.jpg"
+      ],
+      [
+        114.55,
+        "photos/weener/parents.jpg"
+      ],
+      [
+        118.5,
+        "photos/weener/genowefa.jpg"
+      ],
+      [
+        122.7,
+        "photos/weener/stanley.jpg"
+      ],
+      [
+        124.91,
+        null
+      ],
+      [
+        135.44,
+        "photos/weener/sewing.jpg"
+      ],
+      [
+        153.63,
+        null
+      ],
+      [
+        165.68,
+        null
+      ],
+      [
+        173.1,
+        null
+      ]
+    ],
+    "story": "There’s a photograph of Christine’s grandfather Alexander that you can hold in the palm of your hand. Turn it over, and someone has written his last name first. Maksimow. Then Alexander. And underneath, six digits.\nWe can put a face to that little boy because a historian in Weener, Klaus-Dieter Schökel, spent nine years following the paper trail. He sent our family his study. He’d first come across Alexander’s father, Valentin, while looking through the town’s death records.\nOne of the earliest traces he found was in a hospital ledger. In June of nineteen forty-four, Valentin spent ten days in the hospital at Weener. He’s entry number two hundred and fifteen. What brought him there, we don’t know.\nAnd there’s a reason to pause over that grave number we just heard. Row three, grave forty-two. That’s what the town clerk recorded for Valentin’s burial on April twenty-fifth. Seventy-five years later, Schökel went to the cemetery. There, beside the black stone at number forty, he found an older family plot. It belonged to the Suhlmann family. Where Valentin lies today is still an open question.\nFor a long time, we could only guess whether Alexander’s grandmother had been with them. Then, on a list the town drew up in May of nineteen forty-six, there she is. Evdochia, the mother of Zinaida. Three generations of Christine’s family, still at the railway station a year after the war. After that list, we lose sight of her.\nThat summer, Zinaida and the children moved on. By November of the following year, the family had filed an application for the household. And here’s where those six digits come in. Three, six, two, six, five, eight. One number for the whole family.\nIt’s on the back of the photograph of Alexander’s little sister Nina, with a bow in her hair. It’s on his brother Robert’s picture, too. And on his older brother Wasil’s.\nZinaida had started a second family with Wacław Stelmasik. The two youngest children in the photographs are Alexander’s little sister Genowefa and his baby brother Stanley. In nineteen forty-nine, another brother, Jan, was born in Varel. He lived just five months. A sister, Helena, was born in nineteen fifty-one.\nAmong all the papers that recorded where Zinaida could live and where she could go, there’s one that tells us what she could do. In January of nineteen fifty, she passed an examination in sewing. Six years before she reached New Jersey, she already had the certificate for the trade that would support her there.\nAnd finally, in June of nineteen fifty-six, the family appears on an emigration list. Wasil had trained as an auto mechanic. Nina’s name is there, too, though the list can’t tell us which flight she took. Schökel traced the family’s sponsorship to the Tolstoy Foundation, co-founded by a daughter of the novelist Leo Tolstoy.\nThink back to that little photograph of Alexander. He was about ten when it was taken. By the time he left Germany, he was eighteen.",
+    "labels": {
+      "0": "Alexander Maksimow · About age ten",
+      "1": "The back of Alexander’s photograph",
+      "2": "Klaus-Dieter Schökel",
+      "3": "Valentin · Weener death entry 113/1945",
+      "4": "Valentin Maksimow",
+      "5": "Burial recorded for 25 April 1945",
+      "6": "Weener · December 2020",
+      "7": "Weener station · 6 May 1946",
+      "8": "Zinaida and the children",
+      "9": "One household",
+      "10": "Nina · Alexander’s younger sister",
+      "11": "Robert · Alexander’s younger brother",
+      "12": "Wasil · Alexander’s older brother",
+      "13": "Wacław Stelmasik and Zinaida · Alexander’s stepfather and mother",
+      "14": "Genowefa · Alexander’s half-sister",
+      "15": "Stanley · Alexander’s half-brother",
+      "16": "Zinaida and Wacław",
+      "17": "Zinaida · IRO sewing certificate · 24 January 1950",
+      "18": "June 1956 · Emigration list",
+      "19": "The Tolstoy Foundation",
+      "20": "Alexander Maksimow"
+    },
+    "plates": {
+      "2": [
+        "Klaus-Dieter Schökel",
+        "Weener · Nine years of research",
+        "The Maksimow family · 2023"
+      ],
+      "4": [
+        "Valentin Maksimow",
+        "Rheiderland Hospital · Entry 215",
+        "18–27 June 1944"
+      ],
+      "6": [
+        "Weener · December 2020",
+        "Row 3 · Grave 42",
+        "Suhlmann family plot",
+        "Valentin’s grave remains unlocated"
+      ],
+      "7": [
+        "Weener station · 6 May 1946",
+        "Evdochia Brill",
+        "Her daughter Zinaida",
+        "Her grandson Alexander"
+      ],
+      "8": [
+        "Zinaida and the children",
+        "July 1946 · Ostrhauderfehn",
+        "November 1946 · Westrhauderfehn"
+      ],
+      "9": [
+        "One household",
+        "362658",
+        "26 November 1947"
+      ],
+      "16": [
+        "Zinaida and Wacław",
+        "Jan · April–September 1949",
+        "Helena · Born 1951"
+      ],
+      "18": [
+        "June 1956 · Emigration list",
+        "Wasil · Auto mechanic",
+        "Alexander · Robert · Nina"
+      ],
+      "19": [
+        "The Tolstoy Foundation",
+        "Sponsor · Varvara Yakounchikoff",
+        "New York"
+      ],
+      "20": [
+        "Alexander Maksimow",
+        "About ten in the portrait",
+        "Eighteen when he left Germany"
+      ]
+    }
+  },
+  {
     "id": "camps",
     "kick": "Germany · 1945–1956",
     "name": "Eleven years in Germany",
