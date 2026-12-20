@@ -1119,7 +1119,7 @@ window.FAMILY_STORY = [
     "name": "Helga’s green booklet",
     "kick": "Varel · The Hansen family",
     "relation": "Helga Hansen · Christine’s grandmother",
-    "seconds": 170.4,
+    "seconds": 228.9,
     "shots": [
       [
         0,
@@ -1150,39 +1150,67 @@ window.FAMILY_STORY = [
         null
       ],
       [
-        66.08,
+        65.73,
+        null
+      ],
+      [
+        72.57,
+        "photos/hansen/hamburg.jpg"
+      ],
+      [
+        85.5,
+        null
+      ],
+      [
+        94.02,
+        null
+      ],
+      [
+        98.23,
+        null
+      ],
+      [
+        108.43,
+        null
+      ],
+      [
+        117.75,
+        null
+      ],
+      [
+        124.58,
         "photos/hansen/employer.jpg"
       ],
       [
-        75.51,
+        134.01,
         null
       ],
       [
-        88.98,
+        147.48,
         null
       ],
       [
-        104.7,
+        163.2,
         null
       ],
       [
-        117.97,
+        176.47,
         "photos/hansen/parish.jpg"
       ],
       [
-        130.59,
+        189.09,
         null
       ],
       [
-        140.36,
+        198.86,
         null
       ],
       [
-        155.97,
+        214.47,
         null
       ]
     ],
-    "story": "There’s a little green booklet that takes us back to the other half of that wedding in Paterson. Open it to the second page, and there’s the bride, Helga Hansen, looking a little to one side. This is Christine’s grandmother.\nThe purple stamp across the edge of the photograph belongs to the gymnastics club in Varel. The club issued the booklet in May of nineteen fifty-five, when Helga was twenty. But look at the year she joined. Nineteen forty-two.\nHelga was still a little girl then. Her parents were Karl Hansen and Martha Stiefs. In that same year, her father’s name turns up on a very different piece of paper.\nFor years, the family tree gave Hamburg as Karl’s birthplace. His insurance record gives the eighth of November, eighteen ninety-nine, in Rüstringen. That date and place help us recognize him on a handwritten card in the Nazi Party’s membership files.\nThe card records Karl Hansen’s admission to the party on May first, nineteen thirty-three. It names the local branch in Varel. Karl was thirty-three years old. The card tells us when he joined. It doesn’t tell us why.\nNine years later, from July to the middle of November, his insurance record lists an employer in Bremen. The German Labour Front’s central administration for communal camps.\nIn Bremen, the Labour Front administered camps that housed forced labourers. In the insurance records, people who worked for that office include kitchen assistants and a driver. We don’t yet know what Karl did there, or which sites, if any, he visited.\nThere’s one more record in the state archives in Oldenburg. After the war, many Germans were asked about their ties to the Nazi regime. The surviving file for Karl Hansen of Varel gives the same November birthday. It lists his usual occupation as a merchant.\nThe catalog entry also gives the outcome of his review. Category five. In German, Entlastete. Exonerated. The archive lists the result. We’re still looking for the reasons behind it.\nAnother clue to the story of Helga’s mother, Martha, comes from a receipt from the Lutheran parish in Varel. It’s dated July of nineteen seventy-eight. It names a Martha Hansen, and gives a plot with two grave spaces. Section J, number four hundred and twenty-two. We still need the burial register to confirm it’s her. Among the expenses, thirty marks for someone to play the organ.\nThere’s a detail about Varel that brings the two sides of this marriage very close together. While Helga was growing up there, her future husband, Alexander, was living in displaced persons camps in the same part of Germany. His little brother Jan was born in Varel itself.\nWe don’t know whether Helga and Alexander ever passed each other there. What we do know is that in November of nineteen fifty-nine, across the Atlantic in Paterson, they married. Their son Alexander would marry Carol Wintrode. And that brings us back to Christine.",
+    "story": "There’s a little green booklet that takes us back to the other half of that wedding in Paterson. Open it to the second page, and there’s the bride, Helga Hansen, looking a little to one side. This is Christine’s grandmother.\nThe purple stamp across the edge of the photograph belongs to the gymnastics club in Varel. The club issued the booklet in May of nineteen fifty-five, when Helga was twenty. But look at the year she joined. Nineteen forty-two.\nHelga was still a little girl then. Her parents were Karl Hansen and Martha Stiefs. In that same year, her father’s name turns up on a very different piece of paper.\nFor years, the family tree gave Hamburg as Karl’s birthplace. His insurance record gives the eighth of November, eighteen ninety-nine, in Rüstringen. That date and place help us recognize him on a handwritten card in the Nazi Party’s membership files.\nThe card records Karl Hansen’s admission to the party on May first, nineteen thirty-three. It names the local branch in Varel. Karl was thirty-three years old. The card tells us when he joined. It doesn’t tell us why.\nThere’s another clue in the handwriting on that card. Beside the word for seafaring, we can make out what looks like a ship’s name. Hamburg.\nAlexandra remembers that Karl worked on ships. And in New York, on May twenty-ninth, nineteen thirty-six, the Hamburg arrived with a German steward named Karl Hansen on board.\nLook at the first line of the crew list. He was thirty-six, just the age Helga’s father would have been. He’d already spent nine years at sea. Back in Varel, Helga was still a few months shy of her second birthday.\nBy July of nineteen thirty-eight, the steward had eleven years at sea. On the October list, someone drew a line through his name and typed a single word. Discharged.\nThe ages fit, and so does the ship. We think this was Christine’s great-grandfather, though the crew lists leave out his birthplace and exact date of birth.\nTwo dates in Karl’s papers frame those years at sea. The first is on that membership card, in nineteen thirty-three.\nNine years later, from July to the middle of November, his insurance record lists an employer in Bremen. The German Labour Front’s central administration for communal camps.\nIn Bremen, the Labour Front administered camps that housed forced labourers. In the insurance records, people who worked for that office include kitchen assistants and a driver. We don’t yet know what Karl did there, or which sites, if any, he visited.\nThere’s one more record in the state archives in Oldenburg. After the war, many Germans were asked about their ties to the Nazi regime. The surviving file for Karl Hansen of Varel gives the same November birthday. It lists his usual occupation as a merchant.\nThe catalog entry also gives the outcome of his review. Category five. In German, Entlastete. Exonerated. The archive lists the result. We’re still looking for the reasons behind it.\nAnother clue to the story of Helga’s mother, Martha, comes from a receipt from the Lutheran parish in Varel. It’s dated July of nineteen seventy-eight. It names a Martha Hansen, and gives a plot with two grave spaces. Section J, number four hundred and twenty-two. We still need the burial register to confirm it’s her. Among the expenses, thirty marks for someone to play the organ.\nThere’s a detail about Varel that brings the two sides of this marriage very close together. While Helga was growing up there, her future husband, Alexander, was living in displaced persons camps in the same part of Germany. His little brother Jan was born in Varel itself.\nWe don’t know whether Helga and Alexander ever passed each other there. What we do know is that in November of nineteen fifty-nine, across the Atlantic in Paterson, they married. Their son Alexander would marry Carol Wintrode. And that brings us back to Christine.",
     "labels": {
       "0": "Paterson · November 1959",
       "1": "Helga Hansen · Portrait from her gymnastics booklet",
@@ -1191,14 +1219,21 @@ window.FAMILY_STORY = [
       "4": "Karl Hansen · Birthplace recorded as Rüstringen",
       "5": "Varel · NSDAP admission, 1 May 1933",
       "6": "Karl Hansen · Varel",
-      "7": "Bremen · 1 July – 15 November 1942",
-      "8": "Bremen · German Labour Front",
-      "9": "Oldenburg · Postwar review",
-      "10": "Karl Hansen · 1945–1949",
-      "11": "Martha Hansen · Varel parish receipt, 11 July 1978 · Likely match",
-      "12": "Varel · Lutheran parish",
-      "13": "Varel · Northern Germany",
-      "14": "Paterson · November 1959"
+      "14": "Bremen · 1 July – 15 November 1942",
+      "15": "Bremen · German Labour Front",
+      "16": "Oldenburg · Postwar review",
+      "17": "Karl Hansen · 1945–1949",
+      "18": "Martha Hansen · Varel parish receipt, 11 July 1978 · Likely match",
+      "19": "Varel · Lutheran parish",
+      "20": "Varel · Northern Germany",
+      "21": "Paterson · November 1959",
+      "7": "A handwritten clue",
+      "8": "SS Hamburg · Hamburg-America Line",
+      "9": "New York · 29 May 1936",
+      "10": "Varel · May 1936",
+      "11": "SS Hamburg · 1938",
+      "12": "Christine’s great-grandfather",
+      "13": "Karl Hansen"
     },
     "plates": {
       "0": [
@@ -1217,42 +1252,74 @@ window.FAMILY_STORY = [
         "Admitted at age 33",
         "His reasons are unknown"
       ],
-      "8": [
+      "15": [
         "Bremen · German Labour Front",
         "Central administration of communal camps",
         "Karl’s duties are unknown"
       ],
-      "9": [
+      "16": [
         "Oldenburg · Postwar review",
         "Karl Hansen · Varel",
         "Born 8 November 1899",
         "Kaufmann · Merchant"
       ],
-      "10": [
+      "17": [
         "Karl Hansen · 1945–1949",
         "Category V · Entlastete",
         "Exonerated",
         "Oldenburg · File 78472"
       ],
-      "12": [
+      "19": [
         "Varel · Lutheran parish",
         "Section J · Plot 422",
         "Two grave spaces",
         "Family identification pending"
       ],
-      "13": [
+      "20": [
         "Varel · Northern Germany",
         "Helga Hansen’s hometown",
         "Alexander Maksimow’s family",
         "Jan · Alexander’s half-brother"
       ],
-      "14": [
+      "21": [
         "Paterson · November 1959",
         "Helga Hansen & Alexander Maksimow",
         "Their son Alexander & Carol Wintrode",
         "Christine"
+      ],
+      "7": [
+        "A handwritten clue",
+        "Seefahrt · Seafaring",
+        "A ship’s name?"
+      ],
+      "9": [
+        "New York · 29 May 1936",
+        "Crew list · Sheet 9, line 1",
+        "Karl Hansen · Steward",
+        "Age 36 · Nine years at sea"
+      ],
+      "10": [
+        "Varel · May 1936",
+        "Helga Hansen",
+        "Born 18 September 1934"
+      ],
+      "11": [
+        "SS Hamburg · 1938",
+        "July · Eleven years at sea",
+        "October · Marked “discharged”"
+      ],
+      "12": [
+        "Christine’s great-grandfather",
+        "Karl Hansen · Likely match",
+        "Birthplace and birth date missing"
+      ],
+      "13": [
+        "Karl Hansen",
+        "1933 · Varel",
+        "1942 · Bremen"
       ]
-    }
+    },
+    "recording": "doc-hansen-sea"
   },
   {
     "kick": "New York · 1950s",
