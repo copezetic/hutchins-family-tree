@@ -270,7 +270,7 @@ window.FAMILY = {
     { who: ['Johann', 'Wenderoth', 1705], src: 'era/philadelphia-east-prospect-1754.jpg', cap: "An East Prospect of the City of Philadelphia, drawn by George Heap from the Jersey shore under the direction of Nicholas Scull (1754; this printing 1768). Johann Caspar Wenderoth and Anna Margaretha Strep landed at Philadelphia from the ship Pleasant in 1732 and took the oath at the courthouse on 11 October.", era: true, credit: "George Heap & Nicholas Scull · Public domain · National Archives, via Wikimedia Commons" },
     { who: ['Anna', 'Strep', 1711], src: 'era/philadelphia-east-prospect-1754.jpg', cap: "An East Prospect of the City of Philadelphia, drawn by George Heap from the Jersey shore under the direction of Nicholas Scull (1754; this printing 1768). Johann Caspar Wenderoth and Anna Margaretha Strep landed at Philadelphia from the ship Pleasant in 1732 and took the oath at the courthouse on 11 October.", era: true, credit: "George Heap & Nicholas Scull · Public domain · National Archives, via Wikimedia Commons" },
     { who: ['Dominick', 'Fritz', 1807], src: 'era/tiffin-st-joseph-church.jpg', cap: "Saint Joseph Catholic Church, Tiffin, Ohio, photographed in 2017; the present church was built in 1934. Dominick Fritz was buried in St. Joseph’s cemetery at Tiffin in 1868.", era: true, credit: "Nheyob · CC BY-SA 4.0 · Wikimedia Commons" },
-    { who: ['Karl', 'Hansen', 1899], src: 'era/hamburg-amerikakai-1900.jpg', cap: "The port of Hamburg about 1900: the Amerikakai, photographed by Franz Schmidt and Otto Kofahl. Karl Otto Paul Hansen was born in Hamburg in 1899, by the family tree.", era: true, credit: "Franz Schmidt & Otto Kofahl · Public domain · Wikimedia Commons" },
+    { who: ['Karl', 'Hansen', 1899], src: 'era/hamburg-amerikakai-1900.jpg', cap: "The port of Hamburg about 1900: the Amerikakai, photographed by Franz Schmidt and Otto Kofahl. The older tree named Hamburg. Karl’s insurance certificate records Rüstringen.", era: true, credit: "Franz Schmidt & Otto Kofahl · Public domain · Wikimedia Commons" },
     // gravestones and portraits from Find a Grave (photographer credited on each)
     { who: ['Jeanette', 'Watson', 1884], src: 'photos/fag/jeanette-margaret-watson-1884-239150856.jpg', cap: "The Hutchins stone, Independence Cemetery, Saranac, New York, where Jeanette is buried.", credit: "Photo: Barb Destromp · Find a Grave" },
     { who: ['George', 'Bucher', 1862], src: 'photos/fag/george-benjamin-mcclelland-bucher-1862-133942931.jpg', cap: "George Bucher’s death certificate, Watsontown, Pennsylvania, February 1926, giving his parents and the cause of death.", credit: "Photo: Bill Bucher, Jr. · Find a Grave" },
@@ -520,6 +520,12 @@ window.FAMILY = {
     { who: ["Edward", "Wintrode", 1838], src: 'era/gettysburg.jpg', cap: 'Gettysburg in 1863, the year before Edward married Anna Ogden there.', era: true, credit: 'unknown · Public domain · Wikimedia Commons' },
     { who: ["Harry", "Wintrode", 1880], src: 'era/prairie.jpg', cap: 'A restored South Dakota prairie homestead, the kind the Wintrodes and Fritzes farmed around Parker.', era: true, credit: 'Stilfehler · CC BY-SA 4.0 · Wikimedia Commons' },
     { who: ["Maurice", "Wintrode", 1923], src: 'era/hurtgen-forest-1944.jpg', cap: 'U.S. infantrymen leave the muddy road to enter the Hürtgen Forest, Germany, 18 November 1944. Eleven days later Maurice, with the First Division at the forest’s eastern edge, was taken prisoner.', era: true, credit: 'U.S. Army Signal Corps, SC 270664 · Public domain · Wikimedia Commons' },
+    {"who": ["c", 5], "src": "photos/hansen/helga.jpg", "cap": "Helga Hansen · Portrait from her gymnastics booklet.", "credit": "Hansen family collection · Courtesy of Alexandra"},
+    {"who": ["c", 5], "src": "photos/hansen/club.jpg", "cap": "Vareler Turnerbund · Member since 1942.", "credit": "Hansen family collection · Courtesy of Alexandra"},
+    {"who": ["c", 10], "src": "photos/hansen/insurance.jpg", "cap": "Karl Hansen · Birthplace recorded as Rüstringen.", "credit": "Hansen family collection · Courtesy of Alexandra"},
+    {"who": ["c", 10], "src": "photos/hansen/register.jpg", "cap": "Varel · NSDAP admission, 1 May 1933.", "credit": "Membership card excerpt · NARAindex via Alexandra"},
+    {"who": ["c", 10], "src": "photos/hansen/employer.jpg", "cap": "Bremen · 1 July – 15 November 1942.", "credit": "Hansen family collection · Courtesy of Alexandra"},
+    {"who": ["c", 11], "src": "photos/hansen/parish.jpg", "cap": "Martha Hansen · Varel parish receipt, 11 July 1978 · Likely match.", "credit": "Hansen family collection · Courtesy of Alexandra"},
     {"who": ["c", 4], "src": "photos/weener/alexander.jpg", "cap": "Alexander Maksimow · About age ten.", "credit": "Klaus-D. Schökel · Weener, 2023 · p. 17"},
     {"who": ["c", 4], "src": "photos/weener/verso.jpg", "cap": "The back of Alexander’s photograph.", "credit": "Klaus-D. Schökel · Weener, 2023 · p. 17"},
     {"who": ["c", 8], "src": "photos/weener/valentin.jpg", "cap": "Valentin · Weener death entry 113/1945.", "credit": "Klaus-D. Schökel · Weener, 2023 · p. 7"},
@@ -1593,8 +1599,9 @@ window.FAMILY = {
     { who: ['h', 987], story: "Wife of Henry Wade and mother of Martha (Patty) Wade, who married Aaron Ball of Connecticut Farms, New Jersey." },
     { who: ['h', 227], story: "Catherine, mother of Elizabeth Bachman, who married Nicholas Bucher at Schoenersville, Northampton County, Pennsylvania, in 1827. Elizabeth’s memorial names her father as John F. Bachman; nothing more is known of either of them yet." },
     { who: ['Hannah', 'Hatfield', 1759], story: "Born 6 July 1759. She married Benjamin Conkling at Elizabethtown, New Jersey, on 6 August 1777, by the family Bible, while he was riding with the New Jersey militia’s light horse; she had just turned eighteen. They lived at Elizabethtown and Rahway, where he died in 1811. Her daughter Hannah married the Rev. Henry Ball and died young, in 1803. She died at Elizabethtown, leaving five children: on 4 September 1836 by the tree, or on 9 April, in a year that reads 1838, by her daughter Elizabeth Pool’s sworn statement of 1852 (a family history has 9 April 1836)." },
-    { who: ['Karl', 'Hansen', 1899], story: "Karl Otto Paul Hansen, born in 1899, said to be at Hamburg, son of George Henrik Hansen and Christine. He has not yet been found in the Hamburg birth or death indexes, or on any passenger list to New York, so he probably stayed in Germany. He married Martha Stiefs of Varel." },
-    { who: ['Martha', 'Stiefes', 1904], story: "Born at Varel, in Friesland near the Jade, on 17 November 1904, by the family's record. The name is spelled Stiefs in the German records: it is a Varel and Bockhorn family, and Stiefses farmed at Kranenkamp and Altjührden. Her parents are remembered as Paul and Ida. The Maksimow family lived at Varel and Bockhorn in their DP years after 1947. Her 1904 entry in the Varel birth register would name her parents and settle the family." },
+    { who: ['c', 5], role: 'Christine’s paternal grandmother', story: 'Helga Hansen grew up in Varel. Her green Vareler Turnerbund booklet, issued in May 1955, records that she had been a member since 1942. The club stamp overlaps her portrait. In the years after the war, her future husband Alexander Maksimow lived in displaced persons camps in the same region. His half-brother Jan was born in Varel. We do not know whether Helga and Alexander met there. They married in Paterson, New Jersey, in November 1959. Their son Alexander is Christine’s father.' },
+    { who: ['Karl', 'Hansen', 1899], role: 'Helga’s father · Christine’s great-grandfather', story: 'The family remembers Karl Otto Paul Hansen as the son of George Henrik Hansen and Christine. His insurance certificate gives his birthplace as Rüstringen. The earlier family tree said Hamburg, where searches of the birth and death indexes and New York passenger lists yielded no match. The surviving documents name Karl Hansen. The matching birth date, place and ties to Varel strongly support the identification. His marriage to Martha is recorded in the family history.' },
+    { who: ['Martha', 'Stiefes', 1904], role: 'Helga’s mother · Christine’s great-grandmother', story: 'The family records Martha Helene’s birth in Varel on 17 November 1904 and remembers her parents as Paul and Ida. Her surname appears as Stiefes in the family tree and Stiefs in local research. Stiefs families farmed at Kranenkamp and Altjührden near Varel and Bockhorn, towns where the Maksimows later lived as displaced persons. Martha’s birth entry could confirm her parents and the spelling.' },
     { who: ['George', 'Hansen', 0], story: "Named in the family's record as the father of Karl Otto Paul Hansen, born 1899. Not yet found in the records." },
     { who: ['c', 21], story: "Christine, named in the family's record as the mother of Karl Otto Paul Hansen, born 1899. Not yet found in the records." },
     { who: ['Paul', 'Stiefes', 0], story: "Remembered as the father of Martha Stiefs, born at Varel in 1904. No Paul Stiefs of the right age is in the one Varel family tree found online, so he may be a cousin of the Stiefses of Kranenkamp; the Varel register would tell." },
@@ -1659,5 +1666,28 @@ window.FAMILY.weener = {
   ],
   19: [
     ['At the station','The station was also home to the Kern family from Estonia. The town kept separate lists by nationality. The Russian and Ukrainian list includes Edokija and her daughter’s family. Wacław is on the Polish list. Arolsen Archives 70679805 and 70679788.']
+  ]
+};
+
+// Apply the better-sourced place without rewriting the generated GEDCOM export.
+{
+  const karl=window.TREE.spouse.ancestors.find(p=>p.k===10 && p.name==='Karl Otto Paul Hansen');
+  if (karl?.born?.place==='Hamburg, Germany') karl.born.place='Rüstringen, Germany (insurance record)';
+}
+window.FAMILY.hansen = {
+  5: [
+    ['A photograph in a club booklet','The Vareler Turnerbund booklet lists Varel as Helga’s birthplace. She was twenty when it was issued on 1 May 1955. The date of the photograph itself is unknown. Alexandra shared the family documents.']
+  ],
+  10: [
+    ['Rüstringen','The certificate gives 8 November 1899. The name Rüstringen came into use for the city in 1911, when Bant, Heppens and Neuende united. These are the places to check for the original birth record.'],
+    ['Varel · 1933','A Nazi Party membership card under Karl Hansen records admission on 1 May 1933, number 3,058,875, Varel branch, Weser-Ems. Seefahrt and Ausland appear in the transfer entries. His reasons for joining and any voyages remain undocumented.'],
+    ['Bremen · 1942','Insurance card 3 lists the German Labour Front’s central administration of communal camps from 1 July through 15 November. Earnings were 1,432.50 Reichsmarks. Contributions went to Barmer Ersatzkasse Bremen. A second, partly visible entry mentions Barmer Varel and a regional Labour Front office.'],
+    ['What the employer entry tells us','The Labour Front administered camps housing forced labourers in Bremen. Other insurance records name a range of jobs under the same employer. Karl’s duties and any individual camp assignment remain unknown. There is no evidence connecting his work to the Maksimow family.'],
+    ['Oldenburg · 1945–1949','The Lower Saxony State Archives catalog names Karl Hansen of Varel, born 8 November 1899, as a Kaufmann, a merchant or commercial employee. His postwar denazification classification was Category V, Entlastete (exonerated). The catalog does not give the reasons or identify his 1942 position.'],
+    ['Archive reference','NLA OL, Rep 980, Best. 351 Nr. 78472 · Fri3138 · Ve 2917/48 SpE 1489/48. The full case papers have been requested.']
+  ],
+  11: [
+    ['A Varel burial receipt','A Lutheran parish receipt dated 11 July 1978 names Martha Hansen of the local Lutheran home for older people. It records section J, plot 422, with two grave spaces. It gives neither a maiden name nor the name of a second occupant. The date is the receipt date. The burial register may confirm whether she was Helga’s mother.'],
+    ['The cost of the funeral','The 982 marks included 572 for a 22-year extension of burial rights through 1 December 2008, 260 for grave preparation and maintenance, 30 for the organist, 80 for bearers and 40 for the chapel.']
   ]
 };

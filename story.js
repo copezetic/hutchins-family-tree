@@ -1115,6 +1115,146 @@ window.FAMILY_STORY = [
     }
   },
   {
+    "id": "hansen",
+    "name": "Helga’s green booklet",
+    "kick": "Varel · The Hansen family",
+    "relation": "Helga Hansen · Christine’s grandmother",
+    "seconds": 170.4,
+    "shots": [
+      [
+        0,
+        null
+      ],
+      [
+        4.96,
+        "photos/hansen/helga.jpg"
+      ],
+      [
+        19.28,
+        "photos/hansen/club.jpg"
+      ],
+      [
+        28.32,
+        null
+      ],
+      [
+        37.93,
+        "photos/hansen/insurance.jpg"
+      ],
+      [
+        46.92,
+        "photos/hansen/register.jpg"
+      ],
+      [
+        57.49,
+        null
+      ],
+      [
+        66.08,
+        "photos/hansen/employer.jpg"
+      ],
+      [
+        75.51,
+        null
+      ],
+      [
+        88.98,
+        null
+      ],
+      [
+        104.7,
+        null
+      ],
+      [
+        117.97,
+        "photos/hansen/parish.jpg"
+      ],
+      [
+        130.59,
+        null
+      ],
+      [
+        140.36,
+        null
+      ],
+      [
+        155.97,
+        null
+      ]
+    ],
+    "story": "There’s a little green booklet that takes us back to the other half of that wedding in Paterson. Open it to the second page, and there’s the bride, Helga Hansen, looking a little to one side. This is Christine’s grandmother.\nThe purple stamp across the edge of the photograph belongs to the gymnastics club in Varel. The club issued the booklet in May of nineteen fifty-five, when Helga was twenty. But look at the year she joined. Nineteen forty-two.\nHelga was still a little girl then. Her parents were Karl Hansen and Martha Stiefs. In that same year, her father’s name turns up on a very different piece of paper.\nFor years, the family tree gave Hamburg as Karl’s birthplace. His insurance record gives the eighth of November, eighteen ninety-nine, in Rüstringen. That date and place help us recognize him on a handwritten card in the Nazi Party’s membership files.\nThe card records Karl Hansen’s admission to the party on May first, nineteen thirty-three. It names the local branch in Varel. Karl was thirty-three years old. The card tells us when he joined. It doesn’t tell us why.\nNine years later, from July to the middle of November, his insurance record lists an employer in Bremen. The German Labour Front’s central administration for communal camps.\nIn Bremen, the Labour Front administered camps that housed forced labourers. In the insurance records, people who worked for that office include kitchen assistants and a driver. We don’t yet know what Karl did there, or which sites, if any, he visited.\nThere’s one more record in the state archives in Oldenburg. After the war, many Germans were asked about their ties to the Nazi regime. The surviving file for Karl Hansen of Varel gives the same November birthday. It lists his usual occupation as a merchant.\nThe catalog entry also gives the outcome of his review. Category five. In German, Entlastete. Exonerated. The archive lists the result. We’re still looking for the reasons behind it.\nAnother clue to the story of Helga’s mother, Martha, comes from a receipt from the Lutheran parish in Varel. It’s dated July of nineteen seventy-eight. It names a Martha Hansen, and gives a plot with two grave spaces. Section J, number four hundred and twenty-two. We still need the burial register to confirm it’s her. Among the expenses, thirty marks for someone to play the organ.\nThere’s a detail about Varel that brings the two sides of this marriage very close together. While Helga was growing up there, her future husband, Alexander, was living in displaced persons camps in the same part of Germany. His little brother Jan was born in Varel itself.\nWe don’t know whether Helga and Alexander ever passed each other there. What we do know is that in November of nineteen fifty-nine, across the Atlantic in Paterson, they married. Their son Alexander would marry Carol Wintrode. And that brings us back to Christine.",
+    "labels": {
+      "0": "Paterson · November 1959",
+      "1": "Helga Hansen · Portrait from her gymnastics booklet",
+      "2": "Vareler Turnerbund · Member since 1942",
+      "3": "Helga Hansen",
+      "4": "Karl Hansen · Birthplace recorded as Rüstringen",
+      "5": "Varel · NSDAP admission, 1 May 1933",
+      "6": "Karl Hansen · Varel",
+      "7": "Bremen · 1 July – 15 November 1942",
+      "8": "Bremen · German Labour Front",
+      "9": "Oldenburg · Postwar review",
+      "10": "Karl Hansen · 1945–1949",
+      "11": "Martha Hansen · Varel parish receipt, 11 July 1978 · Likely match",
+      "12": "Varel · Lutheran parish",
+      "13": "Varel · Northern Germany",
+      "14": "Paterson · November 1959"
+    },
+    "plates": {
+      "0": [
+        "Paterson · November 1959",
+        "Alexander Maksimow & Helga Hansen",
+        "Christine’s paternal grandparents"
+      ],
+      "3": [
+        "Helga Hansen",
+        "Her father · Karl Hansen",
+        "Her mother · Martha Stiefs"
+      ],
+      "6": [
+        "Karl Hansen · Varel",
+        "Weser-Ems · Membership 3,058,875",
+        "Admitted at age 33",
+        "His reasons are unknown"
+      ],
+      "8": [
+        "Bremen · German Labour Front",
+        "Central administration of communal camps",
+        "Karl’s duties are unknown"
+      ],
+      "9": [
+        "Oldenburg · Postwar review",
+        "Karl Hansen · Varel",
+        "Born 8 November 1899",
+        "Kaufmann · Merchant"
+      ],
+      "10": [
+        "Karl Hansen · 1945–1949",
+        "Category V · Entlastete",
+        "Exonerated",
+        "Oldenburg · File 78472"
+      ],
+      "12": [
+        "Varel · Lutheran parish",
+        "Section J · Plot 422",
+        "Two grave spaces",
+        "Family identification pending"
+      ],
+      "13": [
+        "Varel · Northern Germany",
+        "Helga Hansen’s hometown",
+        "Alexander Maksimow’s family",
+        "Jan · Alexander’s half-brother"
+      ],
+      "14": [
+        "Paterson · November 1959",
+        "Helga Hansen & Alexander Maksimow",
+        "Their son Alexander & Carol Wintrode",
+        "Christine"
+      ]
+    }
+  },
+  {
     "kick": "New York · 1950s",
     "name": "Dee and Barbara",
     "relation": "Allen’s parents · Malone, New York",

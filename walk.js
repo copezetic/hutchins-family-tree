@@ -164,10 +164,11 @@
           v.n = [0,1,2,3,4,7,8,9,10,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23,24][v.n];
         else if (v.edition === 4)
           v.n = [0,1,5,6,7,9,2,3,16,18,11,22,23][v.n];
-        else if (![5,6,7,8].includes(v.edition)) return;
+        else if (![5,6,7,8,9].includes(v.edition)) return;
         if (v.edition < 6) v.n = [0, 14, 15, 16, 3, 4, 5, 6, 9, 10, 11, 22, 7, 8, 18, 19, 20, 24, 25, 26, 27, 28, 29, 32, 33][v.n];
         if (v.edition < 7 && v.n >= 32) v.n++; // The new chapter precedes the return to Gettysburg.
         if (v.edition < 8 && v.n >= 28) v.n++; // Six digits on the back
+        if (v.edition < 9 && v.n >= 31) v.n++; // Helga’s green booklet
       }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
@@ -175,7 +176,7 @@
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:8 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:9 }));
     } catch {}
   }
   function paintControls() {
@@ -352,7 +353,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 49 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 52 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
@@ -587,9 +588,10 @@
     document.body.appendChild(pre);
   }
   if (q.get('walk') === 'short') {
-    const portraits=q.get('chapter')==='portraits';
-    NARR.invite(() => start('short',portraits?'portraits':0));
-    if (portraits) $('voiceHint').textContent='Six digits on the back · The Maksimow family';
+    const links=new Map([['portraits','Six digits on the back · The Maksimow family'],['hansen','Helga’s green booklet · The Hansen family']]);
+    const chapter=q.get('chapter');
+    NARR.invite(() => start('short',links.has(chapter)?chapter:0));
+    if (links.has(chapter)) $('voiceHint').textContent=links.get(chapter);
   }
   else if (q.has('walk')) start(qs === 'h' || qs === 'c' ? qs : 'both');
   else if (q.get('ped') != null) {   // ?ped=h4358 opens the tree view on that person (the view keeps the address up to date)

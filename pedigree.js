@@ -164,6 +164,9 @@
       (side==='c' && D.weener?.[k] ? D.weener[k].map(([heading,body])=>
         `<h3>${esc(heading)}</h3><p class="pstory">${esc(body)}</p>`).join('') +
         '<p class="psibs">Klaus-Dieter Schökel · Weener study, expanded edition, 2023 · pp. 7–34, 53–55, 96–97</p>' : '') +
+      (side==='c' && D.hansen?.[k] ? D.hansen[k].map(([heading,body])=>
+        `<h3>${esc(heading)}</h3><p class="pstory">${esc(body)}</p>`).join('') +
+        (k===10 ? '<a style="color:var(--brass)" href="https://www.arcinsys.niedersachsen.de/arcinsys/showArchivalDescriptionDetails.action?archivalDescriptionId=7002130" target="_blank" rel="noopener">Oldenburg archive · Karl Hansen, file 78472 ↗</a>' : '') : '') +
       aldenRecords.panel(side,k) +
       svc.map(x => `<div class="psvc"><b>${esc(x.war)} · ${esc(x.when)}</b><span>${esc(x.rank)}${x.unit ? ' — ' + esc(x.unit) : ''}</span><p>${x.did}</p></div>`).join('') +
       (fam ? `<h3>Family</h3><div class="pchips">${fam}</div>` : '') +
