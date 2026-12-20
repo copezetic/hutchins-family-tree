@@ -15,7 +15,32 @@
     document.querySelectorAll('button.listen').forEach(b => { const on = cur === b.dataset.k; b.classList.toggle('on', on); b.innerHTML = on ? '■ Stop' : '▶ Listen'; });
     const vb = document.getElementById('vBtn'); if (vb) { vb.classList.toggle('off', off); vb.setAttribute('aria-pressed', String(!off)); }
   };
-  function stop() { tok++; if (cur) { el.pause(); duck(false); } cur = null; hooks = {}; cues = null; mark(); }
+  const prompt = document.getElementById('voiceStart');
+  // Use the same audio element for the tap and the delayed readings on mobile.
+  function prime() {
+    if (cur) return;
+    const bytes = new Uint8Array(844), view = new DataView(bytes.buffer);
+    bytes.set(new TextEncoder().encode('RIFF    WAVEfmt '));
+    view.setUint32(4,836,true); view.setUint32(16,16,true);
+    view.setUint16(20,1,true); view.setUint16(22,1,true);
+    view.setUint32(24,8000,true); view.setUint32(28,8000,true);
+    view.setUint16(32,1,true); view.setUint16(34,8,true);
+    bytes.set([100,97,116,97],36); view.setUint32(40,800,true);
+    bytes.fill(128,44);
+    el.src = 'data:audio/wav;base64,' + btoa(String.fromCharCode(...bytes));
+    el.play()?.catch(() => {});
+  }
+  function invite(begin, retry=false) {
+    const play = document.getElementById('voicePlay'), quiet = document.getElementById('voiceQuiet');
+    document.getElementById('voiceHint').textContent = retry ? 'Your browser paused the reading. Tap to continue from here.' : 'Narration begins after the opening titles.';
+    play.textContent = retry ? '▶ Continue with narration' : '▶ Play with narration';
+    quiet.hidden = !off;
+    play.onclick = () => { prompt.close(); if (off) toggle(); begin(); };
+    quiet.onclick = () => { prompt.close(); begin(); };
+    prompt.oncancel = e => e.preventDefault();
+    prompt.showModal();
+  }
+  function stop() { if (prompt.open) prompt.close(); tok++; if (cur) { el.pause(); duck(false); } cur = null; hooks = {}; cues = null; mark(); }
   // the captions: [[seconds, text], …] beside each clip, fetched when it first plays
   function loadCues(k, mine) {
     if (CUES[k]) { cues = CUES[k]; return; }
@@ -25,11 +50,22 @@
   function play(k, h = {}, force = false) {
     stop(); el.muted = false; const c = CLIPS[k]; if (!c || (off && !force && !h.continueMuted)) return false;
     el.muted = off && !force; const mine = ++tok; cur = k; hooks = h; loadCues(k, mine); el.src = `voice/${c[0]}.m4a?v=${V.v}`;
-    const p = el.play(); const ok = () => { if (mine !== tok) return; duck(true); mark(); if (h.onstart) h.onstart(c[1]); };
-    if (p && p.then) p.then(ok).catch(() => { if (mine === tok) { cur = null; cues = null; mark(); if (h.onfail) h.onfail(); } }); else ok();
+    const ok = () => { if (mine !== tok) return; duck(true); mark(); if (h.onstart) h.onstart(c[1]); };
+    function attempt() {
+      if (mine !== tok) return;
+      const p = el.play();
+      if (!p) return ok();
+      p.then(ok, err => {
+        if (mine !== tok) return;
+        if (err.name === 'NotAllowedError') return invite(attempt, true);
+        if (err.name === 'AbortError' && el.paused) return;
+        cur = null; cues = null; mark(); if (h.onfail) h.onfail();
+      });
+    }
+    attempt();
     return true;
   }
-  el.addEventListener('ended', () => { const h = hooks; duck(false); cur = null; hooks = {}; cues = null; mark(); if (h.onend) h.onend(); });
+  el.addEventListener('ended', () => { if (!cur || !el.ended) return; const h = hooks; duck(false); cur = null; hooks = {}; cues = null; mark(); if (h.onend) h.onend(); });
   function toggle() { off = !off; try { localStorage.setItem('family.voice', off ? 'off' : 'on'); } catch (e) {} el.muted = off; mark(); }
   // Listen buttons on the chapter pages, and the voice button over the films
   addEventListener('click', e => {
@@ -42,7 +78,7 @@
     mark();
   });
   window.FAMILYNARR = {
-    isOff: () => off,
+    prime, invite, isOff: () => off,
     // the caption being spoken now ('' between them, and while the title is read)
     cue() { if (!cur || !cues) return ''; const t = el.currentTime; let s = ''; for (const c of cues) { if (c[0] <= t) s = c[1]; else break; } return s; },
     // seconds into the current reading at which a phrase is spoken (-1 until the captions are in, Infinity when it is not there)

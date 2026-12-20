@@ -378,7 +378,7 @@
     lengths = scenes.map(estimate);
     offsets = lengths.map(duration => { const t = cumulative; cumulative += duration; return t; });
     $('chapters').replaceChildren(...scenes.map((s,i) => new Option((i+1)+' · '+plain(s.name || s.title), i)));
-    $('scrub').max = scenes.length - 1; $('menu').classList.remove('on'); F.setMode('walk'); MUSIC.play(md); show(); }
+    $('scrub').max = scenes.length - 1; $('menu').classList.remove('on'); F.setMode('walk'); NARR.prime(); MUSIC.play(md); show(); }
   function stop() { if (paused) hold(false); on = false; NARR.stop(); if (visStop) { visStop(); visStop = null; } $('story').className = 'film'; }
   // the intro: a collage of family photographs tossed onto the table, with the title over them; then the chronicle,
   // a sepia plate for each moment in the families' history (data.js chronicle); then the menu. A tap (or ▶) moves
@@ -515,6 +515,7 @@
   window.FAMILYMENU = back;   // the tree view's own Menu button
 
   addEventListener('keydown', e => {
+    if ($('voiceStart').open) return;
     if (introOn) { e.preventDefault(); e.stopImmediatePropagation();
       if (e.key === 'ArrowRight') introNext(); else if (e.key === 'ArrowLeft') introPrev(); else endIntro(); return; }
     if ($('menu').classList.contains('on')) {
@@ -584,7 +585,8 @@
     pre.textContent = JSON.stringify(all.filter(s => s.voice).map(s => ({ voice: s.voice, type: s.type, chapter: !!s.chapter, title: plain(s.type === 'title' ? s.title : s.type === 'vis' ? '' : s.name), sub: plain(s.sub || ''), story: plain(s.story || '') })));
     document.body.appendChild(pre);
   }
-  if (q.get('walk') != null) start(q.get('walk') === 'short' ? 'short' : qs === 'h' || qs === 'c' ? qs : 'both');
+  if (q.get('walk') === 'short') NARR.invite(() => start('short'));
+  else if (q.has('walk')) start(qs === 'h' || qs === 'c' ? qs : 'both');
   else if (q.get('ped') != null) {   // ?ped=h4358 opens the tree view on that person (the view keeps the address up to date)
     const m = (q.get('ped') || '').match(/^([hc])(\d*)$/); if (m) mside = m[1]; level = 'side'; drawMenu(); treeBg('off'); window.FAMILYPED.open(mside, m && m[2] ? +m[2] : 1); }
   else if (q.get('tree') != null) { level = 'side'; drawMenu(); choose(SUB.findIndex(x => x[0] === 'tree')); }

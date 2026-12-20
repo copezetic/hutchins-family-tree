@@ -1014,6 +1014,13 @@
       .film.doc.documentary .sp .registerPair section b {margin:.16em 0}
       .film.doc.documentary:has(.registerPair.on) .scap {bottom:calc(128px + env(safe-area-inset-bottom))}
     }
+    #voiceStart {margin:auto;padding:28px 18px;width:min(90vw,410px);text-align:center;background:#101b2d;color:#fff5da;border:1px solid #a58c59;border-radius:16px}
+    #voiceStart::backdrop {background:#060e1c}
+    #voiceStart h2 {font:normal 30px Georgia,serif;margin:0 0 10px}
+    #voiceStart p {font:16px/1.4 Georgia,serif;margin:0 auto 20px;color:#dfd6c3}
+    #voiceStart button {cursor:pointer;border-radius:32px;padding:14px 22px;background:#f4d799;color:#102039;font:600 17px Georgia,serif;border:0}
+    #voiceStart button[hidden] {display:none}
+    #voiceStart button+button {display:block;margin:8px auto 0;background:none;color:#dfd6c3;font-size:15px}
   </style>
 </head>
 <body>
@@ -1079,6 +1086,12 @@
   </div>
   <button class="vnow" id="vBtn" aria-label="Narration on or off" aria-pressed="true" hidden>❝</button>
   <div class="mnow" id="mNow" hidden><button id="mBtn" aria-label="Music on or off" aria-pressed="true">♪</button><span id="mTxt"></span></div>
+  <dialog id="voiceStart" aria-labelledby="voiceTitle" aria-describedby="voiceHint">
+    <h2 id="voiceTitle">Our Family Story</h2>
+    <p id="voiceHint">Narration begins after the opening titles.</p>
+    <button id="voicePlay">▶ Play with narration</button>
+    <button id="voiceQuiet" hidden>Keep narration off</button>
+  </dialog>
   <div class="film" id="story">
     <div class="svis" id="sVis"></div>
     <p class="wm" id="sMark"></p>
@@ -1102,7 +1115,7 @@
   <script src="data.js?v=209"></script>
   <script src="voice.js?v=156431"></script>
   <script src="story.js?v=64"></script>
-  <script src="narrate.js?v=6"></script>
+  <script src="narrate.js?v=7"></script>
   <script src="app.js?v=31"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
@@ -1116,6 +1129,6 @@
   <script src="music.js?v=4"></script>
   <script src="cinema.js?v=64"></script>
   <script src="branches.js?v=65"></script>
-  <script src="walk.js?v=65"></script>
+  <script src="walk.js?v=66"></script>
 </body>
 </html>
