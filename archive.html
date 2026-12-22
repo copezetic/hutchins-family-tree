@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Our Family Archive</title>
+  <link rel="stylesheet" href="archive.css?v=1" />
+  <body>
+    <header>
+      <a href="./?menu" title="Family home">‹ Menu</a><b>Our Family Archive</b>
+      <nav id="sides" aria-label="Family"></nav>
+      <input
+        id="q"
+        type="search"
+        placeholder="Search both families"
+        aria-label="Search names, places and stories"
+      />
+    </header>
+    <nav id="tabs" aria-label="Explore"></nav>
+    <main>
+      <section>
+        <div id="guide" aria-live="polite"></div>
+        <div id="stage">
+          <svg
+            viewBox="-510 -510 1020 1020"
+            aria-label="Ancestor fan chart"
+          ></svg>
+        </div>
+        <div id="list"></div>
+        <footer></footer>
+      </section>
+      <aside id="profile"></aside>
+    </main>
+    <dialog aria-label="Image viewer">
+      <nav>
+        <button id="prev">‹ Previous</button><button id="next">Next ›</button
+        ><button id="zoom">Zoom +</button
+        ><button onclick="this.closest('dialog').close()">Close ×</button>
+      </nav>
+      <figure></figure>
+    </dialog>
+    <script src="tree.js?v=34"></script>
+    <script src="data.js?v=2601203"></script>
+    <script src="voice.js?v=156431"></script>
+    <script src="story.js?v=2601203"></script>
+    <script src="visuals.js?v=2612214"></script>
+    <script src="branches.js?v=2612214"></script>
+    <script src="archive.js?v=1"></script>
+  </body>
+</html>

@@ -356,7 +356,8 @@
   const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 53 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
-    ['c',"<i>◆</i>Christine’s Side",'Full film · tree · people · history']];
+    ['c',"<i>◆</i>Christine’s Side","Full film · tree · people · history"],
+    ['archive','<i>✦</i>Our Family Archive','Explore people, photographs, maps and records']];
   const SUB = [['ped', '<i>☷</i>Explore the Tree', TOUCH ? 'Every ancestor on one screen, the way Ancestry shows it. Search any name; tap anyone for their story.' : 'Every ancestor on one screen, the way Ancestry shows it. Search any name; OK on anyone for their story.'],
     ['walk', '<i>▶</i>Watch the Film', `The film: the timeline, the map, every generation with its photographs. ${TOUCH ? 'Tap to pause or resume.' : 'OK pauses.'}`],
     ['tree', '<i>⌘</i>Meet the Family', TOUCH ? 'One person at a time, big photographs: tap a parent to climb back through the generations.' : 'One person at a time with the remote: ▲ to a parent, ◀ ▶ across, ▼ back down.'],
@@ -369,7 +370,7 @@
     $('mKick').textContent = level === 'top' ? 'The family tree' : 'The Hutchins Family Tree';
     $('mTitle').innerHTML = level === 'top' ? 'The <i>Hutchins</i> Family Tree' : (mside === 'c' ? "Christine's <i>Side</i>" : "DeWitt's <i>Side</i>");
     $('mSub').textContent = level === 'top' ? "DeWitt's family back to Dorset in 1532, and Christine's back to Alsace, Bavaria, Pennsylvania and Russia." : (mside === 'h' ? 'From Dorset to Connecticut · Full film about 1 hr 18 min' : 'From Europe to Connecticut · Full film about 1 hr 10 min');
-    $('mOpts').innerHTML = list.map(([t, b, sp]) => `<button${t === 'short' ? ' class="feature"' : ''}><b>${b}</b><span>${sp}</span></button>`).join('');
+    $('mOpts').innerHTML = list.map(([t, b, sp]) => `<button${t === 'short' ? ' class="feature"' : t === 'archive' ? ' class="slim"' : ''}><b>${b}</b><span>${sp}</span></button>`).join('');
     $('mOpts').classList.toggle('two', level === 'top'); $('mOpts').classList.toggle('four', level !== 'top'); $('menu').classList.toggle('side', level !== 'top');
     $('mKeys').textContent = level === 'top' ? '◀ ▶ choose · OK open' : '◀ ▶ choose · OK start · Back: both sides';
     opts().forEach((b, j) => { b.onclick = () => choose(j); b.onmouseenter = () => focus(j); });
@@ -506,7 +507,7 @@
   let sel = 0; const opts = () => [...document.querySelectorAll('#menu .opts button')];
   function focus(k) { clearTimeout(idle); sel = k; opts().forEach((b, j) => b.classList.toggle('sel', j === k)); opts()[k] && opts()[k].focus({ preventScroll: true }); }
   function choose(k) {
-    if (level === 'top') { const t = TOP[k][0]; if (t === 'both' || t === 'short') return start(t); mside = t; level = 'side'; drawMenu(); focus(0); return; }
+    if (level === 'top') { const t = TOP[k][0]; if (t === 'archive') { location.href = './archive.html'; return; } if (t === 'both' || t === 'short') return start(t); mside = t; level = 'side'; drawMenu(); focus(0); return; }
     const what = SUB[k][0]; if (what === 'walk') return start(mside);
     MUSIC.stop();   // the tree view, the explorer and the pages are for reading
     $('menu').classList.remove('on'); stop(); treeBg('off');
@@ -589,6 +590,7 @@
   }
   if (q.get('walk') === 'short') {
     const links=new Map([['portraits','Six digits on the back · The Maksimow family'],['hansen','Helga’s green booklet · The Hansen family']]);
+    for (const part of window.FAMILY_STORY) if (!links.has(part.id)) links.set(part.id,plain(part.name));
     const chapter=q.get('chapter');
     NARR.invite(() => start('short',links.has(chapter)?chapter:0));
     if (links.has(chapter)) $('voiceHint').textContent=links.get(chapter);

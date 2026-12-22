@@ -399,5 +399,5 @@ window.filmBranch = (() => {
       slot.appendChild(warning);
     }
   }
-  return {tree,show};
+  return {tree,show,cues};
 })();

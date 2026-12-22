@@ -328,5 +328,5 @@
     stop.duration = t;
     return stop;
   }
-  window.FAMILYVIS = { timeline, map, ROUTES, EVENTS };
+  window.FAMILYVIS = { timeline, map, ROUTES, EVENTS, P };
 })();
