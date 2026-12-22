@@ -1022,7 +1022,8 @@
     #voiceStart button[hidden] {display:none}
     #voiceStart button+button {display:block;margin:8px auto 0;background:none;color:#dfd6c3;font-size:15px}
   </style>
-<style>#menu{overflow:auto} #menu .box{margin:auto}</style></head>
+  <link rel="stylesheet" href="reading.css?v=2612221" />
+</head>
 <body>
   <div class="plate"></div>
   <div class="wrap">
@@ -1044,15 +1045,24 @@
   <button class="tomenu" id="toMenu"><span class="tv">‹ Menu</span><span class="ph">☰ Menu</span></button>
   <div class="intro off" id="intro"><div class="itree" id="iTree"></div><div class="icol" id="iCol"></div><div class="ichron" id="iChron"></div><div class="ititle"><p class="kick">The family tree of</p><h1>DeWitt <i>&amp;</i> Christine</h1><p class="sub" id="iSub"></p><p class="go" id="iGo"></p></div><button class="iskip" id="iSkip">Skip intro ›</button></div>
   <div class="menu" id="menu" role="dialog" aria-label="The Family Tree">
+    <div class="mast"><a href="./archive.html">Our Family Archive</a>
+      <div class="psearch msearch"><span aria-hidden="true">⌕</span><input id="mFind" aria-label="Search both families" type="search" placeholder="Search names, years or places" autocomplete="off" autocapitalize="words" enterkeyhint="search" aria-label="Find anyone in the tree"><ul id="mHits" hidden></ul></div>
+    </div>
     <div class="box">
+      <section class="cover">
+      <img id="mPhoto" alt="" />
       <p class="kick" id="mKick">The family tree</p>
       <h1 id="mTitle">The <i>Hutchins</i> Family Tree</h1>
       <p class="sub" id="mSub"></p>
-      <div class="psearch msearch"><span aria-hidden="true">⌕</span><input id="mFind" type="search" placeholder="Find anyone: a name, a year or a place" autocomplete="off" autocapitalize="words" enterkeyhint="search" aria-label="Find anyone in the tree"><ul id="mHits" hidden></ul></div>
+      </section>
+      <div class="choices">
       <button class="mintro" id="resume" hidden></button>
       <div class="opts" id="mOpts"></div>
       <button class="mback" id="mBack">◀ Both sides</button>
       <button class="mintro" id="mIntro">▶ Introduction · 3 min</button>
+      </div>
+    </div>
+    <div class="credits">
       <p class="keys" id="mKeys"></p>
       <p class="mcred">Music: public-domain recordings from Wikimedia Commons, by Musopen, the U.S. Air Force Band and others. ♪ turns it off.</p>
     </div>
@@ -1116,7 +1126,7 @@
   <script src="voice.js?v=156431"></script>
   <script src="story.js?v=2601203"></script>
   <script src="narrate.js?v=7"></script>
-  <script src="app.js?v=31"></script>
+  <script src="app.js?v=2612221"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
@@ -1125,10 +1135,10 @@
   <script src="grow.js?v=10"></script>
   <script src="explore.js?v=11"></script>
   <script src="alden.js?v=1"></script>
-  <script src="pedigree.js?v=2601203"></script>
+  <script src="pedigree.js?v=2612221"></script>
   <script src="music.js?v=4"></script>
   <script src="cinema.js?v=2601201"></script>
   <script src="branches.js?v=2612214"></script>
-  <script src="walk.js?v=2612214"></script>
+  <script src="walk.js?v=2612221"></script>
 </body>
 </html>

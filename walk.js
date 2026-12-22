@@ -357,23 +357,32 @@
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side","Full film · tree · people · history"],
-    ['archive','<i>✦</i>Our Family Archive','Explore people, photographs, maps and records']];
-  const SUB = [['ped', '<i>☷</i>Explore the Tree', TOUCH ? 'Every ancestor on one screen, the way Ancestry shows it. Search any name; tap anyone for their story.' : 'Every ancestor on one screen, the way Ancestry shows it. Search any name; OK on anyone for their story.'],
-    ['walk', '<i>▶</i>Watch the Film', `The film: the timeline, the map, every generation with its photographs. ${TOUCH ? 'Tap to pause or resume.' : 'OK pauses.'}`],
-    ['tree', '<i>⌘</i>Meet the Family', TOUCH ? 'One person at a time, big photographs: tap a parent to climb back through the generations.' : 'One person at a time with the remote: ▲ to a parent, ◀ ▶ across, ▼ back down.'],
-    ['browse', '<i>☰</i>Browse History', 'The lines, the timeline, the map and the records, one page at a time.']];
+    ['archive','<i>✦</i>Our Family Archive','Tree, photographs, records, timeline and maps']];
+  const SUB = [
+    ['ped', '<i>☷</i>Explore the Tree', 'Search for a relative and trace their ancestors.'],
+    ['walk', '<i>▶</i>Watch the Film', 'Follow this branch through the generations.'],
+    ['tree', '<i>⌘</i>Meet the Family', 'Browse portraits and stories one person at a time.'],
+    ['browse', '<i>☰</i>Browse History', 'Explore the timeline, maps and family records.']
+  ];
   function drawMenu() {
     const list = level === 'top' ? TOP : SUB;
     const saved = savedFilm();
     $('resume').hidden = !saved || level !== 'top';
     if (saved) $('resume').textContent = 'Continue Watching · ' + TOP.find(t => t[0] === saved.mode)[1].split('</i>')[1] + ' · ' + (saved.n + 1);
-    $('mKick').textContent = level === 'top' ? 'The family tree' : 'The Hutchins Family Tree';
-    $('mTitle').innerHTML = level === 'top' ? 'The <i>Hutchins</i> Family Tree' : (mside === 'c' ? "Christine's <i>Side</i>" : "DeWitt's <i>Side</i>");
-    $('mSub').textContent = level === 'top' ? "DeWitt's family back to Dorset in 1532, and Christine's back to Alsace, Bavaria, Pennsylvania and Russia." : (mside === 'h' ? 'From Dorset to Connecticut · Full film about 1 hr 18 min' : 'From Europe to Connecticut · Full film about 1 hr 10 min');
+    const top = level === 'top', christine = mside === 'c';
+    const portrait = top ? ['dewitt-christine-wedding.png', 'DeWitt and Christine on their wedding day']
+      : christine ? ['50-maurice-muriel-wintrode-black-hills.jpg', 'Maurice and Muriel Wintrode'] : ['04-barbara-and-dewitt-hutchins.jpg', 'Barbara and DeWitt Hutchins'];
+    $('mPhoto').src = 'photos/' + portrait[0];
+    $('mPhoto').alt = portrait[1];
+    $('mKick').textContent = top ? 'DeWitt & Christine' : portrait[1];
+    $('mTitle').textContent = top ? 'The Hutchins Family Tree' : christine ? 'Christine’s Side' : 'DeWitt’s Side';
+    $('mSub').textContent = top ? 'Follow DeWitt’s family back to Dorset in 1532 and Christine’s to Alsace, Bavaria, Pennsylvania and Russia.'
+      : christine ? 'From Europe to Connecticut · 1 hr 10 min' : 'From Dorset to Connecticut · 1 hr 18 min';
+    $('menu').scrollTop = 0;
     $('mOpts').innerHTML = list.map(([t, b, sp]) => `<button${t === 'short' ? ' class="feature"' : t === 'archive' ? ' class="slim"' : ''}><b>${b}</b><span>${sp}</span></button>`).join('');
     $('mOpts').classList.toggle('two', level === 'top'); $('mOpts').classList.toggle('four', level !== 'top'); $('menu').classList.toggle('side', level !== 'top');
     $('mKeys').textContent = level === 'top' ? '◀ ▶ choose · OK open' : '◀ ▶ choose · OK start · Back: both sides';
-    opts().forEach((b, j) => { b.onclick = () => choose(j); b.onmouseenter = () => focus(j); });
+    opts().forEach((b, j) => { b.onfocus = () => { sel = j; opts().forEach(o => o.classList.toggle("sel",o === b)); }; b.onclick = () => choose(j); b.onmouseenter = () => focus(j); });
   }
   const MUSIC = window.FAMILYMUSIC || { play() {}, menu() {}, stop() {} };   // music.js: classical music under the films
   function start(md, resume = 0) { clearTimeout(idle); treeBg('off'); on = true; paused = false; mode = md; const source = md === 'short' ? 'both' : md; scenes = familyCut(md, voiced(opened(source, build(source)))); n = typeof resume==='string' ? Math.max(0,scenes.findIndex(sc=>sc.branch===resume)) : Math.min(resume, scenes.length - 1);
@@ -501,7 +510,7 @@
   const lob = document.querySelector('.lobby');
   if (lob && window.top === window && !/\/tv(\/|\?|#|$)/.test(document.referrer)) lob.remove();
   let idle = null;   // left on the menu, the TV starts a film by itself
-  function menu(lv) { stop(); window.FAMILYEXPLORE && window.FAMILYEXPLORE.close(); window.FAMILYPED && window.FAMILYPED.close(); F.setMode('menu'); treeBg('bg'); MUSIC.menu();
+  function menu(lv) { stop(); window.FAMILYEXPLORE && window.FAMILYEXPLORE.close(); window.FAMILYPED && window.FAMILYPED.close(); F.setMode('menu'); treeBg('off'); MUSIC.menu();
     if (lv) level = lv; drawMenu(); $('menu').classList.add('on'); focus(0); clearTimeout(idle);
   }
   let sel = 0; const opts = () => [...document.querySelectorAll('#menu .opts button')];
@@ -522,7 +531,7 @@
     if (introOn) { e.preventDefault(); e.stopImmediatePropagation();
       if (e.key === 'ArrowRight') introNext(); else if (e.key === 'ArrowLeft') introPrev(); else endIntro(); return; }
     if ($('menu').classList.contains('on')) {
-      if (['resume','mBack','mIntro'].includes(e.target.id) && ['Enter',' '].includes(e.key)) { e.preventDefault(); e.target.click(); return; }
+      if ((e.target.matches('.mast a, #mBtn') || ['resume','mBack','mIntro'].includes(e.target.id)) && ['Enter',' '].includes(e.key)) { e.preventDefault(); e.target.click(); return; }
       if (e.target === $('mFind')) {   // typing in the menu's search box
         clearTimeout(idle);
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mhit = Math.max(0, Math.min(mhits.length - 1, mhit + (e.key === 'ArrowDown' ? 1 : -1))); drawHits(); }
@@ -539,6 +548,7 @@
       else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); focus((sel + 1) % nOpt); }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(sel); }
       else if ((e.key === 'Escape' || e.key === 'Backspace') && level === 'side') { e.preventDefault(); level = 'top'; drawMenu(); focus(mside === 'c' ? 3 : 2); }
+      if (e.key.startsWith('Arrow')) opts()[sel]?.scrollIntoView({block:'nearest'});
       e.stopImmediatePropagation(); return;
     }
     if (on) {

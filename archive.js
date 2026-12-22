@@ -904,4 +904,12 @@ function printAll() {
   closed.forEach((x) => (x.open = false));
 }
 $("#q").oninput = () => draw();
+const requested = new URLSearchParams(location.search).get("person");
+if (Object.hasOwn(byId, requested)) {
+  const person = byId[requested];
+  side = person.side;
+  a = data[side];
+  k = person.k;
+  root = path(k).slice(-4)[0];
+}
 draw();

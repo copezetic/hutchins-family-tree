@@ -159,6 +159,7 @@
         (ph.length > 1 ? `<div class="pnav"><button data-ph="-1" aria-label="Previous photo">‹</button><span id="pCount">1 / ${ph.length}</span><button data-ph="1" aria-label="Next photo">›</button></div>` : '') + `</figure>` : '') +
       `<p class="kick">${esc(relOf(side, k))}</p>${F.via(side, k) ? `<p class="pvia">${esc(F.via(side, k))}</p>` : ''}<h2>${esc(a.name)}</h2>` + (role ? `<p class="prole">${esc(role)}</p>` : '') +
       `<div class="pmeta">${a.living ? (yearOf(a) ? `<div><span>born</span>${yearOf(a)[0]}</div>` : '') : ev('born', a.born) + ev('died', a.died) + (a.buried ? `<div><span>buried</span>${esc(a.buried)}</div>` : '') + (k > 1 || side === 'c' ? ev('married', a.married) : '')}</div>` +
+      (side === "c" && [22,23].includes(k) ? '<p class="pfact">Unconfirmed relationship</p>' : `<a class="toArchive" href="./archive.html?person=${side}${k}">View archive profile →</a>`) +
       (F.fact(a) ? `<p class="pfact"><span>Worth knowing</span>${F.fact(a)}</p>` : '') +
       (story ? `<p class="pstory">${story}</p>` : '') +
       (side==='c' && D.weener?.[k] ? D.weener[k].map(([heading,body])=>

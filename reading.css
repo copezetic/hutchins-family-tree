@@ -1,0 +1,536 @@
+/* Reading surfaces share the archive palette. Film and introduction use their own stage. */
+#menu,
+#ped,
+#explore,
+body[data-mode="browse"],
+#voiceStart {
+  --paper: #243831;
+  --ink: #fffef9;
+  --ink2: #f2efe6;
+  --dim: #56685f;
+  --brass: #285940;
+  --brass2: #9b815f;
+  --sage: #42674f;
+  --rule: #d6dbd1;
+  --leaf: #234638;
+  --gold: #846442;
+  color: var(--paper);
+  background: #f7f5ee;
+  font-family: Georgia, serif;
+}
+#menu.on {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+#menu .mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 4%;
+  border-bottom: 1px solid var(--rule);
+  background: #fffef9;
+}
+.mast a {
+  font: 27px Georgia;
+  color: var(--paper);
+  text-decoration: none;
+}
+.mast a:hover,
+.toArchive:hover {
+  text-decoration: underline;
+}
+#menu .msearch {
+  margin: 0;
+  flex: 0 1 345px;
+  max-width: none;
+}
+:is(#menu, #ped) .psearch input {
+  background: #fffef9;
+  border: 1px solid #cfd6cb;
+  color: var(--paper);
+  font: 15px system-ui;
+  border-radius: 24px;
+  height: 42px;
+}
+:is(#menu, #ped) .psearch input::placeholder {
+  color: #627168;
+}
+:is(#menu, #ped) .psearch input:focus {
+  box-shadow: 0 0 0 3px #28594022;
+  border-color: var(--brass);
+}
+:is(#menu, #ped) .psearch ul {
+  background: #fffef9;
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 32px #24383124;
+  max-height: 55dvh;
+}
+:is(#menu, #ped) .psearch li:is(.on, :hover) {
+  background: #deebdf;
+}
+#menu .box {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 5%;
+  width: min(91%, 1180px);
+  margin: auto;
+  padding: 32px 0;
+  text-align: left;
+}
+#menu .cover img {
+  width: 100%;
+  height: clamp(230px, 43vh, 465px);
+  object-fit: cover;
+  object-position: 50% 40%;
+  display: block;
+  border-radius: 14px;
+  background: #edeae1;
+}
+#menu.side .cover img {
+  object-fit: contain;
+}
+#menu .kick,
+#ped .kick,
+#explore .kin,
+.wrap .gen {
+  font: 650 11px/1.5 system-ui;
+  letter-spacing: 0.17em;
+  color: var(--gold);
+}
+#menu .kick {
+  margin: 23px 0 8px;
+}
+#menu h1 {
+  font: normal clamp(34px, 3.75vw, 55px)/1.04 Georgia;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+}
+#menu .sub {
+  font: 18px/1.48 Georgia;
+  color: #49594e;
+  margin: 0;
+  max-width: 54ch;
+}
+#menu .opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+#menu button {
+  border-radius: 24px;
+  font: 14px system-ui;
+  color: var(--leaf);
+  background: #fffef9;
+  border: 1px solid var(--rule);
+  transform: none;
+}
+#menu .opts button {
+  position: relative;
+  border-radius: 13px;
+  padding: clamp(13px, 2vh, 23px) 44px clamp(13px, 2vh, 23px) 22px;
+  text-align: left;
+}
+#menu .opts b {
+  font: normal clamp(22px, 2vw, 29px)/1.2 Georgia;
+  letter-spacing: -0.015em;
+}
+#menu .opts i {
+  display: none;
+}
+#menu .opts button::after {
+  content: "›";
+  font: 26px Georgia;
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+}
+#menu .opts button span {
+  display: block;
+  font: 14px/1.43 system-ui;
+  margin-top: 4px;
+}
+#menu button:is(.sel, :hover, :focus-visible),
+#menu #resume {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: #fffef9;
+}
+#menu .opts button:is(.sel, :hover, :focus-visible) span {
+  color: #deebdf;
+}
+#menu button:focus-visible,
+#ped button:focus-visible {
+  outline: 2px solid #927047;
+  outline-offset: 3px;
+}
+#menu :is(.mintro, .mback) {
+  margin: 16px auto 0;
+  padding: 10px 20px;
+}
+#menu #resume {
+  margin: 0 auto 14px;
+}
+#menu .credits {
+  border-top: 1px solid var(--rule);
+  padding: 14px 60px;
+  text-align: center;
+}
+#menu .credits p {
+  margin: 3px;
+  font: 12px/1.45 system-ui;
+  opacity: 1;
+}
+body[data-mode="menu"] #mBtn {
+  color: #234638;
+  background: #fffef9;
+  border: 1px solid #ced6c9;
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  #menu .mast {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 5%;
+  }
+  #menu .msearch {
+    flex: auto;
+    width: 100%;
+  }
+  #menu .msearch input {
+    font-size: 16px;
+  }
+  #menu .box {
+    display: block;
+    padding: 15px 0;
+    width: min(92%, 530px);
+  }
+  #menu .cover img {
+    height: clamp(130px, 39vw, 210px);
+    object-position: 50% 37%;
+  }
+  #menu .kick {
+    margin: 12px 0 4px;
+    font-size: 10px;
+  }
+  #menu h1 {
+    font-size: clamp(26px, 7.3vw, 35px);
+    margin-bottom: 6px;
+  }
+  #menu .sub {
+    font-size: 16px;
+    line-height: 1.32;
+    margin-bottom: 16px;
+  }
+  #menu .opts {
+    gap: 7px;
+  }
+  #menu .opts button {
+    padding: 10px 30px 10px 15px;
+  }
+  #menu .opts b {
+    font-size: 20px;
+  }
+  #menu .opts button span {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  #menu .opts button::after {
+    right: 13px;
+  }
+  #menu .credits {
+    padding: 10px 40px 60px;
+  }
+}
+@media (pointer: coarse) {
+  #menu .keys {
+    display: none;
+  }
+}
+#ped .pbar,
+#ped .ptrail {
+  background: #fffef9;
+  font-family: system-ui;
+}
+#ped .ptrail {
+  border-bottom: 1px solid var(--rule);
+}
+#ped .ptrail button {
+  color: var(--leaf);
+}
+#ped
+  :is(
+    .pbtn,
+    .pseg button,
+    .pzoom button,
+    .pnav button,
+    .pmore,
+    .pback,
+    .px,
+    .pchip
+  ),
+#explore .xc,
+body[data-mode="browse"] :is(.nav button, .chsel),
+body:is([data-mode="browse"], [data-mode="explore"]) #toMenu {
+  background: #fffef9;
+  border: 1px solid var(--rule);
+  color: var(--leaf);
+  opacity: 1;
+  box-shadow: none;
+}
+#ped
+  :is(
+    .pbtn,
+    .pseg button,
+    .pzoom button,
+    .pnav button,
+    .pmore,
+    .pback,
+    .px,
+    .pchip
+  ):hover,
+#ped .pseg button.on,
+#ped .pcta,
+#voiceStart #voicePlay {
+  background: var(--leaf);
+  color: white;
+  border-color: var(--leaf);
+}
+#ped .pchip:hover small {
+  color: #deebdf;
+}
+#ped .pworld path {
+  stroke: #9eae9e;
+}
+#ped .pworld path.dash {
+  stroke: #c5cbbf;
+}
+#ped .pworld path.on {
+  stroke: var(--leaf);
+}
+#ped .pc {
+  background: #fffef9;
+  border-color: #cbd3c6;
+  box-shadow:
+    inset 5px 0 var(--lc),
+    0 3px 8px #203b3010;
+}
+#ped .pc.root {
+  background: #e2ede1;
+}
+#ped .pc.empty {
+  background: transparent;
+  box-shadow: none;
+}
+#ped .pc:is(.sel, :hover) {
+  border-color: var(--leaf);
+  outline: 2px solid var(--leaf);
+}
+#ped :is(.pc, .pchip) i {
+  background-color: #e8eee4;
+  color: #34513e;
+}
+#ped .plegend {
+  background: #fffef9ed;
+  color: var(--dim);
+  font-family: system-ui;
+}
+#ped .ppanel {
+  background: #fffef9;
+  box-shadow: -5px 0 26px #203b301a;
+  border-color: var(--rule);
+}
+#ped .pimg,
+#explore .xph img,
+.wrap .photo .frame {
+  background: #edeae1;
+  border-radius: 10px;
+  box-shadow: none;
+  filter: none;
+}
+#ped
+  .ppanel
+  :is(.pstory, .pvia, .pmeta, .psibs, .pfact, .psvc span, figcaption, h2),
+#explore :is(.via, .st, .sb, .xph p, .xpath),
+body[data-mode="browse"] .wrap :is(.story, .nm, figcaption, .svcgrid a) {
+  color: var(--paper);
+}
+#ped .ppanel :is(.pfact, .psvc) {
+  background: #f5f2e9;
+}
+#ped .toArchive {
+  display: inline-block;
+  margin: 16px 0 4px;
+  color: var(--brass);
+  font: 600 14px system-ui;
+  text-decoration: none;
+}
+#explore .xbg,
+body[data-mode="browse"] .plate {
+  display: none;
+}
+#explore .xmain,
+body[data-mode="browse"] .page {
+  background: #fffef9;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: none;
+}
+#explore .xc:hover {
+  border-color: var(--leaf);
+  background: #e2ede1;
+}
+#explore .xph img,
+.wrap .photo figure.on img {
+  animation: none;
+  transform: none;
+  filter: none;
+}
+#ped h2,
+#explore h2,
+.wrap :is(h1, .who) {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+#explore .xtx {
+  overflow: auto;
+}
+body[data-mode="browse"] .page {
+  padding: 2.2vmin;
+}
+body[data-mode="browse"] .trunk li.on .nm {
+  color: var(--leaf);
+  font-weight: bold;
+}
+body[data-mode="browse"] .hint {
+  color: var(--dim);
+}
+body:is([data-mode="browse"], [data-mode="explore"]) #toMenu {
+  display: block;
+  z-index: 16;
+  font: 14px system-ui;
+  border-radius: 24px;
+  padding: 9px 16px;
+}
+#voiceStart {
+  border-radius: 18px;
+  border: 1px solid var(--rule);
+  text-align: center;
+}
+#voiceStart #voiceQuiet,
+#voiceStart #voiceHint {
+  color: var(--leaf);
+}
+
+#menu.on {
+  padding: 0;
+}
+#menu .box,
+#menu .mast,
+#menu .credits {
+  flex-shrink: 0;
+}
+#menu.side .cover img {
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+#ped .pseg {
+  background: #fffef9;
+  border-color: var(--rule);
+}
+body[data-mode="explore"] #toMenu {
+  color: #234638;
+  border-color: #d6dbd1;
+}
+body[data-mode="browse"] .wrap .legend {
+  color: var(--paper);
+}
+body[data-mode="browse"] .photo .count {
+  background: #fffef9;
+}
+body[data-mode="browse"] .nav {
+  background: #fffef9;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+body[data-mode="browse"] .chsel {
+  appearance: auto;
+}
+body[data-mode="browse"] .wrap :is(.tl, .mp) {
+  --paper: #efe6cf;
+  --brass: #d8c690;
+  --dim: #aebdd2;
+  --ink: #0f1626;
+  background: #152038;
+  border-radius: 10px;
+}
+#explore #xMini svg {
+  filter: brightness(0.57);
+}
+@media (min-width: 901px) and (orientation: landscape) {
+  body[data-mode="browse"] .wrap {
+    bottom: 8vmin;
+  }
+  body[data-mode="browse"] #toMenu {
+    bottom: 1.2vmin;
+  }
+}
+
+#menu .mast {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-right: max(76px, 6vw);
+}
+body[data-mode="menu"]:has(#menu.on) #mNow {
+  top: 14px;
+  bottom: auto;
+  right: 18px;
+}
+body[data-mode="menu"] #mBtn {
+  width: 42px;
+  height: 42px;
+}
+.fanSize {
+  display: none;
+}
+@media (max-width: 760px) {
+  #menu .mast {
+    padding-right: 5%;
+  }
+  #menu .mast a {
+    font-size: clamp(20px, 6.5vw, 26px);
+  }
+  body[data-mode="menu"]:has(#menu.on) #mNow {
+    top: 5px;
+    right: 10px;
+  }
+  body[data-mode="menu"] #mBtn {
+    width: 35px;
+    height: 35px;
+  }
+}
+@media (max-width: 900px), (orientation: portrait) {
+  #page .fan:not(.expanded) {
+    height: auto;
+  }
+  #page .fan:not(.expanded) svg {
+    width: 100% !important;
+  }
+  #page .fanSize {
+    display: block;
+    font: 14px system-ui;
+    background: var(--brass);
+    color: white;
+    border: 0;
+    border-radius: 24px;
+    padding: 9px 16px;
+    margin: 10px auto;
+  }
+}

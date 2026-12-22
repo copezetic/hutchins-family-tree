@@ -295,6 +295,17 @@
         t.innerHTML = `<p class="gen">The Maksimow line</p><h2 class="who">Christine Maksimow — Bean.</h2><p class="story">${D.maksimow}</p>`;
         n = photos(null, 'Photographs of Christine’s family will hang here.'); route([]);
       }
+      if (p.kind === 'fan' || p.kind === 'cfan') {
+        const toggle = document.createElement('button');
+        toggle.className = 'fanSize';
+        toggle.textContent = 'Zoom in';
+        toggle.onclick = () => {
+          const enlarged = $('fan').classList.toggle('expanded');
+          toggle.textContent = enlarged ? 'Fit tree' : 'Zoom in';
+          if (enlarged) centreFan();
+        };
+        $('fan').before(toggle);
+      }
       t.classList.remove('fade');
       dwell = p.kind === 'book' ? Math.max(18000, D.book[p.b].story.length * 50, n * 7000) : p.kind === 'fan' || p.kind === 'cfan' ? 20000 : p.kind === 'branch' || p.kind === 'service' ? 16000 + Math.max(0, n - 1) * 7000 : p.kind === 'soldier' ? 14000 + Math.max(0, n - 1) * 7000 : 11000 + Math.max(0, n - 1) * 7000 + (p.kind === 'person' && (D.stories[p.k] || {}).story && D.stories[p.k].story.length > 160 ? 4000 : 0);
       if (!['fan', 'cfan', 'vis'].includes(p.kind)) dwell = Math.max(dwell, 3000 + t.textContent.length * 55);
