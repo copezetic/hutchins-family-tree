@@ -258,6 +258,10 @@ window.FAMILY_STORY = [
         "era/ch-crowninshield-s-wharf-no-frame-edit.jpg"
       ],
       [
+        62.2,
+        "@dorsetBurial"
+      ],
+      [
         71.97,
         null
       ]
@@ -1374,6 +1378,10 @@ window.FAMILY_STORY = [
       [
         0,
         "photos/44-richard-snyder-portrait.jpg"
+      ],
+      [
+        10.23,
+        "@muirBride"
       ],
       [
         17.5,

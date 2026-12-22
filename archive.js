@@ -205,7 +205,7 @@ const translations = {
   "parish.jpg":
     "Burial fees for the interment of Martha Hansen. One plot with two grave spaces, section J, number 422. Varel, 11 July 1978. This dates the receipt. The identification remains tentative.",
   "burial.jpg":
-    "Extract from the cemetery register of the town of Weener. Valentin Maksimow, 44 years old, buried 25 April 1945. Row 7, grave 42, new cemetery.",
+    "Extract from the cemetery register of the town of Weener. Valentin Maksimow, 44 years old, buried 25 April 1945. Row 3, grave 42, new cemetery. Schökel could not confirm the grave location.",
   "verso.jpg": "Maksimow, Aleksander. Identification number 362 658.",
 };
 const chapterKeys = chapters.map(

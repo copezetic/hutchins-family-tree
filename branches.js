@@ -11,10 +11,10 @@ window.filmBranch = (() => {
       [12.8,4358,4359], [17.4,2], [19.3,3],
       [23.3,7832,"George Soule · Sarah’s Mayflower line"],
       [29.8,7832,"Edward Winslow’s household", "Edward Winslow"], [31.77,7832],
-      [38.65,4358,7832,"John Alden and George Soule · Duxbury",null,[4358,7832,2176]],
+      [38.65,4358,7832,"Alden, Soule and Southworth",[4358,7832,2176]],
       [47.4,4358], [48.58,7832], [49.87,2176,"Constant Southworth · Allen’s family"],
       [55.4,4358,7832,"Alden and Soule · Mayflower passengers"],
-      [61.3,2,3,"Allen and Sarah · The same court entry",null,[4358,7832,2176]],
+      [61.3,2,3,"Allen and Sarah · The same court entry",[2,3,4358,7832,2176]],
       [65.05,7832], [70.3,7832,"John · George’s son","John Soule",["john"]],
       [79.6,7832,"Patience · George’s daughter","Patience Haskell",["patience"]],
       [81,7832,"John · George’s son","John Soule",["john"]],
@@ -33,13 +33,13 @@ window.filmBranch = (() => {
       [167.65,2,3,"DeWitt’s parents · Both Mayflower lines"], [171,2],
       [172,4358,4359], [174.67,8718,"William Mullins · Priscilla’s father"],
       [176.32,3], [177.27,7832], [178.9,7836,"Francis Eaton · Probable ancestor"],
-      [180.78,2,3,"Allen Hutchins and Sarah Snyder",null,[4358,4359,8718,7832,7836]]
+      [180.78,2,3,"Allen Hutchins and Sarah Snyder",[2,3,4358,4359,8718,7832,7836]]
     ],
     welcome: [[0, 0, "George and Margaret Hutchins"], [8.53, 2, "Allen with his brother John and sister Leslie"], [14.91, 2, 3, "Allen & Sarah · DeWitt’s parents"], [18.3, -6, "Maurice and his ten siblings"], [23.96, -3, -2, "Carol & Alexander · Christine’s parents"], [29.15, 1, -1], [55.36, 0]],
     names: [[0, 2, 3], [2.2, -3, -2], [4.55, 0], [13, 2, "King Huc · A story about the Hutchins name"], [42, 2, "The Hutchins name · Hugh and Huchin"], [52, 2048], [55.4, 3], [57.5, 48], [65.65, -3], [68.8, -384], [76.1, -2], [88, 0], [94.95, 16384, 16385]],
     alden: [[0, 17], [5.2, 8], [12.86, 4358, 4359], [17.9, 4358], [39.9, 4358, 4359], [43.4, 4358], [49.47, 4358, 4359], [97.77, 2179], [99.23, 4358, "John Alden Jr. · Elizabeth’s brother", "John Alden Jr."], [100.97, 2179], [104.12, 1089], [106.97, 1088, 1089], [109.04, 4353], [114.93, 4353, "William Bradford · Alice’s second husband", "William Bradford"], [116.34, 2176], [147.47, 4358, "David Alden · Elizabeth’s brother", "David Alden"], [149.48, 2176, "Mary Southworth · William’s sister", "Mary Southworth"], [155.21, 2179, 2178], [158.72, 1089, 1088, "Two Pabodie sisters married two Southworth brothers"], [162.35, 1089, "Mary Pabodie · Rebecca’s sister", "Mary Pabodie"], [163.5, 1088, "Edward Southworth · William’s brother", "Edward Southworth"], [164.9, 1089, 1088, "Rebecca & William · DeWitt’s direct line"], [173.44, 544], [178.73, 17], [180.58, 8], [182.58, 4358], [192.66, 4358, "John Alden Jr. · Son of John and Priscilla", "John Alden Jr."], [202.66, 4358, 4359]],
     priscilla: [[0, 2179, "Henry Wadsworth Longfellow · Also descended from Elizabeth Alden", "Longfellow"], [4, 4358, 4359], [8.7, 2179, "Longfellow · The Courtship of Miles Standish", "Longfellow"], [19, 4358, "Miles Standish · John Alden’s friend in the poem", "Miles Standish"], [22, 4358], [32.75, 4359], [39.2, 4358], [41.6, 4359], [48.2, 4358], [52.2, 4358, "Miles Standish · John’s friend in the poem", "Miles Standish"], [54.66, 4358], [61.9, 4358, "Standish · Reported dead in the poem", "Miles Standish"], [65, 4358, 4359], [71, 4358, "Miles Standish · The friend who returns", "Miles Standish"], [78.9, 4358], [83.5, 4359], [92.0, 2179], [94.4, 2179, 2178], [98, 2179, "Elizabeth’s descendants · Longfellow’s family", "Longfellow"], [101.5, 17], [106.2, 8], [109.6, 17], [111, 16], [115.9, 1024, "Thomas Hutchins · Two records, one question"], [118.5, 2048, "Thomas · Hugh’s son in Dorset, baptized 1693", "Thomas · Dorset"], [129.2, 1024]],
-    salem: [[0, 1024, "Thomas of Salem · Was he Hugh’s son?"], [18.69, 1024, 1025], [29.74, 1024], [49.79, 1024, 1025], [57.7, 1024], [62.52, 2048, "Thomas buried in Dorset · Identity unknown", "Thomas · Identity unknown"], [72.29, 1024], [77.17, 1024, 1025], [79.37, 512, 513], [81.5, 256]],
+    salem: [[0, 1024, "Thomas of Salem · Was he Hugh’s son?"], [18.69, 1024, 1025], [29.74, 1024], [49.79, 1024, 1025], [57.7, 1024], [62.52, null, "Thomas buried in Dorset · Identity unknown"], [72.29, 1024], [77.17, 1024, 1025], [79.37, 512, 513], [81.5, 256]],
     revolution: [[0, 256, 257], [7.35, 128], [19.3, 256, "Asa and Isaac · Brothers of Thomas Hutchins", "Asa & Isaac"], [27.9, 128], [32, 256, 257], [36.9, 128]],
     fields: [[0, 48], [3.97, 3], [6.02, 7], [8.94, 60], [12.22, -3], [14.19, -48], [17.85, -50], [21.24, 0]],
     orchard: [[0, 60], [15, -50, "Francis Ogden · Christine’s 3rd great-grandfather · His two fields lay southeast of the Rose farmhouse"], [33.55, 0]],
@@ -70,9 +70,9 @@ window.filmBranch = (() => {
     clarence: [[0, -12, -13], [3.45, 8, 9], [15.68, 129], [28.3, 129, 128], [30.54, 64], [31.77, 257, "Priscilla Dana · Dana Hutchins’s grandmother"], [34.11, 64, 32], [36.7, 32], [39.33, 16], [56.1, 16, 17], [59.33, 4358, 4359, "John Alden & Priscilla Mullins · Grace’s ancestors"], [62.43, 8], [65.57, 9], [68.52, 36, 37], [72.17, 9, 8], [79.5, 4, "DeWitt Allen Hutchins · Named for his grandfather"]],
     dee: [[0, 4, "DeWitt Allen “Dee” Hutchins · Born 1918"], [11.28, 4, "Dee Hutchins · U.S. Army"], [16.7, 4], [20.45, -6]],
     twins: [[0, -12, -13], [4.45, -6, "Maurice & Maurine · Twins", "Maurice & Maurine"], [11.95, -6], [16, -12], [19.3, -13], [28.85, -6], [43, -7]],
-    hansen: [[0, -4, -5, "Christine’s paternal grandparents"], [4.96, -5], [30.41, -10, -11, "Karl and Martha · Helga’s parents"], [33.43, -10], [65.73, -10, "Karl Hansen · A clue on the card"], [72.57, -10, "Karl Hansen · Likely SS Hamburg steward"], [94.02, -5, "Helga Hansen · Karl’s daughter"], [98.23, -10, "Karl Hansen · Likely match"], [111.0, -10, "Karl · Christine’s great-grandfather"], [117.75, -10], [124.58, -10, "Karl Hansen · Bremen, 1942"], [147.48, -10, "Karl Hansen · Postwar review"], [176.47, -11, "Martha · Helga’s mother"], [198.86, -5, -4, "Helga and Alexander · Varel"], [203.78, -5], [206.69, -4], [211.4, -4, "Jan · Alexander’s half-brother", "Jan"], [214.47, -5, -4, "Helga and Alexander · Christine’s grandparents"], [224.24, -2, -3, "Alexander and Carol · Christine’s parents"], [226.81, -1]],
+    hansen: [[0, -4, -5, "Christine’s paternal grandparents"], [4.96, -5], [30.41, -10, -11, "Karl and Martha · Helga’s parents"], [33.43, -10], [65.73, -10, "Karl Hansen · A clue on the card"], [72.57, -10, "Karl Hansen · Likely SS Hamburg steward"], [94.02, -5, "Helga Hansen · Karl’s daughter"], [98.23, -10, "Karl Hansen · Likely match"], [111.0, -10, "Karl · Christine’s great-grandfather"], [117.75, -10], [124.58, -10, "Karl Hansen · Bremen, 1942"], [147.48, -10, "Karl Hansen · Postwar review"], [176.47, -11, "Martha · Helga’s mother"], [198.86, -5, -4, "Helga and Alexander · Varel"], [203.78, -5], [205.6, -4], [211.4, -4, "Jan · Alexander’s half-brother", "Jan"], [214.47, -5, -4, "Helga and Alexander · Christine’s grandparents"], [224.24, -2, -3, "Alexander and Carol · Christine’s parents"], [226.81, -1]],
     malone: [[0, -3, -2], [4.22, 2, 3], [10.64, -4, -5], [13.73, 4, 5], [16.64, 4], [25.58, 4, "Dee and his business partner Duke Elliott"], [43.08, 4], [47.81, 4, 5], [53.46, 5], [54.62, 10, 11], [57.28, 10], [59.18, 11], [61.46, 4, 5], [74.92, 4, "Duke Elliott · Dee’s business partner", "Duke Elliott"], [81.59, 4], [102.08, 4, 5], [105.83, 2], [110.06, 1]],
-    marions: [[0, 2], [2.4, 3], [5.8, 6], [11.65, 60, 30], [14.2, 30, 31], [17.9, 15, 14], [22, 7], [31.45, 7, 6], [40.65, 3], [43.35, 60], [45.8, 60, 30], [46.76, 15, 7], [47.78, 3]]
+    marions: [[0, 2], [2.4, 3], [5.8, 6], [10.23, 60, 30], [14.2, 30, 31], [17.9, 15, 14], [22, 7], [31.45, 7, 6], [40.65, 3], [43.35, 60], [45.8, 60, 30], [46.76, 15, 7], [47.78, 3]]
   };
   const short = {
     "1": "DeWitt",
@@ -139,13 +139,13 @@ window.filmBranch = (() => {
   }
   const depths = sides.map(people => Math.max(6, ...Array.from(people.keys(), k => Math.floor(Math.log2(k)))));
   const cache = new Map();
-  function tree(key,second) {
-    const token=key+':'+second;
+  function tree(key,second,group) {
+    const token=group?.length ? 'group:'+group.join(',') : key+':'+second;
     if (cache.has(token)) return cache.get(token);
     let base = '', light = '';
     sides.forEach((people,i) => {
       const sign = i ? 1 : -1;
-      const tips = (key===0 ? [2,3,-2,-3] : [key,second]).filter(k=>k && i===+(k<0)).map(Math.abs);
+      const tips = (group?.length ? group : key===0 ? [2,3,-2,-3] : [key,second]).filter(k=>k && i===+(k<0)).map(Math.abs);
       const active = new Set();
       for (const tip of tips) for (let k=tip;k;k>>=1) active.add(k);
       const ink = i ? '#add8de' : '#f2ca80';
@@ -276,26 +276,179 @@ window.filmBranch = (() => {
     canopy.firstChild.classList.toggle('active',active.has(1));
     canopy.lastChild.classList.toggle('active',active.has(-1));
   }
+  // Location changes can fall in the middle of a person's narration.
+  // Keep the original chapter name in the selector and at the chapter opening.
+  const headings = {
+    names: [
+      [55.4,'Lorraine','Schneider to Snyder'],
+      [65.65,'Germany','Wenderoth to Wintrode'],
+      [76.1,'The Maksimow family','A name from Maksim'],
+      [88,'Dorset · 1588','The Hutchins name'],
+    ],
+    dorset:[[52.35,'Allen’s two branches','Clarence’s parents']],
+    priscilla: [
+      [92,'The Alden family','Elizabeth’s descendants'],
+      [101.5,'Grace Southworth & DeWitt Hutchins','Clarence’s parents'],
+      [115.9,'Dorset & Salem · 1693–1720','Two records, one question'],
+    ],
+    salem: [
+      [53.36,'Dudley · Massachusetts','Thomas and Sarah'],
+      [62.52,'Broadwindsor · 1749','Another Thomas?'],
+      [72.29,'New England','Three men named Thomas'],
+    ],
+    border:[[47.4,'New Hampshire · 1775','The third Thomas']],
+    brooklyn:[[77.82,'Brooklyn & Hoboken','The Jackson family']],
+    maurice: [
+      [33.94,'Germany · 1944–1945','Maurice in the infantry'],
+      [58.26,'Back in America','Maurice comes home'],
+      [79.57,'1950 and after','Maurice and Muriel'],
+    ],
+    luga: [
+      [0,'Germany · Winter of 1944–45','Christine’s two grandfathers'],
+      [11.57,'The Maksimow family','Two Alexanders'],
+      [20.97,'Luga · 1937–1943','A classroom in Luga'],
+      [55.98,'Weener · 1943','The railway car'],
+    ],
+    weener:[[41.55,'Germany · Spring 1945','Christine’s two grandfathers']],
+    watson: [
+      [6.47,'Scotland · Clyde Valley'],
+      [23.27,'Scotland to Lower Canada · 1820s'],
+      [51.17,'The Trout River','Jeanette’s parents'],
+      [59.52,'The Canadian border','Jeanette Watson'],
+      [65.32,'New York','Along the Erie Canal'],
+    ],
+    snyder: [
+      [35.15,'Minoa · New York'],
+      [61.87,'Manlius · 1850','The Snyder farm'],
+      [75.01,'Sarah’s family','From Mathias to Richard'],
+    ],
+    muir: [
+      [17.96,'Philadelphia to Hawley · 1852','The elder William'],
+      [28.84,'Hawley · 1861–1863','William and Charlotte'],
+      [40.88,'Hawley & Honesdale','The Gravity Railroad'],
+      [76.39,'Wayne County · Pennsylvania','A familiar landscape'],
+      [91.7,'Gettysburg · Spring 1864','The year after the battle'],
+    ],
+    anna: [
+      [16.56,'Pennsylvania · 1863–1864','Edward’s cavalry service'],
+      [32.28,'Gettysburg · May 1864','Anna and Edward'],
+      [37.63,'Pennsylvania to West Virginia','Edward’s second enlistment'],
+      [46.25,'Christine’s family','Anna and Edward'],
+    ],
+    clarence: [
+      [8.92,'Northern New York','A name passed down'],
+      [36.7,'New York · 1847','The first DeWitt'],
+      [44.25,'Fort Covington · New York','The first DeWitt'],
+      [56.1,'The Hutchins and Southworth families','DeWitt and Grace'],
+      [62.43,'The Canadian border','Clarence and Jeanette'],
+      [72.17,'November 1913','Clarence and Jeanette'],
+    ],
+    dee: [
+      [11.28,'U.S. Army · World War II'],
+      [16.75,'New York to South Dakota','Dee and Maurice'],
+    ],
+    twins: [
+      [15.96,'South Dakota · 1933','Elizabeth and the children'],
+      [40.67,'Parker to Brooklyn','Maurice and Muriel'],
+    ],
+    ice:[[49.4,'The Canadian border','Jeanette Watson’s family']],
+    portraits: [
+      [28.42,'Weener · June 1944','Valentin’s hospital stay'],
+      [41.73,'Weener · April 1945','The burial register'],
+      [66.87,'Weener · May 1946','Three generations'],
+      [88.3,'Germany · 1946–1947','One family number'],
+      [114.55,'Germany · 1940s and 1950s','Zinaida’s growing family'],
+      [135.44,'Germany · January 1950','A certificate in sewing'],
+      [153.63,'Germany · June 1956','The emigration list'],
+    ],
+    camps: [
+      [44.3,'Varel & Bockhorn','Where two families lived'],
+      [63.32,'Germany · 1948–1956','A way to America'],
+    ],
+    flight: [
+      [28.3,'New Jersey · 1956','Paterson and Little Falls'],
+      [54.95,'Paterson · November 1959','Alexander and Helga'],
+      [59.2,'The Maksimows and Wintrodes','Christine’s family'],
+    ],
+    hansen: [
+      [30.41,'Varel · The Hansen family','Helga’s parents'],
+      [37.93,'Rüstringen · 1899','Karl’s birthplace'],
+      [46.92,'Varel · May 1933','The membership card'],
+      [72.57,'New York · May 1936','The SS Hamburg'],
+      [94.02,'Varel · 1936','Helga at home'],
+      [98.23,'At sea · 1938','The crew lists'],
+      [117.75,'Germany · 1933–1942','Karl’s records'],
+      [124.58,'Bremen · 1942','The insurance record'],
+      [147.48,'Oldenburg State Archives','The postwar review'],
+      [176.47,'Varel · July 1978','A receipt in Martha’s name'],
+      [198.86,'Varel · After the war','Helga and Alexander'],
+      [218.1,'Paterson · November 1959','The wedding'],
+      [224.24,'The next generation','Christine’s family'],
+    ],
+    malone: [
+      [0,'Christine and DeWitt','Our parents’ families'],
+      [13.73,'Northern New York · 1950s','Dee and Barbara'],
+      [22.4,'Malone · Around 1952','Elliott and Hutchins'],
+      [47.81,'New Kensington · December 1953','Dee and Barbara'],
+      [53.46,'New York and Pennsylvania','Barbara’s parents'],
+      [61.46,'Malone · New York','The dealership grows'],
+      [98.52,'Washington','The Hutchins family'],
+      [105.83,'Father and son','A name passed down'],
+    ],
+    marions: [
+      [10.23,'Pennsylvania','The two Williams'],
+      [17.91,'The Bucher family · 1918','Marion Muir and Harold Bucher'],
+      [22,'The next generation','Marion Sarah Bucher'],
+      [31.45,'Washington · December 1954','Marion and Richard'],
+      [40.65,'Sarah’s family','Two Williams, two Marions'],
+    ],
+    crossing: [
+      [0,'Pennsylvania · Sarah’s family','The two William Muirs'],
+      [9.6,'The Mayflower · 1620','One ship, both sides'],
+      [38.65,'Plymouth Colony · 1645','The Duxbury trustees'],
+      [65.05,'Duxbury · 1677','George Soule’s will'],
+      [88.91,'The Mayflower · 1620','Francis Eaton’s family'],
+      [97.7,'Plymouth Colony','Four acres for a calf'],
+      [119.78,'Plymouth Colony','Samuel and Benjamin'],
+      [142.8,'Dartmouth · Massachusetts','The two Hannahs'],
+      [160.52,'Massachusetts to Pennsylvania','Back to Charlotte'],
+      [167.65,'The Mayflower · 1620','One ship, both sides'],
+    ],
+    home: [
+      [0,'Allen and Sarah','DeWitt’s parents'],
+      [20.6,'Sarah and Carol','Back to Gettysburg'],
+      [27.73,'Gettysburg · July 2, 1863','The soldier and the farmer'],
+      [51.45,'Five generations later','DeWitt and Christine'],
+    ],
+  };
   function show(id,seconds,frame) {
     const slot=document.getElementById('filmLine');
     const track=cues[id];
     if (!track?.length) {slot.hidden=true;return;}
     const index=track.findLastIndex(c=>c[0]<=seconds);
-    const stamp=id+':'+index;
+    const heading=headings[id]?.findLast(h=>h[0]<=seconds);
+    const stamp=id+':'+index+(heading?':'+heading[0]:'');
     const same=slot.dataset.stamp===stamp && !slot.hidden;
     const figure=frame || document.querySelector('#sPhoto figure.on');
     if (same && (!figure?.classList.contains('familyLine') || canopy.parentElement===figure)) return;
     const [,k,other,detail]=track[Math.max(0,index)];
+    // Do not attach a person from an unidentified record to either tree.
+    const unidentified=k===null;
     const next=typeof other==='number'?other:null;
     const note=typeof other==='string'?other:'';
     const pair=next!==null;
+    // Some Mayflower scenes show more than two relatives in the same record.
+    const route=id==='crossing' ? track[index][4] : null;
+    const extra=route?.filter(n=>typeof n==='number');
     if (figure?.classList.contains('familyLine')) {
-      const route=id==='crossing' && track[index][4];
-      const extra=route && route.filter(n=>typeof n==='number');
-      backdrop(figure,extra?.length ? extra : !k ? [2,3,-2,-3] : pair ? [k,next] : [k]);
+      backdrop(figure,unidentified ? [] : extra?.length ? extra : !k ? [2,3,-2,-3] : pair ? [k,next] : [k]);
     }
     if (same) return;
     const map=id.startsWith('map');
+    if (heading) {
+      document.querySelector('#sText .kick').textContent=heading[1];
+      if (heading[2]) document.querySelector('#sText h2').textContent=heading[2];
+    }
     const both=k===1 && next===-1;
     const grandfathers=(k===-4 && next===-6)||(k===-6 && next===-4);
     // Keep the two Alexanders distinct in the chain, but use their surname with a spouse.
@@ -307,10 +460,10 @@ window.filmBranch = (() => {
       grandfathers ? 'Christine’s two grandfathers' : pair ? pairLabel :
       Math.abs(k)===1 ? name(k) :
       (k===-2||k===-4?'Alexander Maksimow':name(k))+' · '+relation(k));
-    if (id==='crossing') {
-      const route=track[index][4] || [k,next];
+    if (id==='crossing'||id==='marions') {
+      const speakers=route || [k,next];
       document.querySelectorAll('#sPhoto [data-route]').forEach(el=>{
-        el.classList.toggle('speaking',route.some(n=>String(n)===el.dataset.route));
+        el.classList.toggle('speaking',speakers.some(n=>String(n)===el.dataset.route));
       });
     }
     if (id==='alden') {
@@ -330,8 +483,6 @@ window.filmBranch = (() => {
       });
     }
     if (id==='luga') {
-      const place=document.querySelector('#sText .kick');
-      if (place) place.textContent=seconds<11?'Germany · Winter of 1944–45':seconds<55.9?'Luga · 1937–1943':'Weener · 1943';
       document.querySelectorAll('#sPhoto [data-grandfather]').forEach(row=>row.classList.toggle('speaking',+row.dataset.grandfather===k));
     }
     if (id==='priscilla') {
@@ -347,7 +498,7 @@ window.filmBranch = (() => {
     slot.className=(k<0?'christine ':'')+(map?'mapLine':'');
     const label=document.querySelector('#sText .ln');
     if (label) label.textContent=title;
-    slot.innerHTML=k===0 && id!=="welcome" && id!=="names"?tree(60,-50):tree(k,next);
+    slot.innerHTML=k===0 && id!=="welcome" && id!=="names"?tree(60,-50):tree(k,next,extra);
     const chain=document.createElement('ol');
     const path=line(k), alt=pair?line(next):[];
     let labels=path.map(name);
@@ -364,6 +515,7 @@ window.filmBranch = (() => {
         labels.push(pairLabel);
       }
     }
+    if (extra?.length>2 && k===4358) labels=['DeWitt','…',title];
     if (grandfathers) labels=['Christine',pairLabel];
     if (k===1 && next===-1) labels=['DeWitt & Christine'];
     if (id==='welcome' && index===0) labels=['DeWitt','Hutchins family album'];
@@ -379,10 +531,13 @@ window.filmBranch = (() => {
       labels.push(sideName);
     }
     if (map) labels=[title];
+    if (unidentified) labels=['Identity unconfirmed'];
     labels.forEach((text,j)=>{
       const li=document.createElement('li');
       li.textContent=text;
-      if (j>1 && j<labels.length-1) li.className='extra';
+      // Compact screens keep the connecting relative immediately before the fork.
+      const omit=sideName ? j>0 && j<labels.length-2 : j>1 && j<labels.length-1;
+      if (omit) li.className='extra';
       if (sideName && j===labels.length-1) li.classList.add('aside');
       if (pair && (text===name(k) || text===name(next))) li.classList.add('selected');
       chain.appendChild(li);

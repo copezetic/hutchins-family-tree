@@ -102,7 +102,7 @@ window.buildDocumentary = function (list) {
     names:{0:['Hutchins   ·   Snyder','Wintrode   ·   Maksimow'],4:['Schneider','Tailor','Snyder'],5:['Wenderoth','Winteroth','Winterode','Wintrode'],6:['Maksim','Maksimov   ·   Maksimow']},
     pleasant:{0:['Hutchins · Massachusetts','Wenderoth · Bammental to Pennsylvania','Carol Wintrode · Christine’s mother']},
     snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine','The Laubachers of Lorraine'],3:['Anton Laubacher & Margaret Greiner','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder']},
-    clarence:{2:lines.ice,4:lines.watson}, marions:{4:lines.muir}
+    clarence:{2:lines.ice,4:lines.watson}, marions:{5:lines.muir}
   };
   // Source photographs and licensing links in era/film-photo-credits.txt.
   const captions = {
@@ -155,10 +155,21 @@ window.buildDocumentary = function (list) {
   return scenes;
 };
 
-window.documentaryFigure = function (p, i) {
-  const cls = i ? '' : 'on';
+window.documentaryFigure = function (p, i, photos) {
+  // Leave enough time to recognize each face when siblings are named in sequence.
+  const brief = photos?.[i+1]?.second - p.second < 5;
+  const cls = i ? (brief ? 'brief' : '') : 'on';
   if (p.diagram) {
     const cards = {
+      dorsetBurial: `<small>Broadwindsor · Dorset</small>
+        <strong>A burial in 1749</strong>
+        <p>The register names Thomas Hutchins but gives no age.</p>
+        <em>Was he the boy baptized here in 1693?</em>`,
+      muirBride: `<small>Marion Bucher’s family</small>
+        <p><b data-route="60">William Muir · The soldier</b></p>
+        <em>His son and daughter-in-law</em>
+        <p><b data-route="30">William Muir</b> &amp; <b data-route="31">Anna Yeager</b></p>
+        <em>Their daughter</em><strong>Marion Muir</strong>`,
       twoWilliams: `<small>Sarah’s family · Pennsylvania</small><strong>The two Williams</strong>
         <p><b data-route="60">William Muir · The soldier</b></p>
         <p><b data-route="61">Charlotte Stephens · His wife</b></p>

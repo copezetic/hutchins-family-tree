@@ -698,6 +698,11 @@
     .film.doc.documentary .st {max-width:42vw;padding:1.25vmin 1.7vmin;border-left:2px solid var(--brass);background:linear-gradient(95deg,#090e1bd9,#0c111dab);border-radius:0 5px 5px 0}
     .film.doc.documentary .st .ln {font-size:clamp(14px,2vmin,26px);color:#f3dba6}
     .film.doc.documentary .sp figure {transition:opacity 1.4s ease}
+    /* Keep both halves of the dissolve in sync as the tree moves to the next card. */
+    .film.doc.documentary .sp figure.brief.on,
+    .film.doc.documentary .sp figure:has(+ figure.brief.on),
+    .film.doc.documentary .sp .familyLine + .familyLine.on,
+    .film.doc.documentary .sp .familyLine:has(+ .familyLine.on) {transition-duration:.45s}
     .film.doc.documentary .sp figure img {animation-duration:22s;animation-fill-mode:forwards}
     .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {display:grid;place-items:center;padding:16vmin 5vmin max(25vmin,170px)}
     .film.doc.documentary .sp .familyLine:before,.film.doc.documentary .sp .pairShot:before {background:radial-gradient(ellipse at center,#303b50,#0a111e);filter:none}
@@ -774,6 +779,8 @@
       #filmLine li+li {padding-left:16px;position:relative}
       #filmLine li+li:before {content:'›';position:absolute;left:5px;color:var(--ink)}
       #filmLine .extra {display:none}
+      #filmLine .extra+li:not(.extra):before {content:'…'}
+      #filmLine .extra+li:not(.extra) {padding-left:24px}
       #filmLine small {font-size:11px}
       .film.doc.documentary:has(#filmLine:not([hidden])) .sp figure img {padding-top:205px}
       .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {padding-top:205px}
@@ -792,8 +799,6 @@
     #filmLine[data-focus="0"] li:last-child {color:#b3dfe5}
     @media(max-width:900px),(orientation:portrait) {
       .film.openingPlate .scap {left:6%;right:16%;bottom:calc(120px + 6vh)}
-      #filmLine .extra+li:last-child:before {content:'…'}
-      #filmLine .extra+li:last-child {padding-left:24px}
       #filmLine[data-focus="0"] li {max-width:48%}
       #filmLine[data-focus="0"] li+li {margin-left:6px;border-left:1px solid #fff4}
     }
@@ -879,6 +884,9 @@
       #filmLine:not(.mapLine) ol {display:block;font-size:12px;line-height:1.15}
       #filmLine:not(.mapLine) ol li {max-width:none;padding:0}
       #filmLine li:not(:first-child,:last-child),#filmLine li+li:before {display:none}
+      #filmLine ol:has(.aside) li:first-child {display:none}
+      #filmLine ol:has(.aside) li:nth-last-child(2) {display:block}
+      #filmLine ol li.aside:before {content:'↳';display:inline;position:static;margin-right:4px}
       #filmLine.mapLine {top:31vh;bottom:auto}
       .film.doc.documentary:has(#filmLine:not([hidden])) .st {top:4vh;left:2vw;max-width:29vw;padding:4px}
       .film.doc.documentary .st h2 {font-size:16px}
@@ -898,9 +906,6 @@
       #filmLine:not(.mapLine):not([hidden]) {top:40vh}
     }
     #filmLine li.selected {color:var(--ink);font-weight:600}
-    @media (max-width:900px),(orientation:portrait) {
-      #filmLine .extra+li.aside:last-child:before {content:'↳'}
-    }
 
     .aldenNotes {margin:18px 0;padding-right:35px;font-size:16px;line-height:1.45}
     .aldenNotes details {border-bottom:1px solid #d5c09040;padding:9px 0}
@@ -1124,7 +1129,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=2601203"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=2601203"></script>
+  <script src="story.js?v=2612225"></script>
   <script src="narrate.js?v=7"></script>
   <script src="app.js?v=2612221"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -1137,8 +1142,8 @@
   <script src="alden.js?v=1"></script>
   <script src="pedigree.js?v=2612221"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=2601201"></script>
-  <script src="branches.js?v=2612214"></script>
+  <script src="cinema.js?v=2612225"></script>
+  <script src="branches.js?v=2612225"></script>
   <script src="walk.js?v=2612221"></script>
 </body>
 </html>
