@@ -57,7 +57,7 @@ window.filmBranch = (() => {
     camps: [[0, -4], [21.89, -9], [24.3, -9, "Zinaida and her second husband Wacław Stelmasik", "Zinaida & Wacław"], [30.42, -9, -4], [49.34, -5], [54.08, -11], [59.91, -5, -4], [63.32, -4]],
     flight: [[0, -9], [6.3, -4, "Alexander and his brothers · Wasilij and Robert"], [11.25, -4, "Nina · Alexander’s sister", "Nina"], [18, -4], [24.35, -4, "Alexander · Five when deported, eighteen on arrival"], [28.3, -4], [38.55, -9], [49.7, -4], [54.95, -4, -5], [59.2, -2], [61.5, -2, -3], [64.6, -6, -7], [66.65, -2, -3], [69.15, -4, -6]],
     home: [[0, 2, 3], [4.67, 3], [20.6, 3, -3], [27.73, 60], [31.72, -50], [36.0, 60], [42.14, -50], [45.84, 0], [51.45, 1, -1]],
-    wedding: [[0,1,-1]],
+    wedding: [],
     dorset: [[0, 2], [18.59, 16384, 16385], [39.29, 8192, 4096], [43.0, 2048], [48.43, 2048, "Thomas · Hugh’s son in Dorset", "Thomas · Dorset"], [52.35, 16, 17, "Clarence’s parents · Two branches of Allen’s family"]],
     pleasant: [[0, 1024, 1025], [3.9, -384, -385], [7, -3], [16.3, -50], [20.75, -3], [28, -384], [64.4, -384, -385], [84.4, -192]],
     border: [[0, -192], [24.75, -96], [37.25, -192], [47.4, 256]],
@@ -137,81 +137,51 @@ window.filmBranch = (() => {
   function name(k) {
     return short[k] || person(k)?.name || '';
   }
-  // Use the archive's numbered pedigree. Keep a stable three-generation
-  // window on each branch, pivoting only for more distant generations.
+  const depths = sides.map(people => Math.max(6, ...Array.from(people.keys(), k => Math.floor(Math.log2(k)))));
   const cache = new Map();
-  const colors = ['#cedfce','#cbdcd9','#f1d6b3','#e9c4b1'];
-  const escapeText = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  function fan(root, tips) {
-    const active = new Set(tips.flatMap(line));
-    const point = (radius,angle) => [radius*Math.cos(angle),radius*Math.sin(angle)].join(' ');
-    const sign = Math.sign(root);
-    let svg = '<svg viewBox="-160 -160 320 320" aria-hidden="true" data-root="'+root+'">';
-    for (let depth=0;depth<3;depth++) {
-      const count=2**depth, r=45+(depth-1)*56, R=r+56;
-      for(let j=0;j<count;j++){
-        const key=root*count+sign*j;
-        // The Varel parents are leads, not an established generation.
-        const known=person(key)&&key!==-22&&key!==-23;
-        const t=j*2*Math.PI/count-Math.PI/2,u=t+2*Math.PI/count,m=(t+u)/2;
-        const selected=tips.includes(key);
-        const ink=selected?'#234638':!known?'#eae8df':!depth?'#fffdf7':colors[Math.floor(j*4/count)];
-        const shape=depth?'M'+point(r,t)+'L'+point(R,t)+'A'+R+' '+R+' 0 0 1 '+point(R,u)+'L'+point(r,u)+'A'+r+' '+r+' 0 0 0 '+point(r,t)+'Z':'M-45 0a45 45 0 1 0 90 0a45 45 0 1 0 -90 0';
-        svg+='<g data-key="'+key+'" class="'+(selected?'focus':active.has(key)?'ancestor':'')+'"><path d="'+shape+'" fill="'+ink+'" stroke="#fffdf7" stroke-width="3"/>';
-        if([2048,3918].includes(key) && depth) {
-          svg+='<path d="M'+point(r+1,t)+' A'+(r+1)+' '+(r+1)+' 0 0 1 '+point(r+1,u)+'" fill="none" stroke="#a16c3e" stroke-dasharray="6 5" stroke-width="4"/>';
-        }
-        if(known){
-          const angle=m*180/Math.PI;
-          const pos=depth?'rotate('+angle+') translate('+(r+28)+' 0) rotate('+(angle>=0&&angle<180?-90:90)+')':'';
-          const shortName=name(key).split(' · ')[0].replace(/^(Dr|Rev|Capt)\. /,'');
-          const words=shortName.split(' ');
-          const lines=words.length>1?[words[0],words.at(-1)]:words;
-          // Distinguish names repeated within a single chart.
-          const qualifier={60:'1837',30:'1862',3916:'son',7832:'father',1024:'Salem',512:'second',256:'third',4096:'son',8192:'father','-2':'father','-4':'grandfather'}[key];
-          if(qualifier)lines.splice(1,1,qualifier);
-          const limit=depth?112:78;
-          svg+='<g transform="'+pos+'" text-anchor="middle" fill="'+(selected?'#fffef9':'#203b30')+'">';
-          lines.forEach((word,i)=>{
-            const size=Math.min(depth?21:18,limit/(word.length*.57));
-            svg+='<text y="'+(size*.32+(i-(lines.length-1)/2)*20)+'" font-family="Georgia,serif" font-size="'+size+'">'+escapeText(word)+'</text>';
-          });
-          svg+='</g>';
-        }
-        svg+='</g>';
-      }
-    }
-    return svg+'</svg>';
-  }
-  function charts(keys,paired=false) {
-    const token=paired+'|'+keys.join(',');
-    if(cache.has(token))return cache.get(token);
-    const windows=[];
-    for(const side of [1,-1]){
-      const tips=keys.filter(k=>Math.sign(k)===side);
-      for(const key of tips.slice().sort((a,b)=>Math.abs(b)-Math.abs(a))){
-        const path=line(key);
-        if(!windows.some(w=>path.includes(w.root))) windows.push({root:path.at(-3)||side,tips});
-      }
-    }
-    // A comparison within one side needs both windows. Otherwise retain
-    // the other family in the same position as a quiet point of reference.
-    if(paired && windows.length===1){
-      windows.push({root:-Math.sign(windows[0].root),tips:[]});
-      windows.sort((a,b)=>Math.sign(b.root)-Math.sign(a.root));
-    }
-    const markup=windows.map(({root,tips})=>{
-      const path=line(root);
-      const split=windows.length===2 && Math.sign(windows[0].root)===Math.sign(windows[1].root);
-      const label=split && path[1]? name(path[1]).split(' ')[0]+'’s line':name(Math.sign(root));
-      return '<article class="'+(tips.length?'active':'quiet')+'">'+fan(root,tips)+'<b>'+escapeText(label)+'</b></article>';
-    }).join('');
-    cache.set(token,markup);
-    return markup;
-  }
   function tree(key,second) {
-    return '<div class="fans">'+charts(key?[key,second].filter(Boolean):[2,3,-2,-3])+'</div>';
+    const token=key+':'+second;
+    if (cache.has(token)) return cache.get(token);
+    let base = '', light = '';
+    sides.forEach((people,i) => {
+      const sign = i ? 1 : -1;
+      const tips = (key===0 ? [2,3,-2,-3] : [key,second]).filter(k=>k && i===+(k<0)).map(Math.abs);
+      const active = new Set();
+      for (const tip of tips) for (let k=tip;k;k>>=1) active.add(k);
+      const ink = i ? '#add8de' : '#f2ca80';
+      const depth = depths[i];
+      // Weight each fork by its known descendants in the drawing.
+      const widths = new Map();
+      function width(k,g) {
+        if (g>depth || !people.has(k)) return 0;
+        const w = Math.max(1,width(2*k,g+1)+width(2*k+1,g+1));
+        widths.set(k,w);
+        return w;
+      }
+      width(1,0);
+      function draw(k,g,l,r,x,y) {
+        if (!widths.has(k)) return;
+        const u=(l+r)/2, h=(g+1)/(depth+1);
+        const X=Math.round(400+sign*(16+u*360)*Math.pow(h,.68));
+        const Y=Math.round(304-(285-80*u*u)*h);
+        const d='M'+x+' '+y+' C'+x+' '+(y-(y-Y)*.6)+' '+X+' '+(Y+(y-Y)*.45)+' '+X+' '+Y;
+        const lit=active.has(k);
+        const line='<path '+(i===0 && k===2048?'stroke-dasharray="3 4" ':'')+'d="'+d+'" stroke-width="'+(lit?3.5:Math.max(1,5-g*.8))+'"/>';
+        const node='<circle cx="'+X+'" cy="'+Y+'" r="'+(lit?(tips.includes(k)?6:3.4):1.8)+'" fill="currentColor"/>';
+        if (lit) light+='<g color="'+ink+'">'+line+node+'</g>';
+        else base+=line+node;
+        const m=l+(r-l)*(widths.get(2*k)||0)/widths.get(k);
+        draw(2*k,g+1,l,m,X,Y);
+        draw(2*k+1,g+1,m,r,X,Y);
+      }
+      draw(1,0,0,1,400,304);
+    });
+    const svg='<svg aria-hidden="true" viewBox="0 0 800 320" fill="none" stroke="currentColor"><g opacity=".38">'+base+'</g>'+light+'<circle cx="400" cy="304" r="6" fill="#fcf2d6"/></svg>';
+
+    cache.set(token,svg);
+    return svg;
   }
+
   const parent = k => Math.sign(k)*(Math.abs(k)>>1);
   function line(k) {
     const keys=[];
@@ -250,22 +220,68 @@ window.filmBranch = (() => {
       el.classList.toggle('speaking',!next && k===(j?30:60));
     });
   }
+  // The large tree travels with the active text frame. Build its branches once.
   const canopy=document.createElement('aside');
-  canopy.className='canopy fans';
+  canopy.className='canopy';
   canopy.setAttribute('aria-hidden','true');
+  const twigs=new Map();
+  let litKeys=new Set();
+  function plant() {
+    sides.forEach((people,i)=>{
+      const sign=i?-1:1, depth=depths[i];
+      const size=new Map();
+      function weight(k) {
+        if(!people.has(k)) return 0;
+        const w=Math.max(1,weight(2*k)+weight(2*k+1));
+        size.set(k,w);
+        return w;
+      }
+      weight(1);
+      let ink='';
+      function grow(k,g,l,r,x,y) {
+        if(!size.has(k)) return;
+        const f=g/depth;
+        const u=(l+r)/2-.5;
+        const X=180+u*342*(.44+.56*Math.sqrt(f));
+        const Y=368-(350-u*u*258)*Math.pow(f,.82);
+        const mid=(Y+y)*.5;
+        const key=k*sign;
+        ink+='<g data-k="'+key+'"><path d="M'+x+' '+y+' C'+x+' '+mid+' '+X+' '+mid+' '+X+' '+Y+
+          '" stroke-width="'+Math.max(1,5-g*.56)+'"'+(key===2048||key===1959?' stroke-dasharray="4 4"':'')+'/>'+
+          '<circle cx="'+X+'" cy="'+Y+'" r="'+(g?2.6:6)+'"/></g>';
+        const split=l+(r-l)*(size.get(2*k)||0)/size.get(k);
+        grow(2*k,g+1,l,split,X,Y);
+        grow(2*k+1,g+1,split,r,X,Y);
+      }
+      grow(1,0,0,1,180,392);
+      const wing=document.createElement('article');
+      wing.innerHTML='<svg viewBox="0 0 360 398" preserveAspectRatio="none" fill="none" stroke="currentColor">'+ink+'</svg><b>'+name(sign)+'</b>';
+      wing.querySelectorAll('g').forEach(g=>twigs.set(+g.dataset.k,g));
+      canopy.appendChild(wing);
+    });
+  }
   function backdrop(frame,tips) {
-    if(canopy.parentElement!==frame)frame.prepend(canopy);
-    canopy.innerHTML=charts(tips,true);
+    if(!frame?.classList.contains('familyLine')) return;
+    if(!twigs.size) plant();
+    if(canopy.parentElement!==frame) frame.prepend(canopy);
+    const active=new Set(tips.flatMap(line));
+    for(const k of litKeys) if(!active.has(k)) twigs.get(k)?.classList.remove('lit','tip');
+    for(const k of active) {
+      const node=twigs.get(k);
+      if(!node) continue;
+      node.classList.add('lit');
+      node.classList.toggle('tip',tips.includes(k));
+    }
+    litKeys=active;
+    canopy.firstChild.classList.toggle('active',active.has(1));
+    canopy.lastChild.classList.toggle('active',active.has(-1));
   }
   function show(id,seconds,frame) {
     const slot=document.getElementById('filmLine');
     const track=cues[id];
     if (!track?.length) {slot.hidden=true;return;}
     const index=track.findLastIndex(c=>c[0]<=seconds);
-    // Some annotations switch inside a longer person cue.
-    const phase=id==='luga'?Number(seconds>=11)+Number(seconds>=55.9):
-      id==='alden'?Number(seconds>=162.35):id==='priscilla'?Number(seconds>=118.5):0;
-    const stamp=phase+':'+id+':'+index;
+    const stamp=id+':'+index;
     const same=slot.dataset.stamp===stamp && !slot.hidden;
     const figure=frame || document.querySelector('#sPhoto figure.on');
     if (same && (!figure?.classList.contains('familyLine') || canopy.parentElement===figure)) return;
@@ -274,9 +290,9 @@ window.filmBranch = (() => {
     const note=typeof other==='string'?other:'';
     const pair=next!==null;
     if (figure?.classList.contains('familyLine')) {
-      // The diagram can name collateral relatives. Only direct lines belong on the fans.
-      const tips=!k ? (id==='welcome'||id==='names'?[2,3,-2,-3]:[60,-50]) : pair ? [k,next] : [k];
-      backdrop(figure,tips);
+      const route=id==='crossing' && track[index][4];
+      const extra=route && route.filter(n=>typeof n==='number');
+      backdrop(figure,extra?.length ? extra : !k ? [2,3,-2,-3] : pair ? [k,next] : [k]);
     }
     if (same) return;
     const map=id.startsWith('map');
@@ -292,7 +308,7 @@ window.filmBranch = (() => {
       Math.abs(k)===1 ? name(k) :
       (k===-2||k===-4?'Alexander Maksimow':name(k))+' · '+relation(k));
     if (id==='crossing') {
-      const route=track[index][4] || track[index][5] || [k,next];
+      const route=track[index][4] || [k,next];
       document.querySelectorAll('#sPhoto [data-route]').forEach(el=>{
         el.classList.toggle('speaking',route.some(n=>String(n)===el.dataset.route));
       });
@@ -330,7 +346,7 @@ window.filmBranch = (() => {
     slot.dataset.focus=pair?k+','+next:String(k);
     slot.className=(k<0?'christine ':'')+(map?'mapLine':'');
     const label=document.querySelector('#sText .ln');
-    if (label && id!=='wedding') label.textContent=title;
+    if (label) label.textContent=title;
     slot.innerHTML=k===0 && id!=="welcome" && id!=="names"?tree(60,-50):tree(k,next);
     const chain=document.createElement('ol');
     const path=line(k), alt=pair?line(next):[];
@@ -366,21 +382,18 @@ window.filmBranch = (() => {
     labels.forEach((text,j)=>{
       const li=document.createElement('li');
       li.textContent=text;
-      if(j>0 && j<labels.length-1 && text!=='…' && !text.includes('&')){
-        li.dataset.brief=text.split(' ')[0];
-      }
       if (j>1 && j<labels.length-1) li.className='extra';
       if (sideName && j===labels.length-1) li.classList.add('aside');
       if (pair && (text===name(k) || text===name(next))) li.classList.add('selected');
       chain.appendChild(li);
     });
     slot.appendChild(chain);
-    if ([path,alt].some(keys=>keys.includes(3918)) || (id==='crossing' && [1959,3918,7836,7837].some(n=>path.includes(n)||alt.includes(n)))) {
+    if (id==='crossing' && [1959,3918,7836,7837].some(n=>path.includes(n)||alt.includes(n))) {
       const warning=document.createElement('small');
       warning.textContent='Eaton line · probable';
       slot.appendChild(warning);
     }
-    if ([path,alt].some(keys=>keys.length>11&&keys.includes(1024))) {
+    if (k>=2048 && path.includes(1024)) {
       const warning=document.createElement('small');
       warning.textContent='Dorset to Salem · link unconfirmed';
       slot.appendChild(warning);
