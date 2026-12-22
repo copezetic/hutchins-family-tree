@@ -164,11 +164,12 @@
           v.n = [0,1,2,3,4,7,8,9,10,5,6,11,12,13,14,15,16,17,18,19,20,21,22,23,24][v.n];
         else if (v.edition === 4)
           v.n = [0,1,5,6,7,9,2,3,16,18,11,22,23][v.n];
-        else if (![5,6,7,8,9].includes(v.edition)) return;
+        else if (![5,6,7,8,9,10].includes(v.edition)) return;
         if (v.edition < 6) v.n = [0, 14, 15, 16, 3, 4, 5, 6, 9, 10, 11, 22, 7, 8, 18, 19, 20, 24, 25, 26, 27, 28, 29, 32, 33][v.n];
         if (v.edition < 7 && v.n >= 32) v.n++; // The new chapter precedes the return to Gettysburg.
         if (v.edition < 8 && v.n >= 28) v.n++; // Six digits on the back
         if (v.edition < 9 && v.n >= 31) v.n++; // Helga’s green booklet
+        if (v.edition < 10 && v.n >= 34) v.n++; // Two sides of a photograph
       }
       if (v && ['short','both','h','c'].includes(v.mode) && Number.isInteger(v.n) && v.n >= 0) return v;
     } catch {}
@@ -176,7 +177,7 @@
   function savePosition(done = false) {
     try {
       if (done) localStorage.removeItem(storageKey);
-      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:9 }));
+      else localStorage.setItem(storageKey, JSON.stringify({ mode, n, edition:10 }));
     } catch {}
   }
   function paintControls() {
@@ -353,7 +354,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 53 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 56 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side","Full film · tree · people · history"],

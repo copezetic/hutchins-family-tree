@@ -1404,6 +1404,159 @@ window.FAMILY_STORY = [
     "seconds": 48.9
   },
   {
+    "id": "milton",
+    "kick": "The Follmers and Hoys",
+    "name": "Two sides of a photograph",
+    "relation": "George Jacob Follmer and Philip Hoy · DeWitt’s maternal family",
+    "seconds": 169.7,
+    "story": "There’s a clue in the name of the man who married Marion Muir. Say his full name, Harold Follmer Bucher. Follmer was his mother Sarah’s maiden name. And in a photograph taken in Watsontown, Pennsylvania, we can see her parents together. William Follmer and Esther Hoy. The family called her Hettie.\nFollow William’s side of that photograph back to the winter of seventeen seventy-six. His great-great-grandfather, George Jacob Follmer, was an ensign in the Northumberland County militia. He’s DeWitt’s seventh great-grandfather, on his mother’s side.\nThe officers’ list calls him Jacob Fulmore. There he is, in Captain Philip Davis’s company, with seventy-four privates. By November, his neighbors had elected him to Pennsylvania’s Assembly.\nIn eighteen oh three, they sent him to the state Senate. In Milton, he won three hundred and eighty-one votes. His two opponents, between them, got sixty-six.\nOne of the questions he faced was when to put three of Pennsylvania’s Supreme Court judges on trial. Jacob was one of just six senators who wanted the impeachment trial to begin in April of eighteen oh four. When that vote failed, he agreed to January. He never lived to see the trial. He died that August.\nA few weeks before he died, Jacob made his will. Among his daughters, he named Margaret, the wife of William Gauger. In a church register back in Berks County, the couple appear as Wilhelm and Anna Margreth. Their little girl was baptized on March twenty-seventh, seventeen eighty-five.\nHer name in the register looks like Mariliss. We believe she’s the Elizabeth who married Henry Follmer. Her birthday matches the date on Elizabeth’s cemetery record. And when the family went to court over land, the clerk wrote down the names of her children. One was Daniel, the father of William, the man in our photograph.\nNow look at Hettie’s side of the family. Her grandfather, Philip Hoy, was DeWitt’s fifth great-grandfather. He lived in West Brunswick, near Orwigsburg, Pennsylvania.\nIn eighteen forty-four, Philip’s will came before the court. He had set aside a share for his wife, Anna Maria. Then he asked three of his sons, Joseph, Henry and John, to settle his affairs. John signed a paper of his own. He’d leave the work to his brothers, but keep his inheritance.\nFour years later, in eighteen forty-eight, John and his wife Sarah Kimmel sold land in West Brunswick. Part of it had come from Philip. That same year, the couple moved to Northumberland County, where John farmed and made bricks.\nThey had fourteen children. Their daughter Hettie married William Follmer. And that’s how the two sides of the photograph came together.\nTheir daughter Sarah passed the Follmer name on to her son Harold. When Harold married Marion Muir, he joined another Pennsylvania family. And that brings us back to the two Williams, Marion’s father and grandfather.",
+    "shots": [
+      [
+        0,
+        "photos/anc/harold-follmer-bucher-1889-portrait-2.jpg"
+      ],
+      [
+        6.97,
+        "photos/fag/sarah-k-follmer-1863-portrait.jpg"
+      ],
+      [
+        10.07,
+        "photos/fag/william-gauger-follmer-1833-portrait.jpg"
+      ],
+      [
+        21.44,
+        null
+      ],
+      [
+        33.52,
+        null
+      ],
+      [
+        45.55,
+        null
+      ],
+      [
+        55.65,
+        "era/follmer-senate-1804.jpg"
+      ],
+      [
+        70.13,
+        null
+      ],
+      [
+        76.94,
+        null
+      ],
+      [
+        86.17,
+        null
+      ],
+      [
+        93.52,
+        "photos/fag/mary-elizabeth-gouger-1785-stone-2.jpg"
+      ],
+      [
+        100.33,
+        null
+      ],
+      [
+        108.96,
+        null
+      ],
+      [
+        119.55,
+        null
+      ],
+      [
+        131.86,
+        "photos/fag/john-gilbert-hoy-1805-stone.jpg"
+      ],
+      [
+        137.29,
+        null
+      ],
+      [
+        148.68,
+        "photos/anc/old-follmer-church-1895.jpg"
+      ],
+      [
+        153.06,
+        null
+      ],
+      [
+        161.72,
+        null
+      ]
+    ],
+    "plates": {
+      "3": [
+        "George Jacob Follmer",
+        "Margaret Follmer",
+        "Elizabeth Gouger",
+        "Daniel Follmer",
+        "William Follmer"
+      ],
+      "4": [
+        "Northumberland County · 1776",
+        "Captain Philip Davis",
+        "Ensign Jacob Fulmore",
+        "74 privates"
+      ],
+      "5": [
+        "Pennsylvania Senate · 1803",
+        "Milton returns",
+        "Jacob Follmer · 381",
+        "Daniel Montgomery · 26",
+        "Samuel Dale · 40"
+      ],
+      "7": [
+        "Milton, Pennsylvania",
+        "George Jacob Follmer",
+        "1738–1804"
+      ],
+      "8": [
+        "George Jacob Follmer",
+        "His daughter Margaret",
+        "William Gauger & Margaret Follmer"
+      ],
+      "9": [
+        "Altalaha Lutheran Church",
+        "Mariliss Gauger",
+        "Baptized March 27, 1785"
+      ],
+      "11": [
+        "Elizabeth Gouger & Henry Follmer",
+        "Daniel Follmer",
+        "William Gauger Follmer"
+      ],
+      "12": [
+        "Philip Hoy & Anna Maria Gilbert",
+        "John Hoy",
+        "Esther “Hettie” Hoy"
+      ],
+      "13": [
+        "West Brunswick · 1844",
+        "Philip Hoy’s will",
+        "Joseph, Henry & John"
+      ],
+      "15": [
+        "John Hoy & Sarah Kimmel",
+        "West Brunswick · 1848",
+        "Northumberland County"
+      ],
+      "17": [
+        "Esther Hoy & William Follmer",
+        "Sarah K. Follmer",
+        "Harold Follmer Bucher"
+      ],
+      "18": [
+        "Harold Bucher & Marion Muir",
+        "Her father · William Muir",
+        "Her grandfather · William Muir"
+      ]
+    }
+  },
+  {
     "id": "crossing",
     "kick": "Plymouth & Duxbury · 1620–1677",
     "name": "One ship, both sides",

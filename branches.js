@@ -5,6 +5,40 @@ window.filmBranch = (() => {
   // An entry starts when the narrator changes subject, independently of the photograph.
   // Numbers select real pedigree paths. Text identifies a person outside the direct line.
   const cues = {
+    milton: [
+      [0, 14, 15],
+      [4.92, 14],
+      [6.97, 29, 14],
+      [9.62, 29],
+      [13.43, 58, 59],
+      [18.16, 59],
+      [19.13, 58],
+      [23.7, 934],
+      [33.52, 934, "Jacob Fulmore · The officers’ list"],
+      [41.7, 934, "Jacob Follmer · Pennsylvania Assembly"],
+      [45.55, 934, "Jacob Follmer · Pennsylvania Senate"],
+      [73.69, 934],
+      [78.2, 467],
+      [79.28, 466, 467],
+      [86.17, 233, "Elizabeth Gouger · Recorded as Mariliss"],
+      [95.45, 233, 232],
+      [96.7, 233],
+      [105.45, 116],
+      [106.49, 58],
+      [108.96, 59],
+      [111.14, 236],
+      [125.32, 236, 237],
+      [126.68, 236, "Philip’s sons · Joseph, Henry and John"],
+      [129.44, 118],
+      [137.29, 118, 119],
+      [143.49, 236, 118],
+      [145.68, 118, 119],
+      [153.06, 59, 58],
+      [158.09, 29],
+      [160.83, 14],
+      [161.72, 14, 15],
+      [166.57, 30, 60, "William Muir · Son and father"]
+    ],
     // Optional fifth value highlights relatives on a card, including people off the direct line.
     crossing: [
       [0,60,30,"William Muir · Father and son"], [2.85,60,61], [5.4,30], [7.86,61],
@@ -75,6 +109,7 @@ window.filmBranch = (() => {
     marions: [[0, 2], [2.4, 3], [5.8, 6], [10.23, 60, 30], [14.2, 30, 31], [17.9, 15, 14], [22, 7], [31.45, 7, 6], [40.65, 3], [43.35, 60], [45.8, 60, 30], [46.76, 15, 7], [47.78, 3]]
   };
   const short = {
+    29:"Sarah Follmer", 58:"William Follmer", 59:"Esther Hoy", 118:"John Hoy", 233:"Elizabeth Gouger", 467:"Margaret Follmer",
     "1": "DeWitt",
     "2": "Allen Hutchins",
     "3": "Sarah Snyder",
@@ -205,14 +240,25 @@ window.filmBranch = (() => {
     marions:[[60],[30],[15],[7],[3],[1]],
     luga:[[-8,-9],[-4],[-2],[-1]],
   };
+  // In the Milton chapter the cards alternate between the two sides of the portrait.
+  // Each group corresponds to one text card, skipping photographic frames.
+  const miltonRows = [
+    [[934],[467],[233],[116],[58]],
+    [[],[],[934],[]], [[],[],[934],[],[]], [[],[934],[]],
+    [[934],[467],[466]], [[],[233],[]],
+    [[233,232],[116],[58]], [[236,237],[118],[59]],
+    [[],[236,237],[118]], [[118,119],[],[]],
+    [[59,58],[29],[14]], [[14,15],[30],[60]]
+  ];
   function accent(id,k,next,note) {
     const figs=document.querySelectorAll('#sPhoto .familyLine');
     figs.forEach((fig,i)=>{
-      const row=rows[id==='snyder' && i?'farm':id==='clarence' && i?'watson':id];
+      const row=id==='milton'?miltonRows[i]:rows[id==='snyder' && i?'farm':id==='clarence' && i?'watson':id];
       if (!row || (id==='welcome'||id==='names') && i) return;
       fig.classList.add('tracked');
       fig.querySelectorAll('span').forEach((el,j)=>{
-        const match=row[j]?.some(n=>n===k || n===next);
+        const match=id==='milton' && i===8 && note.startsWith('Philip’s sons')
+          ? j===2 : row[j]?.some(n=>n===k || n===next);
         el.classList.toggle('lit',id==='dorset' && note.startsWith('Thomas')?j===4:!!match);
       });
     });
