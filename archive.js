@@ -52,107 +52,148 @@ function chart() {
   let html = "",
     colors = ["#cedfce", "#cbdcd9", "#f1d6b3", "#e9c4b1"],
     pt = (r, t) => [r * Math.cos(t), r * Math.sin(t)].join(" ");
-  for (let d = 4; d >= 0; d--)
-    for (let j = 0; j < 2 ** d; j++) {
-      let i = root * 2 ** d + j,
-        p = a[i],
-        step = (2 * Math.PI) / 2 ** d,
-        t = j * step - Math.PI / 2,
-        u = t + step,
-        m = t + step / 2,
-        R = 92 + 101 * d,
-        r = R - 101,
-        deg = (m * 180) / Math.PI,
-        selected = k === i;
-      let shape = d
-        ? "M" +
-          pt(r, t) +
-          " L" +
-          pt(R, t) +
-          " A" +
-          R +
-          " " +
-          R +
-          " 0 0 1 " +
-          pt(R, u) +
-          " L" +
-          pt(r, u) +
-          " A" +
-          r +
-          " " +
-          r +
-          " 0 0 0 " +
-          pt(r, t) +
-          " Z"
-        : "M-92 0a92 92 0 1 0 184 0a92 92 0 1 0 -184 0";
-      let color = !p
-        ? "#eae8df"
-        : selected
-          ? "#234638"
-          : !d
-            ? "#fffcf3"
-            : colors[Math.floor((j * 4) / 2 ** d)];
-      html +=
-        "<g " +
-        (p
-          ? 'role="button" tabindex="0" aria-label="' +
-            esc(p.name) +
-            '" onclick="pick(' +
-            i +
-            ")\" onkeydown=\"if(event.key==='Enter')pick(" +
-            i +
-            ')"'
-          : "") +
-        ' class="' +
-        (selected ? "active" : "") +
-        '"><path d="' +
-        shape +
-        '" fill="' +
-        color +
-        '" stroke="#fffdf7" stroke-width="3"/>';
-      if (p) {
-        let pos = d
-            ? "rotate(" +
-              deg +
-              ") translate(" +
-              (r + 51) +
-              " 0) rotate(" +
-              (deg > 90 ? 180 : 0) +
-              ")"
-            : "",
-          txt = [
-            p.name.split(" ")[0],
-            p.surname ||
-              (p.name.includes(" ") ? p.name.split(" ").slice(-1)[0] : ""),
-            (caution(p) ? "? " : "") + (p.years || ""),
-          ];
-        html +=
-          '<g transform="' +
-          pos +
-          '" text-anchor="middle">' +
-          txt
-            .map(
-              (s, h) =>
-                '<text y="' +
-                (h * 20 - 14) +
-                '" class="' +
-                (h === 2 ? "date" : "") +
-                '" ' +
-                (s.length > (d ? 9 : 15)
-                  ? 'textLength="' +
-                    (d ? 87 : 140) +
-                    '" lengthAdjust="spacingAndGlyphs"'
-                  : "") +
-                ">" +
-                esc(s) +
-                "</text>",
-            )
-            .join("") +
-          "</g>";
-      }
-      html += "</g>";
+  // Allocate space to recorded lines instead of drawing 2^depth empty slots.
+  const weights = new Map();
+  let depth = 0;
+  function measure(i, d) {
+    if (!a[i]) return 0;
+    depth = Math.max(depth, d);
+    const father = measure(i * 2, d + 1),
+      mother = measure(i * 2 + 1, d + 1);
+    const weight = father || mother ? (father || 1) + (mother || 1) : 1;
+    weights.set(i, weight);
+    return weight;
+  }
+  measure(root, 0);
+  const radius = 106 + 101 * Math.max(depth, 1);
+  $("svg").setAttribute(
+    "viewBox",
+    [-radius, -radius, 2 * radius, 2 * radius].join(" "),
+  );
+  // Unrecorded lines stay blank, with faint rings to show the full wheel.
+  for (let d = depth; d > 0; d--)
+    html += `<circle r="${92 + 101 * d}" fill="#efede5" stroke="#fffdf7" stroke-width="3"/>`;
+  function branch(i, d, t, u, quadrant) {
+    const p = a[i],
+      step = u - t,
+      m = t + step / 2,
+      R = 92 + 101 * d,
+      r = R - 101,
+      deg = (m * 180) / Math.PI,
+      selected = k === i;
+    const left = weights.get(i * 2) || 0,
+      right = weights.get(i * 2 + 1) || 0;
+    if (left || right) {
+      const split = t + step * (d < 2 ? 0.5 : (left || 1) / weights.get(i));
+      branch(i * 2, d + 1, t, split, d < 2 ? quadrant * 2 : quadrant);
+      branch(i * 2 + 1, d + 1, split, u, d < 2 ? quadrant * 2 + 1 : quadrant);
     }
+    let shape = d
+      ? "M" +
+        pt(r, t) +
+        " L" +
+        pt(R, t) +
+        " A" +
+        R +
+        " " +
+        R +
+        " 0 0 1 " +
+        pt(R, u) +
+        " L" +
+        pt(r, u) +
+        " A" +
+        r +
+        " " +
+        r +
+        " 0 0 0 " +
+        pt(r, t) +
+        " Z"
+      : "M-92 0a92 92 0 1 0 184 0a92 92 0 1 0 -184 0";
+    let color = !p
+      ? "#eae8df"
+      : selected
+        ? "#234638"
+        : !d
+          ? "#fffcf3"
+          : colors[d === 1 ? quadrant * 2 : quadrant];
+    html +=
+      "<g " +
+      (p
+        ? 'role="button" tabindex="0" aria-label="' +
+          esc(p.name) +
+          '" onclick="pick(' +
+          i +
+          ")\" onkeydown=\"if(event.key==='Enter')pick(" +
+          i +
+          ')"'
+        : "") +
+      ' class="' +
+      (selected ? "active" : "") +
+      '">' +
+      (p ? "<title>" + esc(p.name + " · " + kin(i)) + "</title>" : "") +
+      '<path d="' +
+      shape +
+      '" fill="' +
+      color +
+      '" stroke="#fffdf7" stroke-width="3"/>';
+    if (p) {
+      let pos = d
+          ? "rotate(" +
+            deg +
+            ") translate(" +
+            (r + 51) +
+            " 0) rotate(" +
+            (deg > 90 ? 180 : 0) +
+            ")"
+          : "",
+        txt = [
+          p.name.split(" ")[0],
+          p.surname ||
+            (p.name.includes(" ") ? p.name.split(" ").slice(-1)[0] : ""),
+          (caution(p) ? "? " : "") + (p.years || ""),
+        ];
+      const space = d ? Math.max(5, r * step - 4) : 150;
+      if (space < 55) {
+        txt.pop();
+        if (caution(p)) txt[0] = "? " + txt[0];
+      }
+      if (space < 30)
+        txt.splice(0, 2, (caution(p) ? "? " : "") + (txt[1] || txt[0]));
+      const size = Math.min(d ? 18 : 20, space / (txt.length * 1.1));
+      html +=
+        '<g transform="' +
+        pos +
+        '" text-anchor="middle">' +
+        txt
+          .map((s, h) => {
+            const font = h === 2 ? size * 0.74 : size;
+            const width = d ? 87 : 140;
+            const fit =
+              s.length * font * 0.56 > width
+                ? ' textLength="' + width + '" lengthAdjust="spacingAndGlyphs"'
+                : "";
+            return (
+              '<text y="' +
+              ((h - (txt.length - 1) / 2) * size * 1.1 + font * 0.34) +
+              '" class="' +
+              (h === 2 ? "date" : "") +
+              '" style="font-size:' +
+              font +
+              'px"' +
+              fit +
+              ">" +
+              esc(s) +
+              "</text>"
+            );
+          })
+          .join("") +
+        "</g>";
+    }
+    html += "</g>";
+  }
+  branch(root, 0, -Math.PI / 2, Math.PI * 1.5, 0);
   $("svg").innerHTML = html;
+  return depth;
 }
 const yearOf = (a) => {
   const m =
@@ -389,8 +430,7 @@ function tab(m) {
   mode = m;
   scale = 1;
   $("#q").value = "";
-  if (m === "Tree" && (!path(k).includes(root) || k >= root * 32))
-    root = path(k).slice(-4)[0];
+  if (m === "Tree" && !path(k).includes(root)) root = 1;
   draw();
   window.scrollTo(0, 0);
 }
@@ -651,7 +691,9 @@ function zoom(factor) {
     z = $("svg"),
     x = (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth,
     y = (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight;
-  scale = factor ? Math.min(5, Math.max(1, scale * factor)) : 1;
+  scale = factor
+    ? Math.min(mode === "Tree" ? 12 : 5, Math.max(1, scale * factor))
+    : 1;
   z.style.width = z.style.height = scale * 100 + "%";
   stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2;
   stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
@@ -684,11 +726,13 @@ function draw(keep = false) {
       button("Fit", "zoom(0)") +
       button("+", "zoom(1.5)");
   if (tree) {
+    const depth = chart();
     guide =
-      "Select a name to see their story. Center an ancestor to go further back.";
-    svg.setAttribute("viewBox", "-510 -510 1020 1020");
-    svg.setAttribute("aria-label", "Ancestor fan chart");
-    chart();
+      (depth
+        ? depth + " generation" + (depth === 1 ? "" : "s") + " back · "
+        : "") +
+      "Select a name for details. Center a person to explore their branch.";
+    svg.setAttribute("aria-label", "Ancestor wheel for " + a[root].name);
     controls +=
       button("Center " + esc(a[k].name.split(" ")[0]), "pick(k,true)") +
       (root !== 1
@@ -910,6 +954,6 @@ if (Object.hasOwn(byId, requested)) {
   side = person.side;
   a = data[side];
   k = person.k;
-  root = path(k).slice(-4)[0];
+  root = 1;
 }
 draw();
