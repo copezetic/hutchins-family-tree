@@ -95,14 +95,19 @@ window.buildDocumentary = function (list) {
     salem:['Thomas & Sarah Southwick','Thomas & Abigail Pierce','Thomas & Priscilla Dana','Cyrel Hutchins'],
     watson:['William Watson & Christina McGaan','Alexander Watson & Margaret Jane Moore','Jeanette Watson & Clarence Hutchins','DeWitt “Dee” Hutchins & Barbara Hammond','Allen Hutchins','DeWitt'],
     luga:['Valentin & Zinaida Maksimow','Alexander · Christine’s grandfather','Alexander · Christine’s father','Christine'],
-    weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia','Burial entry · Exact grave unconfirmed'],
+    weener:['Valentin Maksimow','12 July 1900 – 23 April 1945','Weener, East Frisia','Burial register · Row 3, grave 42','Present location unconfirmed'],
   };
   const cards = {
+    border:{
+      3:['Jacob Winteroth · Germany Township','Johann Adam Winterode','Samuel Wintrode','Edward Wintrode']
+    },
+    brooklyn:{5:['Frances Brady & Edward Duffy','Catherine Duffy','Muriel Jackson']},
+    watson:{5:lines.watson},
     welcome:{5:['Four names · Two families','Across the Atlantic','Gettysburg · 1863','A wedding · 19 August']},
     names:{0:['Hutchins   ·   Snyder','Wintrode   ·   Maksimow'],4:['Schneider','Tailor','Snyder'],5:['Wenderoth','Winteroth','Winterode','Wintrode'],6:['Maksim','Maksimov   ·   Maksimow']},
     pleasant:{0:['Hutchins · Massachusetts','Wenderoth · Bammental to Pennsylvania','Carol Wintrode · Christine’s mother']},
-    snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine','The Laubachers of Lorraine'],3:['Anton Laubacher & Margaret Greiner','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder']},
-    clarence:{2:lines.ice,4:lines.watson}, marions:{5:lines.muir}
+    snyder:{0:['Sarah Snyder','Richard Snyder','The Schneiders of Lorraine','The Laubachers of Lorraine'],3:['Anton Laubacher & Margaret Greiner','Mary Ann & John Nicholas Schneider','Mathias Snyder','William H. Snyder','Richard Snyder','Sarah Snyder'],5:['William Snyder & Esther Doolittle','Richard Snyder','Sarah Snyder','DeWitt']},
+    clarence:{3:lines.ice,5:lines.watson}, marions:{6:lines.muir}
   };
   // Source photographs and licensing links in era/film-photo-credits.txt.
   const captions = {
@@ -167,6 +172,38 @@ window.documentaryFigure = function (p, i, photos) {
   }
   if (p.diagram) {
     const cards = {
+      allenSarah: `<small>DeWitt’s parents</small>
+        <p><b data-route="2">Allen Hutchins</b></p><em>Son of Dee and Barbara</em>
+        <p><b data-route="3">Sarah Snyder</b></p><em>Daughter of Richard and Marion</em>`,
+      bothCouples: `<small>Christine’s parents</small>
+        <p><b data-route="-3">Carol Wintrode</b> &amp; <b data-route="-2">Alexander Maksimow</b></p>
+        <em>DeWitt’s parents</em>
+        <p><b data-route="2">Allen Hutchins</b> &amp; <b data-route="3">Sarah Snyder</b></p>`,
+      spring: `<small>Spring 1945</small>
+        <p data-grandfather="-6">Maurice Wintrode<br><em>Released from captivity, bound for America</em></p>
+        <p data-grandfather="-4">Alexander Maksimow<br><em>Eleven more years in Germany with his mother</em></p>`,
+      twoGrandfathers: `<small>DeWitt’s grandfather · New York</small>
+        <p><b data-route="4">Dee Hutchins · 1918</b></p>
+        <em>Five years later</em>
+        <small>Christine’s grandfather · South Dakota</small>
+        <p><b data-route="-6">Maurice Wintrode · 1923</b></p>`,
+      twoHomes: `<small>Parker, South Dakota</small><p>Maurice Wintrode</p>
+        <em>His future wife</em>
+        <small>Brooklyn, New York</small><p><b data-route="-7">Muriel Jackson</b></p>`,
+      prairie: `<small>South Dakota</small><strong>Harry and Elizabeth</strong>
+        <p>The Wintrode family</p>`,
+      households: `<small>Christine’s family · Pennsylvania</small>
+        <p><b data-route="-192">Jacob Winteroth · 1779</b></p>
+        <em>Four years earlier</em>
+        <small>DeWitt’s family · New Hampshire</small>
+        <p><b data-route="256">Thomas Hutchins · 1775</b></p>`,
+      ogdens: `<small>The groom</small>
+        <strong><b data-route="-24">Edward Wintrode</b></strong>
+        <p>Son of <b data-route="-48">Samuel Wintrode</b></p>
+        <em>The bride</em><strong><b data-route="-25">Anna Ogden</b></strong>
+        <p>Daughter of Francis Ogden and Eliza Polly</p>`,
+      newYork: `<small>DeWitt’s father</small><p>Allen Hutchins · The Watson line</p>
+        <em>DeWitt’s mother</em><p><b data-route="3">Sarah Snyder · The Snyder line</b></p>`,
       dorsetBurial: `<small>Broadwindsor · Dorset</small>
         <strong>A burial in 1749</strong>
         <p>The register names Thomas Hutchins but gives no age.</p>
@@ -247,7 +284,7 @@ window.documentaryFigure = function (p, i, photos) {
     <div><section><small>15 November 1693 · Dorset</small><b>Thomas Hutchins</b>Baptized in Broadwindsor</section>
     <section><small>January 1720 · Massachusetts</small><b>Thomas Hutchins</b>Married Sarah Southwick in Salem</section></div>
     <figcaption>Family tradition connects the two men. A record confirming the link has yet to be found.</figcaption></figure>`;
-  if (p.lineage) return '<figure class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
+  if (p.lineage) return '<figure data-plate="'+i+'" class="familyLine '+cls+(p.memorial?' memory':'')+'"><div>'+
     p.lineage.map(line=>'<span>'+line+'</span>').join('')+'</div></figure>';
   if (p.pair) return '<figure class="pairShot '+cls+'"><div>'+p.pair.map((src,j)=>
     '<img src="'+src+'" alt="William David Muir '+(j?'Jr.':'Sr.')+'">').join('')+'</div><figcaption>'+p.cap+'</figcaption></figure>';

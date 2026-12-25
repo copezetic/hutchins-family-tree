@@ -326,7 +326,9 @@ window.FAMILY_STORY = [
       [
         24.4,
         "era/littlestown-st-johns-lutheran.jpg"
-      ]
+      ],
+      [27.58, null],
+      [44.53, "@households"]
     ],
     "story": "That patch of country was around Littlestown, in the rolling hills of what would become Adams County. By the seventeen seventies, Christine’s Wintrode family was farming here. A few miles up the road is Gettysburg.\nIn seventeen seventy-nine, Jacob Winteroth bought a hundred acres in Germany Township. Four years later, the tax list shows a hundred and fifty acres and ten people in the house.\nThe family built its life around farms and churches. You can still find the Winterodes in the burial ground at Christ Reformed Church in Union Township. For four generations their children grew up close enough to marry their neighbors.\nWhen Jacob bought that land in Pennsylvania in seventeen seventy-nine, the American Revolution was already under way. Four years earlier, news of the first shots had reached another household we know, in New Hampshire. It belonged to the third Thomas Hutchins.",
     "recording": "story8-border"
@@ -351,7 +353,7 @@ window.FAMILY_STORY = [
         "era/ch-bunker-hill-pyle.jpg"
       ],
       [
-        31,
+        27.58,
         null
       ]
     ],
@@ -407,7 +409,9 @@ window.FAMILY_STORY = [
       [
         50.7,
         "era/elgin-powerscourt-bridge.jpg"
-      ]
+      ],
+      [54.773, null],
+      [68.1, "@newYork"]
     ],
     "story": "Her name was Jeanette Watson. She was the mother of DeWitt’s grandfather, the man who shared his first name.\nJeanette’s grandparents, William Watson and Christina McGaan, grew up in the cotton country of Scotland’s Clyde Valley. The great mill at Blantyre stood in that valley. William was born in the seventeen nineties, and Christina around eighteen oh five. We still don’t know exactly where William was born. After the Napoleonic Wars, the power loom took over, and the wages of hand weavers collapsed.\nIn the early 1820s, William and Christina left Scotland with their first child. They settled on the Trout River, in what was then Lower Canada. The land records put William on lot forty-five, in the third range at Saint Anicet. Christina’s brother and sister settled nearby.\nAn old resident told a local historian how the settlers got their grain ground. They carried it by canoe, or on their backs, to Fort Covington. The mill across the border was part of their everyday world.\nWilliam and Christina’s son Alexander farmed near the New York line. He married Margaret Jane Moore, who had come from County Leitrim in Ireland. Their daughter was Jeanette.\nWe’ll come back to Jeanette when she meets a young doctor from Fort Covington. For now, stay with the mills and waterways of New York. A little farther south, the Erie Canal was bringing families to the outskirts of Syracuse.",
     "recording": "story8-watson"
@@ -438,7 +442,8 @@ window.FAMILY_STORY = [
       [
         74.69,
         "era/syracuse-salina-street-1920s.jpg"
-      ]
+      ],
+      [84.603, null]
     ],
     "recording": "story9-snyder",
     "seconds": 89.8
@@ -538,6 +543,7 @@ window.FAMILY_STORY = [
         0,
         "era/ch-gettysburg-south-1858.jpg"
       ],
+      [5.244, "@ogdens"],
       [
         31.96,
         "era/ch-junction-of-baltimore-pike-and-emmitsburg-ro.jpg"
@@ -661,6 +667,10 @@ window.FAMILY_STORY = [
     "shots": [
       [
         0,
+        "@prairie"
+      ],
+      [
+        3.45,
         "photos/13-clarence-robert-hutchins-marker.jpg"
       ],
       [
@@ -697,7 +707,8 @@ window.FAMILY_STORY = [
       [
         10.8,
         "photos/f3/dewitt-allen-hutchins-1918-draft-card-1940.jpg"
-      ]
+      ],
+      [16.75, "@twoGrandfathers"]
     ],
     "story": "His name was DeWitt Allen Hutchins. To his friends, he was Dee. He was DeWitt’s grandfather, on his father’s side.\nDee was born in Saranac, New York, in 1918. During the Second World War he served as a private first class in the United States Army.\nDee was born five years before another of the children in this story. That child was the youngest boy in the Wintrode family in Parker, South Dakota.",
     "recording": "story8-dee"
@@ -714,13 +725,14 @@ window.FAMILY_STORY = [
         "photos/51-wintrode-children-1930s.jpg"
       ],
       [
-        20.6,
-        "era/ch-dust-bowl-dallas-south-dakota-1936.jpg"
+        19.3,
+        "photos/47-fritz-four-generations.jpg"
       ],
       [
-        28.5,
-        "photos/47-fritz-four-generations.jpg"
-      ]
+        26.6,
+        "era/ch-dust-bowl-dallas-south-dakota-1936.jpg"
+      ],
+      [43, "@twoHomes"]
     ],
     "recording": "story8-twins",
     "seconds": 47.3
@@ -752,6 +764,7 @@ window.FAMILY_STORY = [
         42.1,
         "era/brooklyn-fulton-ferry-1896.jpg"
       ],
+      [47.818, null],
       [
         55.6,
         "era/fort-greene-park-1904.jpg"
@@ -771,7 +784,7 @@ window.FAMILY_STORY = [
       "0": "Muriel Jackson · Christine’s grandmother",
       "1": "Frances Brady · Muriel’s grandmother",
       "4": "Catherine Duffy · Muriel’s mother",
-      "7": "Muriel Jackson · Christine’s grandmother"
+      "8": "Muriel Jackson · Christine’s grandmother"
     }
   },
   {
@@ -868,7 +881,8 @@ window.FAMILY_STORY = [
       [
         38.4,
         "era/ch-russian-dps-trier-1945.jpg"
-      ]
+      ],
+      [44.85, "@spring"]
     ],
     "story": "For two years, Weener was the town where Zinaida and her family lived. In April of 1945, the fighting reached them. The railway bridge across the river was destroyed. Canadian troops approached the town from the Netherlands. Local accounts differ by a day on exactly when the town changed hands.\nFor Alexander’s family, one date is very clear. On the twenty-third of April, his father, Valentin, was shot at the railway station. The death certificate says a German soldier shot him. It gives no reason.\nValentin was forty-four. He was buried in the new cemetery at Weener, in row three, grave forty-two. His son Alexander was seven years old.\nJust weeks later, the war in Europe ended. Think of what that spring meant for Christine’s two grandfathers. For Maurice Wintrode, it meant release from a prison camp and a journey home to America. For Alexander and his mother, it was the beginning of another eleven years in Germany.\nThose two experiences of the same spring would eventually belong to the same Connecticut family.",
     "labels": {
@@ -1334,6 +1348,10 @@ window.FAMILY_STORY = [
     "shots": [
       [
         0,
+        "@bothCouples"
+      ],
+      [
+        8.2,
         "era/malone-main-street-1907.jpg"
       ],
       [
@@ -1377,6 +1395,10 @@ window.FAMILY_STORY = [
     "shots": [
       [
         0,
+        "@allenSarah"
+      ],
+      [
+        5.8,
         "photos/44-richard-snyder-portrait.jpg"
       ],
       [
@@ -1480,7 +1502,7 @@ window.FAMILY_STORY = [
         "photos/anc/old-follmer-church-1895.jpg"
       ],
       [
-        153.06,
+        154.569,
         null
       ],
       [
@@ -1743,9 +1765,9 @@ const registerScenes = {
           644,
           645
         ],
-        "kick": "DeWitt’s Hammond line",
+        "kick": "Another family in the Revolution",
         "title": "Jonathan Mason & Hepzibah Morse",
-        "copy": "Dedham, 13 May 1730. They had three daughters here before moving to Sturbridge."
+        "copy": "Barbara Hammond’s ancestors married in Dedham on 13 May 1730. Three daughters were born there before the move to Sturbridge."
       },
       {
         "start": 35.58,
@@ -1755,7 +1777,7 @@ const registerScenes = {
         ],
         "kick": "Their son · Captain Abel Mason",
         "title": "Saratoga, 1777",
-        "copy": "His grandson remembered the company reaching the field just after Burgoyne surrendered."
+        "copy": "Abel led a militia company. His grandson said the men reached the battlefield just after Burgoyne surrendered."
       },
       {
         "start": 43.58,
@@ -1764,9 +1786,9 @@ const registerScenes = {
           160,
           161
         ],
-        "kick": "The next generation",
+        "kick": "The line to Barbara Hammond",
         "title": "Hinsdale Hammond & Lucy Mason",
-        "copy": "Hinsdale, born a Hamant, served in Abel’s company. In 1785 he married Abel’s daughter Lucy."
+        "copy": "Hinsdale, born a Hamant, served under Abel. In 1785 he married the captain’s daughter Lucy."
       }
     ],
     "recording": "registers-revolution",
@@ -1844,7 +1866,7 @@ const registerScenes = {
         ],
         "kick": "The Kohlstock family · 1836",
         "title": "Rachel Kohlstock",
-        "copy": "A release names Rachel as Daniel’s wife and Henry Kohlstock’s daughter. Whether she was Eliza’s mother is still an open question."
+        "copy": "A release names Rachel as Daniel’s wife and Henry Kohlstock’s daughter. Eliza’s mother is still unknown."
       }
     ],
     "recording": "registers-anna",
@@ -1929,7 +1951,9 @@ for (const part of FAMILY_STORY) {
     part.shots = part.shots.map(([at,src]) => {
       const second = part.retime(at);
       const next = part.records.find(r => r.start > second && r.start-second < .5);
-      return [next ? next.end : second,src];
+      // A shot starting on the first word after a pause can enter with the breath.
+      const previous = part.records.find(r => Math.abs(second-r.end) < .45);
+      return [next?.end ?? previous?.end ?? second,src];
     });
   }
   const key = "doc-" + part.id;

@@ -699,10 +699,13 @@
     .film.doc.documentary .st .ln {font-size:clamp(14px,2vmin,26px);color:#f3dba6}
     .film.doc.documentary .sp figure {transition:opacity 1.4s ease}
     /* Keep both halves of the dissolve in sync as the tree moves to the next card. */
+    .film.doc.documentary .sp .familyLine.evidence,
     .film.doc.documentary .sp figure.brief.on,
     .film.doc.documentary .sp figure:has(+ figure.brief.on),
     .film.doc.documentary .sp .familyLine + .familyLine.on,
     .film.doc.documentary .sp .familyLine:has(+ .familyLine.on) {transition-duration:.45s}
+    /* The source portrait is inside an old tablet screenshot. Keep the archive original intact. */
+    .film.doc.documentary .sp img[src="photos/27-john-mary-fritz-photo.jpg"] {object-view-box:inset(10.5% 24.3% 6% 24.3%)}
     .film.doc.documentary .sp figure img {animation-duration:22s;animation-fill-mode:forwards}
     .film.doc.documentary .sp .familyLine,.film.doc.documentary .sp .pairShot {display:grid;place-items:center;padding:16vmin 5vmin max(25vmin,170px)}
     .film.doc.documentary .sp .familyLine:before,.film.doc.documentary .sp .pairShot:before {background:radial-gradient(ellipse at center,#303b50,#0a111e);filter:none}
@@ -1147,7 +1150,7 @@
   <script src="tree.js?v=34"></script>
   <script src="data.js?v=2612251"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=2612251"></script>
+  <script src="story.js?v=2612252"></script>
   <script src="narrate.js?v=7"></script>
   <script src="app.js?v=2612221"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -1160,8 +1163,8 @@
   <script src="alden.js?v=1"></script>
   <script src="pedigree.js?v=2612221"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=2612251"></script>
-  <script src="branches.js?v=2612251"></script>
+  <script src="cinema.js?v=2612252"></script>
+  <script src="branches.js?v=2612252"></script>
   <script src="walk.js?v=2612251"></script>
 </body>
 </html>
