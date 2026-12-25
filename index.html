@@ -1028,6 +1028,24 @@
     #voiceStart button+button {display:block;margin:8px auto 0;background:none;color:#dfd6c3;font-size:15px}
   </style>
   <link rel="stylesheet" href="reading.css?v=2612221" />
+<style>
+    .film.doc.documentary .sp .familyLine.evidence>div {max-width:min(43vw,720px);text-wrap:balance}
+    .evidence small {display:block;color:#edcf91;font:600 clamp(12px,1.65vmin,21px)/1.35 system-ui;letter-spacing:.09em;text-transform:uppercase}
+    .evidence strong {display:block;margin:1.7vh auto;color:#fff7e7;font:normal clamp(23px,4vmin,55px)/1.07 Georgia,serif}
+    .evidence p {margin:0 auto;color:#f2eee5;font:normal clamp(16px,2.65vmin,36px)/1.35 Georgia,serif}
+    .film.doc.documentary:has(#filmLine.christine) .evidence small {color:#afe6ff}
+    @media(max-width:900px),(orientation:portrait) {
+      .film.doc.documentary .sp .familyLine.evidence>div {max-width:min(90vw,560px)}
+      .evidence strong {margin:1vh auto;font-size:clamp(19px,5vw,32px)}
+      .evidence p {font-size:clamp(15px,4.2vw,22px)}
+    }
+    @media(max-height:640px) and (orientation:landscape) {
+      .film.doc.documentary .sp .familyLine.evidence>div {max-width:60vw}
+      .evidence strong {font-size:5.2vh}
+      .evidence p {font-size:4.1vh}
+      .evidence small {font-size:3vh}
+    }
+</style>
 </head>
 <body>
   <div class="plate"></div>
@@ -1127,9 +1145,9 @@
     <div class="sbar"><i id="sBar"></i></div>
   </div>
   <script src="tree.js?v=34"></script>
-  <script src="data.js?v=2612229"></script>
+  <script src="data.js?v=2612251"></script>
   <script src="voice.js?v=156431"></script>
-  <script src="story.js?v=2612229"></script>
+  <script src="story.js?v=2612251"></script>
   <script src="narrate.js?v=7"></script>
   <script src="app.js?v=2612221"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
@@ -1142,8 +1160,8 @@
   <script src="alden.js?v=1"></script>
   <script src="pedigree.js?v=2612221"></script>
   <script src="music.js?v=4"></script>
-  <script src="cinema.js?v=2612225"></script>
-  <script src="branches.js?v=2612229"></script>
-  <script src="walk.js?v=2612229"></script>
+  <script src="cinema.js?v=2612251"></script>
+  <script src="branches.js?v=2612251"></script>
+  <script src="walk.js?v=2612251"></script>
 </body>
 </html>

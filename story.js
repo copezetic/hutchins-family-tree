@@ -409,7 +409,7 @@ window.FAMILY_STORY = [
         "era/elgin-powerscourt-bridge.jpg"
       ]
     ],
-    "story": "Her name was Jeanette Watson. She was the mother of DeWitt’s grandfather, the man who shared his first name.\nJeanette’s grandparents, William Watson and Christina McGaan, grew up in the cotton country of Scotland’s Clyde Valley. The great mill at Blantyre stood near the place where William was very probably born. After the Napoleonic Wars, the power loom took over, and the wages of hand weavers collapsed.\nIn the early 1820s, William and Christina left Scotland with their first child. They settled on the Trout River, in what was then Lower Canada. The land records put William on lot forty-five, in the third range at Saint Anicet. Christina’s brother and sister settled nearby.\nAn old resident told a local historian how the settlers got their grain ground. They carried it by canoe, or on their backs, to Fort Covington. The mill across the border was part of their everyday world.\nWilliam and Christina’s son Alexander farmed near the New York line. He married Margaret Jane Moore, who had come from County Leitrim in Ireland. Their daughter was Jeanette.\nWe’ll come back to Jeanette when she meets a young doctor from Fort Covington. For now, stay with the mills and waterways of New York. A little farther south, the Erie Canal was bringing families to the outskirts of Syracuse.",
+    "story": "Her name was Jeanette Watson. She was the mother of DeWitt’s grandfather, the man who shared his first name.\nJeanette’s grandparents, William Watson and Christina McGaan, grew up in the cotton country of Scotland’s Clyde Valley. The great mill at Blantyre stood in that valley. William was born in the seventeen nineties, and Christina around eighteen oh five. We still don’t know exactly where William was born. After the Napoleonic Wars, the power loom took over, and the wages of hand weavers collapsed.\nIn the early 1820s, William and Christina left Scotland with their first child. They settled on the Trout River, in what was then Lower Canada. The land records put William on lot forty-five, in the third range at Saint Anicet. Christina’s brother and sister settled nearby.\nAn old resident told a local historian how the settlers got their grain ground. They carried it by canoe, or on their backs, to Fort Covington. The mill across the border was part of their everyday world.\nWilliam and Christina’s son Alexander farmed near the New York line. He married Margaret Jane Moore, who had come from County Leitrim in Ireland. Their daughter was Jeanette.\nWe’ll come back to Jeanette when she meets a young doctor from Fort Covington. For now, stay with the mills and waterways of New York. A little farther south, the Erie Canal was bringing families to the outskirts of Syracuse.",
     "recording": "story8-watson"
   },
   {
@@ -1674,7 +1674,264 @@ window.FAMILY_STORY = [
     "story": "On the nineteenth of August, DeWitt and Christine married.\nEvery branch we’ve followed, from a parish church in Dorset to a school near Luga, belongs now in the same family story."
   }
 ];
+// Musical interludes sit at recorded breaths. Keep the source shot and tree timings
+// together, so resuming or scrubbing always returns to the same spoken subject.
+const registerScenes = {
+  "watson": {
+    "edits": [
+      [
+        17.277,
+        4.6295
+      ],
+      [
+        39.391,
+        8
+      ],
+      [
+        54.773,
+        17
+      ]
+    ],
+    "records": [
+      {
+        "start": 44.02,
+        "end": 52.02,
+        "focus": [
+          36
+        ],
+        "kick": "St. Anicet · 1861 farm census",
+        "title": "Two farms, side by side",
+        "copy": "Allan Watson worked 100 acres on lot 44. On the next line, William had 200 acres on lot 45."
+      },
+      {
+        "start": 67.403,
+        "end": 75.403,
+        "focus": [
+          36,
+          37
+        ],
+        "kick": "Huntingdon County · Church registers",
+        "title": "William & Christina",
+        "copy": "William died on 28 April 1870. Christina died on 1 November 1877 and was buried at Laguerre the next day."
+      },
+      {
+        "start": 75.403,
+        "end": 84.403,
+        "focus": [
+          18
+        ],
+        "kick": "Their son · An account of the estate",
+        "title": "Alexander Watson",
+        "copy": "In 1874 Alexander bought the family property for $3,000. His mother lived with him for the rest of her life."
+      }
+    ],
+    "recording": "registers-watson",
+    "seconds": 102.41
+  },
+  "revolution": {
+    "edits": [
+      [
+        27.58,
+        23
+      ]
+    ],
+    "records": [
+      {
+        "start": 27.58,
+        "end": 35.58,
+        "focus": [
+          644,
+          645
+        ],
+        "kick": "DeWitt’s Hammond line",
+        "title": "Jonathan Mason & Hepzibah Morse",
+        "copy": "Dedham, 13 May 1730. They had three daughters here before moving to Sturbridge."
+      },
+      {
+        "start": 35.58,
+        "end": 43.58,
+        "focus": [
+          322
+        ],
+        "kick": "Their son · Captain Abel Mason",
+        "title": "Saratoga, 1777",
+        "copy": "His grandson remembered the company reaching the field just after Burgoyne surrendered."
+      },
+      {
+        "start": 43.58,
+        "end": 50.58,
+        "focus": [
+          160,
+          161
+        ],
+        "kick": "The next generation",
+        "title": "Hinsdale Hammond & Lucy Mason",
+        "copy": "Hinsdale, born a Hamant, served in Abel’s company. In 1785 he married Abel’s daughter Lucy."
+      }
+    ],
+    "recording": "registers-revolution",
+    "seconds": 69.61
+  },
+  "snyder": {
+    "edits": [
+      [
+        84.603,
+        23
+      ]
+    ],
+    "records": [
+      {
+        "start": 84.603,
+        "end": 91.603,
+        "focus": [
+          24,
+          25
+        ],
+        "kick": "East Syracuse · New York",
+        "title": "Mathias & Margaret Snyder",
+        "copy": "Their son William was born here in 1883. The 1928 death index lists his mother as Margaret C. Snyder."
+      },
+      {
+        "start": 91.603,
+        "end": 100.603,
+        "focus": [
+          12,
+          13
+        ],
+        "kick": "Washington, D.C. · 1918",
+        "title": "William Snyder & Esther Doolittle",
+        "copy": "Ten years after their wedding, William signed his draft card. He was a civil engineer working on federal roads."
+      },
+      {
+        "start": 100.603,
+        "end": 107.603,
+        "focus": [
+          12
+        ],
+        "kick": "Florida · April 1945",
+        "title": "From Syracuse to Palm Beach",
+        "copy": "William died at 62. Woodlawn Cemetery in West Palm Beach recorded his burial on 25 April."
+      }
+    ],
+    "recording": "registers-snyder",
+    "seconds": 112.8
+  },
+  "anna": {
+    "edits": [
+      [
+        5.244,
+        16
+      ]
+    ],
+    "records": [
+      {
+        "start": 5.244,
+        "end": 13.244,
+        "focus": [
+          -51,
+          -102
+        ],
+        "kick": "Anna’s mother · Gettysburg, 1840",
+        "title": "Eliza Polly & her father Daniel",
+        "copy": "When Eliza married Francis Ogden, the newspaper named her father. It left her mother unnamed."
+      },
+      {
+        "start": 13.244,
+        "end": 21.244,
+        "focus": [
+          -102,
+          "Daniel Polly · Eliza’s father"
+        ],
+        "kick": "The Kohlstock family · 1836",
+        "title": "Rachel Kohlstock",
+        "copy": "A release names Rachel as Daniel’s wife and Henry Kohlstock’s daughter. Whether she was Eliza’s mother is still an open question."
+      }
+    ],
+    "recording": "registers-anna",
+    "seconds": 77.98
+  },
+  "portraits": {
+    "edits": [
+      [
+        124.545,
+        9
+      ]
+    ],
+    "records": [
+      {
+        "start": 124.545,
+        "end": 133.545,
+        "focus": [
+          -9,
+          "Alexander’s half-sister · Genowefa",
+          "Genowefa"
+        ],
+        "kick": "Weener to New Jersey",
+        "title": "Genowefa Stelmasik",
+        "copy": "Born on 16 March 1946, she later used the name Krstevski. Her American records name both Wacław and Zinaida."
+      }
+    ],
+    "recording": "registers-portraits",
+    "seconds": 190.24
+  },
+  "milton": {
+    "edits": [
+      [
+        154.569,
+        8
+      ]
+    ],
+    "records": [
+      {
+        "start": 154.569,
+        "end": 162.569,
+        "focus": [
+          118,
+          59
+        ],
+        "kick": "Northumberland County · 1878",
+        "title": "Hettie in her father’s will",
+        "copy": "John Hoy called her Esther, wife of W. G. Follmer. Her death certificate names both parents, John Hoy and Sarah Kimmel."
+      }
+    ],
+    "recording": "registers-milton",
+    "seconds": 177.63
+  },
+  "brooklyn": {
+    "edits": [
+      [
+        47.818,
+        8
+      ]
+    ],
+    "records": [
+      {
+        "start": 47.818,
+        "end": 55.818,
+        "focus": [
+          -30,
+          -31
+        ],
+        "kick": "Brooklyn · February 1892",
+        "title": "Edward Duffy & Frances Brady",
+        "copy": "A census entry likely shows the couple three months before Catherine’s birth. Edward was a driver, 22. Frances was 19."
+      }
+    ],
+    "recording": "registers-brooklyn",
+    "seconds": 102.04
+  }
+};
 for (const part of FAMILY_STORY) {
+  const update = registerScenes[part.id];
+  if (update) {
+    Object.assign(part, update);
+    part.retime = t => part.edits.reduce((n,[at,offset]) => n + (t >= at ? offset : 0),t);
+    part.shots = part.shots.map(([at,src]) => {
+      const second = part.retime(at);
+      const next = part.records.find(r => r.start > second && r.start-second < .5);
+      return [next ? next.end : second,src];
+    });
+  }
   const key = "doc-" + part.id;
   FAMILYVOICE.clips[key] = [part.recording || key, part.seconds];
 }
@@ -1687,3 +1944,5 @@ FAMILYVOICE.clips["story6-map6"] = ["story6-map6", 25.9];
 FAMILYVOICE.clips["m-gettysburg-1"] = FAMILYVOICE.clips["story6-map1"];
 FAMILYVOICE.clips["c-the-adams-county-border-country"] = ["story9-c-the-adams-county-border-country", 94.1];
 FAMILYVOICE.clips["p-francis-charles-ogden-elizabeth-polly"] = ["story9-p-francis-charles-ogden-elizabeth-polly", 146.6];
+
+FAMILYVOICE.clips["h-lanarkshire-to-lower-canada"] = ["registers-long", 90.68];

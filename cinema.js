@@ -149,6 +149,8 @@ window.buildDocumentary = function (list) {
       const item = catalog.get(src);
       return {second,label,src,cap:item ? FAMILYAPP.credited(item).cap : ''};
     });
+    // A musical pause has its own tree card. Leave all original photographs in place.
+    for (const record of part.records || []) photos.push({record});
     scenes.push({type:'people',chapter:true,branch:part.id,voice:'doc-'+part.id,kick:part.kick,name:part.name,
       lines:[part.relation], story:part.story, photos, feature:true, wedding:part.id==='wedding'});
   }
@@ -159,6 +161,10 @@ window.documentaryFigure = function (p, i, photos) {
   // Leave enough time to recognize each face when siblings are named in sequence.
   const brief = photos?.[i+1]?.second - p.second < 5;
   const cls = i ? (brief ? 'brief' : '') : 'on';
+  if (p.record) {
+    const {kick,title,copy} = p.record;
+    return '<figure class="familyLine evidence"><div><small>'+kick+'</small><strong>'+title+'</strong><p>'+copy+'</p></div></figure>';
+  }
   if (p.diagram) {
     const cards = {
       dorsetBurial: `<small>Broadwindsor · Dorset</small>

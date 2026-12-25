@@ -337,7 +337,8 @@
       // Never return to the first picture after a cue or at the end of a reading.
       const figs = $('sPhoto').children;
       const t = NARR.time();
-      const active = current.photos.findLastIndex(p => p.second <= t);
+      const card = current.photos.findIndex(p => p.record && p.record.start <= t && t < p.record.end);
+      const active = card >= 0 ? card : current.photos.findLastIndex(p => p.second <= t);
       if (figs[active] && !figs[active].classList.contains('on')) {
         $('sPhoto').querySelector('.on')?.classList.remove('on');
         figs[active].classList.add('on');
@@ -354,7 +355,7 @@
   }
   let level = 'top', mside = 'h', mode = 'both';
   // Lead with the two joint films. Each side also keeps its full film.
-  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 56 min'],
+  const TOP = [['short','<i>▶</i>Our Family Story','The documentary · 58 min'],
     ['both','<i>▶</i>The Complete History','Both sides · about 2 hr 24 min'],
     ['h',"<i>◆</i>DeWitt’s Side",'Full film · tree · people · history'],
     ['c',"<i>◆</i>Christine’s Side","Full film · tree · people · history"],

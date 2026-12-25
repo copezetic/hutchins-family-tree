@@ -814,7 +814,7 @@ function draw(keep = false) {
       found.map((p) => person(p)).join("") +
       "</nav>" +
       chapters
-        .filter((c) => fold(c.story).includes(term))
+        .filter((c) => fold([c.story,...(c.records||[]).map(r=>[r.kick,r.title,r.copy].join(" "))].join(" ")).includes(term))
         .map(link)
         .join("") +
       "</div>";

@@ -251,7 +251,7 @@ window.filmBranch = (() => {
     [[59,58],[29],[14]], [[14,15],[30],[60]]
   ];
   function accent(id,k,next,note) {
-    const figs=document.querySelectorAll('#sPhoto .familyLine');
+    const figs=document.querySelectorAll('#sPhoto .familyLine:not(.evidence)');
     figs.forEach((fig,i)=>{
       const row=id==='milton'?miltonRows[i]:rows[id==='snyder' && i?'farm':id==='clarence' && i?'watson':id];
       if (!row || (id==='welcome'||id==='names') && i) return;
@@ -467,6 +467,24 @@ window.filmBranch = (() => {
       [51.45,'Five generations later','DeWitt and Christine'],
     ],
   };
+  // Use the same clock for narration, linked archive chapters, and the two tree views.
+  for (const part of FAMILY_STORY) {
+    if (!part.retime) continue;
+    const id=part.id;
+    const track=cues[id];
+    for (const row of [...track,...(headings[id]||[])]) row[0]=part.retime(row[0]);
+    if (id==='watson') {
+      track.push([15.585,36],[17.3,37],[19.725,36],[21.91,36,37]);
+    }
+    track.sort((a,b)=>a[0]-b[0]);
+    const spoken=track.slice();
+    for (const r of part.records) {
+      const resume=spoken.findLast(c=>c[0]<=r.end);
+      track.push([r.start,...r.focus],[r.end,...resume.slice(1)]);
+    }
+    track.sort((a,b)=>a[0]-b[0]);
+  }
+  const interludes = new Map(FAMILY_STORY.filter(p=>p.records).map(p=>[p.id,p]));
   function show(id,seconds,frame) {
     const slot=document.getElementById('filmLine');
     const track=cues[id];
@@ -491,7 +509,16 @@ window.filmBranch = (() => {
     }
     if (same) return;
     const map=id.startsWith('map');
-    if (heading) {
+    const part=interludes.get(id);
+    const card=part?.records.find(r=>r.start<=seconds && seconds<r.end);
+    if (part) {
+      const original=part.name.replaceAll('&amp;', '&');
+      document.querySelector('#sText .kick').textContent=card ? (card.focus[0]<0?'Christine’s family':'DeWitt’s family') : (heading?.[1] || part.kick).replaceAll('&amp;', '&');
+      document.querySelector('#sText h2').textContent=card ? ({
+        revolution:'The Mason family', watson:'The Watson family', anna:'Eliza’s family',
+        milton:'The Hoy family', portraits:'Alexander’s family', brooklyn:'The Duffys', snyder:'The Snyder family'
+      })[id] : heading?.[2] || original;
+    } else if (heading) {
       document.querySelector('#sText .kick').textContent=heading[1];
       if (heading[2]) document.querySelector('#sText h2').textContent=heading[2];
     }
